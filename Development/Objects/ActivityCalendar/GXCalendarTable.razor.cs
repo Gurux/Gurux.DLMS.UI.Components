@@ -67,7 +67,20 @@ public partial class GXCalendarTable
         get; private set;
     }
     /// <summary>Gets the zero-based selected profile index, or -1 when no profile is selected.</summary>
-    public int SelectedRow { get; private set; } = -1;
+    public int SelectedRow
+    {
+        get => _selectedRow;
+        private set
+        {
+            if (_selectedRow != value)
+            {
+                _selectedRow = value;
+                SelectedAction = -1;
+            }
+        }
+    }
+    /// <summary>Retains the active profile index for the table's native row menu.</summary>
+    private int _selectedRow = -1;
     /// <summary>Gets the zero-based selected day action index, or -1 when no action is selected.</summary>
     public int SelectedAction { get; private set; } = -1;
     /// <summary>Gets or sets the ASCII season or week profile name being edited.</summary>
@@ -88,6 +101,8 @@ public partial class GXCalendarTable
     public string ActionSelector { get; set; } = string.Empty;
     /// <summary>Retains the previously rendered edit state to detect target changes.</summary>
     private GXDLMSObjectEditState? _lastEdit;
+    /// <summary>Retains the target to detect replacement within the same edit state.</summary>
+    private GXDLMSObject? _lastTarget;
     /// <summary>Retains the previously rendered attribute index.</summary>
     private int _lastIndex;
     /// <summary>Caches the cloned calendar used during the current edit operation.</summary>
@@ -96,18 +111,33 @@ public partial class GXCalendarTable
     protected override void OnParametersSet()
     {
         _snapshot = null;
-        if (ReferenceEquals(_lastEdit, Edit) && _lastIndex == Index)
+        if (ReferenceEquals(_lastEdit, Edit) && ReferenceEquals(_lastTarget, Edit.Target) && _lastIndex == Index)
         {
+            ValidateSelection();
             return;
         }
 
         CancelDialog();
         _lastEdit = Edit;
+        _lastTarget = Edit.Target;
         _lastIndex = Index;
         SelectedRow = SelectedAction = -1;
         Name = Start = WeekName = DayId = ActionTime = ActionScript = ActionSelector = string.Empty;
         DayIds = Enumerable.Repeat(string.Empty, 7).ToArray();
         Error = null;
+    }
+    /// <summary>Clears table selections that no longer identify an available row.</summary>
+    private void ValidateSelection()
+    {
+        if (SelectedRow < 0 || SelectedRow >= RowCount)
+        {
+            SelectedRow = -1;
+            SelectedAction = -1;
+        }
+        else if (Kind != 2 || SelectedAction < 0 || SelectedAction >= DayActions.Length)
+        {
+            SelectedAction = -1;
+        }
     }
     /// <summary>Gets the input or table variant selected for the current value.</summary>
     private int Kind => (Index - 3) % 4;
@@ -203,7 +233,7 @@ public partial class GXCalendarTable
             Error = Edit.Error(Index);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException) { Error = ex.Message; }
-        finally { _snapshot = null; }
+        finally { _snapshot = null; ValidateSelection(); }
     }
     /// <summary>Replaces the selected active or passive profile table on a calendar clone.</summary>
     /// <param name="c">The calendar clone containing the active and passive profile tables.</param>
@@ -253,7 +283,7 @@ public partial class GXCalendarTable
     /// <param name="row">The zero-based profile index.</param>
     public void LoadRow(int row)
     {
-        if (!Writable)
+        if (!Writable || row < 0 || row >= RowCount)
         {
             return;
         }
@@ -362,7 +392,7 @@ public partial class GXCalendarTable
     /// <param name="row">The zero-based action index within the selected day.</param>
     public void LoadAction(int row)
     {
-        if (!Writable)
+        if (!Writable || Kind != 2 || SelectedRow < 0 || SelectedRow >= RowCount || row < 0 || row >= DayActions.Length)
         {
             return;
         }
@@ -456,6 +486,10 @@ public partial class GXCalendarTable
     /// <param name="row">The zero-based day profile index.</param>
     public void SelectDay(int row)
     {
+        if (Kind != 2 || row < 0 || row >= RowCount)
+        {
+            return;
+        }
         SelectedRow = row;
         SelectedAction = -1;
     }
@@ -492,7 +526,7 @@ public partial class GXCalendarTable
     /// <summary>Opens an empty action dialog for the selected day profile.</summary>
     public void BeginAddAction()
     {
-        if (!Writable || SelectedRow < 0)
+        if (!Writable || Kind != 2 || SelectedRow < 0 || SelectedRow >= RowCount)
         {
             return;
         }
@@ -506,7 +540,7 @@ public partial class GXCalendarTable
     /// <param name="action">Whether the row identifies an action in the selected day profile.</param>
     public void BeginRemove(int row, bool action)
     {
-        if (!Writable)
+        if (!Writable || row < 0 || (action ? Kind != 2 || SelectedRow < 0 || SelectedRow >= RowCount || row >= DayActions.Length : row >= RowCount))
         {
             return;
         }

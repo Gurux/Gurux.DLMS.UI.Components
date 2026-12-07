@@ -39,17 +39,18 @@
 @inherits GXDLMSObjectViewBase<GXDLMSClock>
 
 <section class="gx-clock-view" @key="Target">
+    @if (_writeError is not null) { <p role="alert">@_writeError</p> }
     <GXObjectViewHeader Target="Target" Edit="Edit" Error="@ActionError" Title="@Properties.Resources.ClockObject" />
     <GXTabControl NavigateOnSelection="false">
         <GXTabPage Text="@Properties.Resources.General">
             <div class="clock-inline-action clock-time-action">
-                <GXAttributeField @ref="_timeField" Edit="Edit" Index="2" Label="@Properties.Resources.TimeLabel" Enabled="CanEditAttribute(2)" InputKind="datetime" />
-                <GXButton type="button" Disabled="@(!CanEditAttribute(2))" OnClick="ConfirmCurrentTime">@Properties.Resources.CurrentTime</GXButton>
+                <GXAttributeField Edit="Edit" Index="2" Label="@Properties.Resources.TimeLabel" Enabled="@(CanEditAttribute(2) && !_writing)" InputKind="datetime" />
+                <GXButton type="button" Disabled="@(!CanWriteCurrent(2))" OnClick="WriteCurrentTimeAsync">@Properties.Resources.CurrentTime</GXButton>
             </div>
             <GXValueField Label="@Properties.Resources.UseTimeZoneLabel" Value="@TimeZoneEnabled.ToString()" Enabled="CanEditAttribute(3)" InputKind="bool" OnCommit="text => EnableTimeZone(bool.Parse(text))" />
             <div class="clock-inline-action clock-number-action">
-                <GXAttributeField @ref="_timeZoneField" Edit="Edit" Index="3" Label="@Properties.Resources.TimeZoneLabel" Enabled="@(CanEditAttribute(3) && TimeZoneEnabled)" />
-                <GXButton type="button" Disabled="@(!CanEditAttribute(3) || !TimeZoneEnabled)" OnClick="ConfirmCurrentTimeZone">@Properties.Resources.CurrentTimeZone</GXButton>
+                <GXAttributeField Edit="Edit" Index="3" Label="@Properties.Resources.TimeZoneLabel" Enabled="@(CanEditAttribute(3) && TimeZoneEnabled && !_writing)" />
+                <GXButton type="button" Disabled="@(!CanWriteCurrent(3) || !TimeZoneEnabled)" OnClick="WriteCurrentTimeZoneAsync">@Properties.Resources.CurrentTimeZone</GXButton>
             </div>
             <GXAttributeField Edit="Edit" Index="4" Label="@Properties.Resources.StatusLabel" Enabled="CanEditAttribute(4)" EnumType="typeof(ClockStatus)" />
             <fieldset>
@@ -84,27 +85,56 @@
     </GXTabControl>
 </section>
 @code {
-    /// <summary>References the clock time editor used to stage the current time. References the time-zone editor used to stage the local offset.</summary>
-    private GXAttributeField? _timeField, _timeZoneField;
-    /// <summary>Opens the time field and fills its draft with the current local time.</summary>
-    private void ConfirmCurrentTime()
+    /// <summary>Receives a write that completes only after meter acknowledgement.</summary>
+    [Parameter] public EventCallback<GXDLMSWriteRequest> OnWriteRequested { get; set; }
+    /// <summary>Whether the host permits immediate writes on the active connection.</summary>
+    [Parameter] public bool WriteEnabled { get; set; } = true;
+    private bool _writing;
+    private string? _writeError;
+    private GXDLMSClock? _previousTarget;
+
+    protected override void OnParametersSet()
     {
-        if (_timeField is null || !CanEditAttribute(2))
+        base.OnParametersSet();
+        if (!ReferenceEquals(_previousTarget, Target))
         {
-            return;
+            _writeError = null;
+            _previousTarget = Target;
         }
-        _timeField.BeginEdit();
-        _timeField.Draft = new GXDateTime(DateTime.Now).ToFormatMeterString(CultureInfo.InvariantCulture);
     }
-    /// <summary>Opens the time-zone field and fills its draft with the current local offset.</summary>
-    private void ConfirmCurrentTimeZone()
+
+    private bool CanWriteCurrent(int index) => !_writing && WriteEnabled && OnWriteRequested.HasDelegate
+        && CanEditAttribute(index) && GXDLMSObjectAccess.CanWrite(Target, index, Association);
+
+    private Task WriteCurrentTimeAsync() => WriteCurrentAsync(2);
+    private Task WriteCurrentTimeZoneAsync() => WriteCurrentAsync(3);
+
+    private async Task WriteCurrentAsync(int index)
     {
-        if (_timeZoneField is null || !CanEditAttribute(3))
+        if (!CanWriteCurrent(index) || index == 3 && !TimeZoneEnabled) return;
+        var target = Target;
+        var edit = Edit;
+        object value = index == 2 ? new GXDateTime(DateTime.Now)
+            : (short)-(int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes;
+        _writing = true;
+        _writeError = null;
+        try
         {
-            return;
+            await OnWriteRequested.InvokeAsync(new GXDLMSWriteRequest(target, index, value));
+            if (index == 2) target.Time = (GXDateTime)value;
+            else target.TimeZone = (short)value;
+            edit.SetConfirmedAttribute(index, value);
+            // Replace only this attribute's draft after the meter accepted its new value.
+            edit.EditAttribute(index, index == 2 ? ((GXDateTime)value).ToFormatMeterString(CultureInfo.InvariantCulture)
+                : ((short)value).ToString(CultureInfo.InvariantCulture));
+            target.ClearDirty(index);
+            edit.RefreshConfirmedValues();
         }
-        _timeZoneField.BeginEdit();
-        _timeZoneField.Draft = (-(int)TimeZoneInfo.Local.BaseUtcOffset.TotalMinutes).ToString(CultureInfo.InvariantCulture);
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            if (ReferenceEquals(Target, target)) _writeError = ex.Message;
+        }
+        finally { _writing = false; }
     }
     /// <summary>Gets the clock&apos;s current date-time value when it can be converted.</summary>
     private DateTime? TimeValue

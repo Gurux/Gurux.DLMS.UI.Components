@@ -107,7 +107,15 @@
         }
         try
         {
-            var date = DateTimeOffset.FromUnixTimeSeconds(Convert.ToInt64(value, CultureInfo.InvariantCulture)).ToLocalTime();
+            // Data objects with the DateTime UI type already convert the wire epoch to UTC.
+            var instant = value switch
+            {
+                DateTime dateTime => new DateTimeOffset(dateTime),
+                DateTimeOffset offset => offset,
+                GXDateTime dlmsTime => dlmsTime.Value,
+                _ => DateTimeOffset.FromUnixTimeSeconds(Convert.ToInt64(value, CultureInfo.InvariantCulture))
+            };
+            var date = instant.ToLocalTime();
             return string.Format(System.Globalization.CultureInfo.CurrentCulture, Properties.Resources.Text012, date.ToString("G", CultureInfo.CurrentCulture), date.ToString("zzz", CultureInfo.CurrentCulture));
         }
         catch (Exception ex) when (ex is FormatException or InvalidCastException or OverflowException or ArgumentOutOfRangeException)

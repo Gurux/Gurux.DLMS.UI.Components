@@ -1,0 +1,118 @@
+@* Copyright (c) 1998-2026 Gurux Ltd. GPL-2.0-only OR LicenseRef-Gurux-Commercial. *@
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS.Objects
+@using Gurux.UI.Components
+@using Gurux.UI.Components.Table
+@using Gurux.UI.Components.ContextMenu
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@typeparam TItem
+@implements IDisposable
+
+<GXAttributeField Edit="Edit" Index="Index" Label="@Label" Enabled="Enabled" Columns="Columns"
+                  CreateRow="CreateRow" EditorKinds="EditorKinds" EditorLabels="EditorLabels" InputKind="@InputKind" EditorTypePaths="EditorTypePaths">
+    <TableContent Context="editor">
+        <div class="gx-attribute-table">
+            <GXTable @key="_rows" TItem="Row" ItemsProvider="ProvideRows" ItemKey="@(row => row.Index)"
+                     Filter="false" Menu="false" Total="false"
+                     ShowAllData="true" AllowColumnCustomization="false">
+                <HeaderContent>
+                    @foreach (var column in Columns) { <GXTh TItem="Row" Name="@column">@column</GXTh> }
+                    @if (editor.CanEdit) { <GXTh TItem="Row" class="gx-row-menu" /> }
+                </HeaderContent>
+                <ItemContent Context="row">
+                    @ItemContent(row.Value)
+                    @if (editor.CanEdit)
+                    {
+                        <GXTd class="gx-row-menu">
+                            <GXContextMenuController>
+                                <GXContextMenuItem Text="@Properties.Resources.Edit" OnClick="() => BeginRow(editor, row, false)" />
+                                <GXContextMenuItem Text="@Properties.Resources.Remove" OnClick="() => BeginRow(editor, row, true)" />
+                            </GXContextMenuController>
+                        </GXTd>
+                    }
+                </ItemContent>
+            </GXTable>
+            <GXButton type="button" Disabled="@(!editor.CanEdit || CreateRow is null && _rows.Length == 0)" OnClick="editor.BeginAdd">@Properties.Resources.Add</GXButton>
+        </div>
+    </TableContent>
+</GXAttributeField>
+
+@code {
+    /// <summary>Shared edits and the confirmed model populated by UpdateValue.</summary>
+    [Parameter, EditorRequired] public GXDLMSObjectEditState Edit { get; set; } = default!;
+    /// <summary>Attribute whose rows are displayed.</summary>
+    [Parameter] public int Index { get; set; }
+    /// <summary>Table label.</summary>
+    [Parameter] public string Label { get; set; } = string.Empty;
+    /// <summary>Whether edits are permitted by the owning view.</summary>
+    [Parameter] public bool Enabled { get; set; }
+    /// <summary>Selects typed rows from the confirmed or pending model without serializing them.</summary>
+    [Parameter, EditorRequired] public Func<GXDLMSObject, IEnumerable<TItem>> Items { get; set; } = default!;
+    /// <summary>Column names owned by the object-specific view.</summary>
+    [Parameter, EditorRequired] public string[] Columns { get; set; } = [];
+    /// <summary>Typed cells owned by the object-specific view.</summary>
+    [Parameter, EditorRequired] public RenderFragment<TItem> ItemContent { get; set; } = default!;
+    /// <summary>Factory used only when opening a new row for editing.</summary>
+    [Parameter] public Func<object>? CreateRow { get; set; }
+    /// <summary>Input kinds used only in the existing write editor.</summary>
+    [Parameter] public string[]? EditorKinds { get; set; }
+    /// <summary>Labels used only in the existing write editor.</summary>
+    [Parameter] public string[]? EditorLabels { get; set; }
+    /// <summary>Input kind for a scalar row in the write editor.</summary>
+    [Parameter] public string? InputKind { get; set; }
+    /// <summary>Paths at which the row editor offers a COSEM value type selector.</summary>
+    [Parameter] public string[]? EditorTypePaths { get; set; }
+
+    /// <summary>Gives duplicate row values distinct selection and rendering identities.</summary>
+    public sealed record Row(int Index, TItem Value);
+    private Row[] _rows = [];
+    private GXDLMSObjectEditState? _lastEdit;
+    private GXDLMSObjectEditState? _observedEdit;
+    private int _lastIndex;
+    private bool _disposed;
+
+    protected override void OnParametersSet()
+    {
+        if (!ReferenceEquals(_observedEdit, Edit))
+        {
+            if (_observedEdit is not null) _observedEdit.Changed -= Changed;
+            _observedEdit = Edit;
+            _observedEdit.Changed += Changed;
+        }
+        UpdateRows();
+    }
+
+    private void UpdateRows()
+    {
+        var values = Items(Edit.GetDisplayTarget(Index)).ToArray();
+        if (ReferenceEquals(_lastEdit, Edit) && _lastIndex == Index && _rows.Select(row => row.Value).SequenceEqual(values)) return;
+        _rows = values.Select((value, index) => new Row(index, value)).ToArray();
+        _lastEdit = Edit;
+        _lastIndex = Index;
+    }
+
+    private void Changed() => _ = InvokeAsync(() =>
+    {
+        if (_disposed) return;
+        UpdateRows();
+        StateHasChanged();
+    });
+
+    /// <summary>Detaches notifications when the table leaves the view.</summary>
+    public void Dispose()
+    {
+        _disposed = true;
+        if (_observedEdit is not null) _observedEdit.Changed -= Changed;
+    }
+
+    private ValueTask<ItemsProviderResult<Row>> ProvideRows(GXItemsProviderRequest request)
+        => ValueTask.FromResult(new ItemsProviderResult<Row>(_rows, _rows.Length));
+
+    private void BeginRow(GXAttributeField editor, Row row, bool remove)
+    {
+        // An open menu may outlive a read, selection change or target replacement.
+        if (!editor.CanEdit || !ReferenceEquals(_rows.ElementAtOrDefault(row.Index), row)) return;
+        if (remove) editor.BeginRemove(row.Index);
+        else editor.BeginRow(row.Index);
+    }
+}

@@ -30,6 +30,7 @@
 @* <summary>Displays and edits DLMS sap assignment values and supported actions.</summary> *@
 
 @namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.UI.Components
 @using System.Globalization
 @using Gurux.DLMS
 @using Gurux.DLMS.Objects
@@ -40,15 +41,126 @@
 <section @key="Target" class="gx-object-view">
     <GXObjectViewHeader Title="@Properties.Resources.SAPAssignmentObject" Target="Target" Edit="Edit" Error="@ActionError" />
     <GXAttributeField Edit="Edit" Index="2" EditorKinds="@(new[] { "number", "text" })" Label="@Properties.Resources.SapAssignmentList" Enabled="CanEditAttribute(2)" Columns="@(new[] { Properties.Resources.SAPAddress, Properties.Resources.LogicalDeviceName })" CreateRow="@(() => new GXStructure { (ushort)1, Array.Empty<byte>() })" />
-    <fieldset><legend>@Properties.Resources.Methods</legend>
-    <GXValueField Label="@Properties.Resources.SAPID165535" Value="@SapId" Enabled="@(CanInvokeMethod(1))" InputKind="number" OnCommit="value => SapId = value" Validate="text => ValidateParameter(nameof(SapId), text)" />
-    <GXValueField Label="@Properties.Resources.LogicalDeviceName2" Value="@DeviceName" Enabled="@(CanInvokeMethod(1))" InputKind="text" OnCommit="value => DeviceName = value" Validate="text => ValidateParameter(nameof(DeviceName), text)" />
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="AddAsync">@Properties.Resources.AddSAP</GXButton>
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="RemoveAsync">@Properties.Resources.RemoveSAP</GXButton>
-    </fieldset>
+    <div class="sap-actions">
+        <GXButton type="button" data-sap-action="add" Disabled="@(!CanInvokeMethod(1))" OnClick="() => BeginMethod(1)">@Properties.Resources.AddSAP</GXButton>
+        <GXButton type="button" data-sap-action="remove" Disabled="@(!CanInvokeMethod(1))" OnClick="() => BeginMethod(2)">@Properties.Resources.RemoveSAP</GXButton>
+    </div>
 </section>
+@if (_method != 0)
+{
+    <GXDialog @key="(_methodTarget, _method)" Id="@_methodDialogId" Title="@MethodTitle" Save="false" ManageFocus="true"
+        OkButtonTitle=""
+        OnOk="AcceptMethodAsync" OnCancel="CancelMethod" class="gx-object-editor-dialog">
+        <ChildContent>
+            @if (_methodError is not null) { <p role="alert">@_methodError</p> }
+            @if (ActionError is not null) { <p role="alert">@ActionError</p> }
+            @foreach (var field in MethodFields)
+            {
+                <GXValueField @key="field.Name" @ref="_methodFields[field.Name]" Label="@field.Label" Value="@_methodDraft[field.Name]"
+                    Enabled="CanAcceptMethod" InputKind="@field.Kind" OnCommit="value => StageParameter(field.Name, value)"
+                    Validate="value => ValidateParameter(field.Name, value)" />
+            }
+        </ChildContent>
+        <FooterContent>
+            <GXButton type="button" data-sap-action="accept" Disabled="@(!CanAcceptMethod)" OnClick="AcceptMethodAsync">@Properties.Resources.OK</GXButton>
+        </FooterContent>
+    </GXDialog>
+}
 
 @code {
+    private int _method;
+    private bool _methodSubmitting;
+    private string? _methodError;
+    private GXDLMSSapAssignment? _methodTarget;
+    private readonly string _methodDialogId = $"gx-sap-method-{Guid.NewGuid():N}";
+    private Dictionary<string, string> _methodDraft = new();
+    private readonly Dictionary<string, GXValueField> _methodFields = new();
+
+    private bool CanAcceptMethod => !_methodSubmitting && _method != 0
+        && ReferenceEquals(Target, _methodTarget) && CanInvokeMethod(1);
+    private string MethodTitle => _method == 1 ? Properties.Resources.AddSAP : Properties.Resources.RemoveSAP;
+    private IEnumerable<(string Name, string Label, string Kind)> MethodFields => new[]
+    {
+        (nameof(SapId), Properties.Resources.SAPID165535, "number"),
+        (nameof(DeviceName), Properties.Resources.LogicalDeviceName2, "text")
+    }.Where(parameter => _method == 1 || parameter.Item1 == nameof(DeviceName));
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        if (_methodTarget is not null && !ReferenceEquals(Target, _methodTarget)) CloseMethodDialog();
+    }
+
+    private Dictionary<string, string> CaptureParameters() => new()
+    {
+        [nameof(SapId)] = SapId, [nameof(DeviceName)] = DeviceName
+    };
+
+    private void BeginMethod(int method)
+    {
+        if (_methodSubmitting || !CanInvokeMethod(1)) return;
+        _method = method;
+        _methodTarget = Target;
+        _methodDraft = CaptureParameters();
+        _methodFields.Clear();
+        _methodError = ActionError = null;
+    }
+
+    private void StageParameter(string name, string value)
+    {
+        if (!CanAcceptMethod) return;
+        _methodDraft[name] = value;
+        _methodError = null;
+    }
+
+    private void CancelMethod()
+    {
+        if (!_methodSubmitting) CloseMethodDialog();
+    }
+
+    private void CloseMethodDialog()
+    {
+        _method = 0;
+        _methodTarget = null;
+        _methodError = null;
+        _methodFields.Clear();
+    }
+
+    private async Task AcceptMethodAsync()
+    {
+        if (!CanAcceptMethod) return;
+        _methodError = _methodFields.Values.Select(field => field.Error).FirstOrDefault(error => error is not null);
+        if (_methodError is not null) return;
+        foreach (var field in MethodFields)
+        {
+            _methodError = ValidateParameter(field.Name, _methodDraft[field.Name]);
+            if (_methodError is not null) return;
+        }
+
+        var target = Target;
+        var method = _method;
+        var draft = _methodDraft;
+        try
+        {
+            var id = method == 1 ? ushort.Parse(draft[nameof(SapId)], CultureInfo.InvariantCulture) : (ushort)0;
+            var name = draft[nameof(DeviceName)];
+            _methodSubmitting = true;
+            await InvokeMethodAsync(1, client => method == 1 ? target.AddSap(client, id, name) : target.RemoveSap(client, name));
+            if (!IsDisposed && ReferenceEquals(Target, target) && _method == method && ActionError is null)
+            {
+                SapId = draft[nameof(SapId)];
+                DeviceName = draft[nameof(DeviceName)];
+                CloseMethodDialog();
+            }
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            if (!IsDisposed && ReferenceEquals(Target, target) && _method == method) _methodError = ex.Message;
+        }
+        finally { _methodSubmitting = false; }
+    }
+
+
     /// <summary>
     /// Service access point identifier entered for the assignment.
     /// </summary>
@@ -111,3 +223,4 @@
         catch (Exception ex) when (ex is not OutOfMemoryException) { return ex.Message; }
     }
 }
+

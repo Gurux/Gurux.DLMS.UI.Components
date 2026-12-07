@@ -47,6 +47,7 @@
                 <li @key="device">
                     <GXButton type="button" class="@(selected ? "entry active" : "entry")"
                             aria-pressed="@(selected ? "true" : "false")"
+                            OnContextMenu="e => OnContextMenu.InvokeAsync((device, e))" PreventContextMenu="@OnContextMenu.HasDelegate"
                             OnClick="() => OnSelect.InvokeAsync(device)">
                         <span class="device-label"><img src="_content/Gurux.DLMS.UI.Components/images/icons/device.svg" alt="" width="16" height="16" />@GetName(device)</span>
                         @if (GetDescription is not null)
@@ -97,6 +98,8 @@
     {
         get; set;
     }
+    /// <summary>Requests a host-owned context menu for a device at the pointer position.</summary>
+    [Parameter] public EventCallback<(TDevice Device, Microsoft.AspNetCore.Components.Web.MouseEventArgs Event)> OnContextMenu { get; set; }
     /// <summary>
     /// Callback invoked by the add-device action.
     /// </summary>

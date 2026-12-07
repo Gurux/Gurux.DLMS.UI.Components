@@ -1,0 +1,107 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@* <summary>Displays and edits SensorManager attributes using COSEM wire types and dialog-based array editors.</summary> *@
+
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS
+@using Gurux.DLMS.Objects
+@using Gurux.DLMS.Enums
+@using Gurux.DLMS.Objects.Enums
+@inherits GXDLMSObjectViewBase<GXDLMSSensorManager>
+
+<section class="gx-network-view" @key="Target">
+    <GXObjectViewHeader Target="Target" Edit="Edit" Error="@ActionError" />
+    <fieldset class="gx-object-fields">
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 2)
+        {
+            <GXAttributeField Edit="Edit" Index="2" Label='@GXObjectEditorLabels.Text("SerialNumber")' Enabled="CanEditAttribute(2)" InputKind="hex" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 3)
+        {
+            <GXAttributeField Edit="Edit" Index="3" Label='@GXObjectEditorLabels.Text("MetrologicalIdentification")' Enabled="CanEditAttribute(3)" InputKind="hex" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
+        {
+            <GXAttributeField Edit="Edit" Index="4" Label='@GXObjectEditorLabels.Text("OutputType")' Enabled="CanEditAttribute(4)" EnumType="typeof(SensorOutputType)" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 5)
+        {
+            <GXAttributeField Edit="Edit" Index="5" Label='@GXObjectEditorLabels.Text("AdjustmentMethod")' Enabled="CanEditAttribute(5)" InputKind="hex" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 6)
+        {
+            <GXAttributeField Edit="Edit" Index="6" Label='@GXObjectEditorLabels.Text("SealingMethod")' Enabled="CanEditAttribute(6)" EnumType="typeof(SensorSealingMethod)" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 7)
+        {
+            <GXAttributeField Edit="Edit" Index="7" Label='@GXObjectEditorLabels.Text("RawValue")' Enabled="CanEditAttribute(7)" Columns='@(GXObjectEditorLabels.Columns("Value"))' CreateRow='@(() => (int)0)' AllowTypeChange="true" EditorTypePaths='@(new[] { "", "*" })' EditorPathFactories="ValueFactories" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 8)
+        {
+            <GXAttributeField Edit="Edit" Index="8" Label='@GXObjectEditorLabels.Text("ScalerAndUnit")' Enabled="CanEditAttribute(8)" EditorLabels='@(GXObjectEditorLabels.Columns("Scaler", "Unit"))' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 9)
+        {
+            <GXAttributeField Edit="Edit" Index="9" Label='@GXObjectEditorLabels.Text("Status")' Enabled="CanEditAttribute(9)" Columns='@(GXObjectEditorLabels.Columns("Value"))' CreateRow='@(() => (int)0)' AllowTypeChange="true" EditorTypePaths='@(new[] { "", "*" })' EditorPathFactories="ValueFactories" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 10)
+        {
+            <GXAttributeField Edit="Edit" Index="10" Label='@GXObjectEditorLabels.Text("CaptureTime")' Enabled="CanEditAttribute(10)" InputKind="datetime" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 11)
+        {
+            <GXAttributeField Edit="Edit" Index="11" Label='@GXObjectEditorLabels.Text("RawValueThresholds")' Enabled="CanEditAttribute(11)" Columns='@(GXObjectEditorLabels.Columns("Threshold"))' CreateRow='@(() => Target.RawValue ?? (int)0)' EditorTypePaths='@(new[] { "" })' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 12)
+        {
+            <GXAttributeField Edit="Edit" Index="12" Label='@GXObjectEditorLabels.Text("RawValueActions")' Enabled="CanEditAttribute(12)" Columns='@(GXObjectEditorLabels.Columns("UpLogicalName", "UpScriptSelector", "DownLogicalName", "DownScriptSelector"))' CreateRow='@(() => new GXStructure { new GXStructure { new byte[6], (ushort)0 }, new GXStructure { new byte[6], (ushort)0 } })' ColumnPaths='@(new[] { "0.0", "0.1", "1.0", "1.1" })' EditorKinds='@(new[] { "logicalname", "number", "logicalname", "number" })' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 13)
+        {
+            <GXAttributeField Edit="Edit" Index="13" Label='@GXObjectEditorLabels.Text("ProcessedValue")' Enabled="CanEditAttribute(13)" EditorLabels='@(GXObjectEditorLabels.Columns("ClassId", "LogicalName", "AttributeIndex"))' EditorKinds='@(new[] { "number", "logicalname", "number", "number" })' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 14)
+        {
+            <GXAttributeField Edit="Edit" Index="14" Label='@GXObjectEditorLabels.Text("ProcessedValueThresholds")' Enabled="CanEditAttribute(14)" Columns='@(GXObjectEditorLabels.Columns("Threshold"))' CreateRow='@(() => (int)0)' EditorTypePaths='@(new[] { "" })' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 15)
+        {
+            <GXAttributeField Edit="Edit" Index="15" Label='@GXObjectEditorLabels.Text("ProcessedValueActions")' Enabled="CanEditAttribute(15)" Columns='@(GXObjectEditorLabels.Columns("UpLogicalName", "UpScriptSelector", "DownLogicalName", "DownScriptSelector"))' CreateRow='@(() => new GXStructure { new GXStructure { new byte[6], (ushort)0 }, new GXStructure { new byte[6], (ushort)0 } })' ColumnPaths='@(new[] { "0.0", "0.1", "1.0", "1.1" })' EditorKinds='@(new[] { "logicalname", "number", "logicalname", "number" })' />
+        }
+    </fieldset>
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="ResetAsync">@GXObjectEditorLabels.Text("Reset")</GXButton>
+</section>
+
+@code {
+    /// <summary>Creates typed elements for array-valued measurement and status alternatives.</summary>
+    private static readonly IReadOnlyDictionary<string, Func<object>> ValueFactories = new Dictionary<string, Func<object>> { [""] = () => (int)0 };
+    /// <summary>Requests the Reset operation through the host action handler.</summary>
+    private Task ResetAsync() => InvokeMethodAsync(1, client => Target.Reset(client));
+}

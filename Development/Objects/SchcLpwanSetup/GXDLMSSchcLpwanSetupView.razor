@@ -1,0 +1,93 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@* <summary>Displays and edits SchcLpwanSetup attributes using COSEM wire types and dialog-based array editors.</summary> *@
+
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS
+@using Gurux.DLMS.Objects
+@using Gurux.DLMS.Enums
+@using Gurux.DLMS.Objects.Enums
+@inherits GXDLMSObjectViewBase<GXDLMSSchcLpwanSetup>
+
+<section class="gx-network-view" @key="Target">
+    <GXObjectViewHeader Target="Target" Edit="Edit" Error="@ActionError" />
+    <fieldset class="gx-object-fields">
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 2)
+        {
+            <GXAttributeField Edit="Edit" Index="2" Label='@GXObjectEditorLabels.Text("LpwanReference")' Enabled="CanEditAttribute(2)" InputKind="logicalname" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 3)
+        {
+            <GXAttributeField Edit="Edit" Index="3" Label='@GXObjectEditorLabels.Text("CompressionDecompressionRules")' Enabled="CanEditAttribute(3)" Columns='@(GXObjectEditorLabels.Columns("RuleId", "FieldDescriptors"))' CreateRow='@(() => new GXStructure { (byte)0, new GXArray() })' EditorPathFactories="RuleFactories" EditorPathLabels="RuleLabels" EditorTypePaths='@(new[] { "1.*.4" })' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
+        {
+            <GXAttributeField Edit="Edit" Index="4" Label='@GXObjectEditorLabels.Text("FragmentationReassemblyParameters")' Enabled="CanEditAttribute(4)" EditorLabels='@(GXObjectEditorLabels.Columns("RuleIdScheme", "MaximumPacketSize", "PaddingLayer2WordSize", "PaddingBitsValue", "DelayAfterTransmission", "InterleavedPacketTransmission", "WindowSize", "RuleParameters"))' EditorPathFactories="FragmentFactories" EditorPathLabels="FragmentLabels" />
+        }
+    </fieldset>
+</section>
+
+@code {
+    /// <summary>Creates a typed fragmentation rule in an initially empty rule list.</summary>
+    private static readonly IReadOnlyDictionary<string, Func<object>> FragmentFactories = new Dictionary<string, Func<object>>
+    {
+        ["7"] = () => new GXStructure { (byte)0, (byte)0, (byte)0, (byte)0, (byte)0, new GXEnum(0), new GXEnum(0), (ushort)0, (ushort)0, (byte)0 }
+    };
+    /// <summary>Names the fields of each nested fragmentation rule.</summary>
+    private static IReadOnlyDictionary<string, string> FragmentLabels => new Dictionary<string, string>
+    {
+        ["7.*.0"] = GXObjectEditorLabels.Text("RuleId"),
+        ["7.*.1"] = GXObjectEditorLabels.Text("RuleIdLength"),
+        ["7.*.2"] = GXObjectEditorLabels.Text("DatagramTagLength"),
+        ["7.*.3"] = GXObjectEditorLabels.Text("WindowLength"),
+        ["7.*.4"] = GXObjectEditorLabels.Text("FragmentCompressedNumberLength"),
+        ["7.*.5"] = GXObjectEditorLabels.Text("RcsAlgorithm"),
+        ["7.*.6"] = GXObjectEditorLabels.Text("ReliabilityMode"),
+        ["7.*.7"] = GXObjectEditorLabels.Text("RetransmissionTimer"),
+        ["7.*.8"] = GXObjectEditorLabels.Text("InactivityTimer"),
+        ["7.*.9"] = GXObjectEditorLabels.Text("MaximumAckRequests")
+    };
+    /// <summary>Creates descriptors inside an initially empty compression rule.</summary>
+    private static readonly IReadOnlyDictionary<string, Func<object>> RuleFactories = new Dictionary<string, Func<object>>
+    {
+        ["1"] = () => new GXStructure { new GXEnum(0), (byte)0, (byte)0, new GXEnum(0), Array.Empty<byte>(), new GXEnum(0), new GXEnum(0) }
+    };
+    /// <summary>Names the nested descriptor fields in their wire order.</summary>
+    private static IReadOnlyDictionary<string, string> RuleLabels => new Dictionary<string, string>
+    {
+        ["1.*.0"] = GXObjectEditorLabels.Text("FieldId"),
+        ["1.*.1"] = GXObjectEditorLabels.Text("FieldLength"),
+        ["1.*.2"] = GXObjectEditorLabels.Text("FieldPosition"),
+        ["1.*.3"] = GXObjectEditorLabels.Text("DirectionIndicator"),
+        ["1.*.4"] = GXObjectEditorLabels.Text("TargetValue"),
+        ["1.*.5"] = GXObjectEditorLabels.Text("MatchingOperator"),
+        ["1.*.6"] = GXObjectEditorLabels.Text("CompressionDecompressionAction")
+    };
+}

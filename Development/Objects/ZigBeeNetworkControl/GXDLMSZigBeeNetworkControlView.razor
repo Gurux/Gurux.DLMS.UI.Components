@@ -1,0 +1,126 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@* <summary>Displays and edits ZigBeeNetworkControl attributes using COSEM wire types and dialog-based array editors.</summary> *@
+
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS
+@using Gurux.DLMS.Objects
+@using Gurux.DLMS.Enums
+@using Gurux.DLMS.Objects.Enums
+@inherits GXDLMSObjectViewBase<GXDLMSZigBeeNetworkControl>
+
+<section class="gx-network-view" @key="Target">
+    <GXObjectViewHeader Target="Target" Edit="Edit" Error="@ActionError" />
+    <fieldset class="gx-object-fields">
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 2)
+        {
+            <GXAttributeField Edit="Edit" Index="2" Label='@GXObjectEditorLabels.Text("EnableDisableJoining")' Enabled="CanEditAttribute(2)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 3)
+        {
+            <GXAttributeField Edit="Edit" Index="3" Label='@GXObjectEditorLabels.Text("JoinTimeout")' Enabled="CanEditAttribute(3)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
+        {
+            <GXAttributeField Edit="Edit" Index="4" Label='@GXObjectEditorLabels.Text("ActiveDevices")' Enabled="CanEditAttribute(4)" Columns='@(GXObjectEditorLabels.Columns("MacAddress", "Status", "MaxRssi", "AverageRssi", "MinRssi", "MaxLqi", "AverageLqi", "MinLqi", "LastCommunication", "NumberOfHops", "TransmissionFailures", "TransmissionSuccesses", "ApplicationVersion", "StackVersion"))' CreateRow='@(() => new GXStructure { new byte[8], new GXBitString("00000000"), (sbyte)0, (sbyte)0, (sbyte)0, (byte)0, (byte)0, (byte)0, new byte[] { 7, 208, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 }, (byte)0, (byte)0, (byte)0, (byte)0, (byte)0 })' EditorKinds='@(new[] { "hex", "text", "number", "number", "number", "number", "number", "number", "datetime", "number", "number", "number", "number", "number" })' />
+        }
+    </fieldset>
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(3))" OnClick="UnregisterAllDevicesAsync">@GXObjectEditorLabels.Text("UnregisterAllDevices")</GXButton>
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(4))" OnClick="BackupPanAsync">@GXObjectEditorLabels.Text("BackupPan")</GXButton>
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(8))" OnClick="UpdateNetworkKeyAsync">@GXObjectEditorLabels.Text("UpdateNetworkKey")</GXButton>
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(10))" OnClick="CreatePanAsync">@GXObjectEditorLabels.Text("CreatePan")</GXButton>
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(11))" OnClick="RemovePanAsync">@GXObjectEditorLabels.Text("RemovePan")</GXButton>
+    <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("RegisterDevice")' Enabled="CanInvokeMethod(1)" CreateParameters='@(() => new GXStructure { new byte[8], new GXEnum(0), new byte[16], new GXEnum(0) })' OnInvoke="RegisterDeviceAsync" Labels='@(GXObjectEditorLabels.Columns("MacAddress", "KeyType", "Key", "DeviceType"))' InputKinds='@(new[] { "hex", "number", "hex", "number" })' Validate="ValidateRegistration" />
+    <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("UnregisterDevice")' Enabled="CanInvokeMethod(2)" CreateParameters='@(() => new byte[8])' OnInvoke="UnregisterDeviceAsync" InputKind="hex" Validate="ValidateAddress" />
+    <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("RestorePan")' Enabled="CanInvokeMethod(5)" CreateParameters='@(() => new GXStructure { new byte[8], new GXArray() })' OnInvoke="RestorePanAsync" Labels='@(GXObjectEditorLabels.Columns("ExtendedPanId", "Devices"))' InputKinds='@(new[] { "hex", "hex" })' Factories="BackupFactories" PathLabels="BackupLabels" Validate="ValidateBackup" />
+    <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("IdentifyDevice")' Enabled="CanInvokeMethod(6)" CreateParameters='@(() => new byte[8])' OnInvoke="IdentifyDeviceAsync" InputKind="hex" Validate="ValidateAddress" />
+    <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("RemoveMirror")' Enabled="CanInvokeMethod(7)" CreateParameters='@(() => new GXStructure { new byte[8], new GXBitString("00000000") })' OnInvoke="RemoveMirrorAsync" Labels='@(GXObjectEditorLabels.Columns("MacAddress", "MirrorControl"))' InputKinds='@(new[] { "hex", "text" })' Validate="ValidateMirror" />
+    <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("UpdateLinkKey")' Enabled="CanInvokeMethod(9)" CreateParameters='@(() => new byte[8])' OnInvoke="UpdateLinkKeyAsync" InputKind="hex" Validate="ValidateAddress" />
+</section>
+
+@code {
+    /// <summary>Requests the UnregisterAllDevices operation through the host action handler.</summary>
+    private Task UnregisterAllDevicesAsync() => InvokeMethodAsync(3, client => Target.UnregisterAllDevices(client));
+
+    /// <summary>Requests the BackupPan operation through the host action handler.</summary>
+    private Task BackupPanAsync() => InvokeMethodAsync(4, client => Target.BackupPan(client));
+
+    /// <summary>Requests the UpdateNetworkKey operation through the host action handler.</summary>
+    private Task UpdateNetworkKeyAsync() => InvokeMethodAsync(8, client => Target.UpdateNetworkKey(client));
+
+    /// <summary>Requests the CreatePan operation through the host action handler.</summary>
+    private Task CreatePanAsync() => InvokeMethodAsync(10, client => Target.CreatePan(client));
+
+    /// <summary>Requests the RemovePan operation through the host action handler.</summary>
+    private Task RemovePanAsync() => InvokeMethodAsync(11, client => Target.RemovePan(client));
+    /// <summary>Creates PAN backup records in the restore dialog.</summary>
+    private static readonly IReadOnlyDictionary<string, Func<object>> BackupFactories = new Dictionary<string, Func<object>>
+    {
+        ["1"] = () => new GXStructure { new byte[8], new byte[16] }
+    };
+    /// <summary>Names the address and trust-center key inside each backup record.</summary>
+    private static IReadOnlyDictionary<string, string> BackupLabels => new Dictionary<string, string>
+    {
+        ["1.*.0"] = GXObjectEditorLabels.Text("MacAddress"),
+        ["1.*.1"] = GXObjectEditorLabels.Text("HashedTrustCenterLinkKey")
+    };
+    private static string? ValidateAddress(object? value) => value is byte[] { Length: 8 } ? null : Properties.Resources.InvalidValueForTheSelectedDataType;
+    private static string? ValidateRegistration(object? value) => value is GXStructure row
+        && row[0] is byte[] { Length: 8 } && row[2] is byte[] { Length: <= 16 }
+        && Convert.ToByte(row[1]) <= 1 ? null : Properties.Resources.InvalidValueForTheSelectedDataType;
+    private static string? ValidateMirror(object? value) => value is GXStructure row && row[0] is byte[] { Length: 8 }
+        ? null : Properties.Resources.InvalidValueForTheSelectedDataType;
+    private static string? ValidateBackup(object? value) => value is GXStructure row && row[0] is byte[] { Length: 8 }
+        && row[1] is GXArray devices && devices.All(device => device is GXStructure record
+            && record[0] is byte[] { Length: 8 } && record[1] is byte[] { Length: 16 })
+        ? null : Properties.Resources.InvalidValueForTheSelectedDataType;
+    private Task RegisterDeviceAsync(object? value)
+    {
+        var row = (GXStructure)value!;
+        return InvokeMethodAsync(1, client => Target.RegisterDevice(client, (byte[])row[0], Convert.ToByte(row[1]), (byte[])row[2], Convert.ToByte(row[3])));
+    }
+    private Task UnregisterDeviceAsync(object? value) => InvokeMethodAsync(2, client => Target.UnregisterDevice(client, (byte[])value!));
+    private Task IdentifyDeviceAsync(object? value) => InvokeMethodAsync(6, client => Target.IdentifyDevice(client, (byte[])value!));
+    private Task UpdateLinkKeyAsync(object? value) => InvokeMethodAsync(9, client => Target.UpdateLinkKey(client, (byte[])value!));
+    private Task RemoveMirrorAsync(object? value)
+    {
+        var row = (GXStructure)value!;
+        return InvokeMethodAsync(7, client => Target.RemoveMirror(client, (byte[])row[0], (GXBitString)row[1]));
+    }
+    private Task RestorePanAsync(object? value)
+    {
+        var row = (GXStructure)value!;
+        var devices = ((GXArray)row[1]).Cast<GXStructure>().Select(record => new GXDLMSZigBeeBackupDevice
+        {
+            MacAddress = (byte[])record[0], HashedTrustCenterLinkKey = (byte[])record[1]
+        }).ToArray();
+        return InvokeMethodAsync(5, client => Target.RestorePan(client, (byte[])row[0], devices));
+    }
+}

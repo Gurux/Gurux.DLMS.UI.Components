@@ -1,3 +1,4 @@
+@using Gurux.UI.Components.Table
 @*
 // --------------------------------------------------------------------------
 // Gurux Ltd
@@ -47,7 +48,12 @@
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 3)
     {
-        <GXAttributeField Edit="Edit" Index="3" Label="@Properties.Resources.ListeningWindowLabel" Enabled="CanEditAttribute(3)" Columns='@(new[] { Properties.Resources.StartTimeLabel, Properties.Resources.EndTimeLabel })' CreateRow='@(() => new GXStructure { new byte[] { 255, 255, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 }, new byte[] { 255, 255, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 } })' />
+        <GXAttributeTable TItem="KeyValuePair<GXDateTime, GXDateTime>" Edit="Edit" Index="3" Label="@Properties.Resources.ListeningWindowLabel" Enabled="CanEditAttribute(3)" Columns='@(new[] { Properties.Resources.StartTimeLabel, Properties.Resources.EndTimeLabel })' CreateRow='@(() => new GXStructure { new byte[] { 255, 255, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 }, new byte[] { 255, 255, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 } })' Items="@(model => ((GXDLMSAutoAnswer)model).ListeningWindow)">
+            <ItemContent Context="window">
+                <GXTd>@GXDLMSObjectEditState.Format(window.Key)</GXTd>
+                <GXTd>@GXDLMSObjectEditState.Format(window.Value)</GXTd>
+            </ItemContent>
+        </GXAttributeTable>
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
     {
@@ -67,7 +73,11 @@
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 7)
     {
-        <GXAttributeField Edit="Edit" Index="7" Label="@Properties.Resources.AllowedCallers" Enabled="CanEditAttribute(7)" Columns='@(new[] { Properties.Resources.CallerIdentity, Properties.Resources.CallType })' CreateRow='@(() => new GXStructure { Array.Empty<byte>(), new GXEnum(0) })' />
+        <GXAttributeTable TItem="KeyValuePair<string, CallType>" Edit="Edit" Index="7" Label="@Properties.Resources.AllowedCallers" Enabled="CanEditAttribute(7)"
+            Columns='@(new[] { Properties.Resources.CallerIdentity, Properties.Resources.CallType })' CreateRow='@(() => new GXStructure { Array.Empty<byte>(), new GXEnum(0) })'
+            EditorKinds='@(new[] { "text", "number" })' Items="@(model => ((GXDLMSAutoAnswer)model).AllowedCallers)">
+            <ItemContent Context="caller"><GXTd>@caller.Key</GXTd><GXTd>@caller.Value</GXTd></ItemContent>
+        </GXAttributeTable>
     }
 </div>
 </section>

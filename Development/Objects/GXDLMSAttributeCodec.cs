@@ -36,10 +36,11 @@ internal static class GXDLMSAttributeCodec
     /// <summary>Returns the pending or confirmed wire representation of an attribute.</summary>
     /// <param name="target">The DLMS object whose attribute or method is selected.</param>
     /// <param name="index">The one-based COSEM attribute or method index.</param>
+    /// <param name="useConfirmedWire">Whether retained wire values may override the current model.</param>
     /// <returns>The selected or copied value, or null when the source value is null.</returns>
-    public static object? Read(GXDLMSObject target, int index)
+    public static object? Read(GXDLMSObject target, int index, bool useConfirmedWire = true)
     {
-        if (GXDLMSObjectEditState.For(target).TryGetConfirmedAttribute(index, out var confirmed))
+        if (useConfirmedWire && GXDLMSObjectEditState.For(target).TryGetConfirmedAttribute(index, out var confirmed))
         {
             if (target is GXDLMSPppSetup && index == 5 && confirmed is null)
             {
@@ -56,7 +57,8 @@ internal static class GXDLMSAttributeCodec
             {
                 if (received.Length == 6 && model is string && target is not GXDLMSData && target is not GXDLMSRegister
                     && !(target is GXDLMSCoAPSetup && index == 10)
-                    && !(target is GXDLMSMBusPortSetup && index == 2))
+                    && !(target is GXDLMSMBusPortSetup && index == 2)
+                    && !(target is GXDLMSSchcLpwanSetup && index == 2))
                 {
                     return string.Join(".", received);
                 }
@@ -90,6 +92,10 @@ internal static class GXDLMSAttributeCodec
                 return System.Text.Encoding.ASCII.GetBytes(coapSetup.CoAPUriPath ?? string.Empty);
             }
         }
+        if (target is GXDLMSSchcLpwanSetup schc && index == 2)
+        {
+            return (schc.LpwanReference ?? "0.0.0.0.0.0").Split('.').Select(byte.Parse).ToArray();
+        }
         // PPP reports DataType.None until a user name exists, and GetValues
         // returns a combined display string. Its editor still needs both fields.
         if (target is GXDLMSPppSetup ppp && index == 5)
@@ -113,6 +119,20 @@ internal static class GXDLMSAttributeCodec
         {
             return new GXStructure { coap.CaptureTime.AttributeId, coap.CaptureTime.TimeStamp! };
         }
+        // Diagnostic timestamps can be unset before a read or after Reset. Project the
+        // typed model without attempting to encode a missing date as DLMS DateTime.
+        if (target is GXDLMSMBusDiagnostic mbusDiagnostic)
+        {
+            if (index == 9)
+                return new GXStructure { mbusDiagnostic.CaptureTime?.AttributeId!, mbusDiagnostic.CaptureTime?.TimeStamp! };
+            if (index == 5)
+            {
+                var frames = new GXArray();
+                foreach (var frame in mbusDiagnostic.BroadcastFrames ?? [])
+                    frames.Add(new GXStructure { frame.ClientId, frame.Counter, frame.TimeStamp! });
+                return frames;
+            }
+        }
         // Profile cells have already been decoded by the meter read. Re-encoding via capture metadata
         // would lose cells whose capture object's data type has not been read yet.
         if (target is GXDLMSProfileGeneric profile && index == 2)
@@ -129,6 +149,14 @@ internal static class GXDLMSAttributeCodec
                 buffer.Add(cells);
             }
             return buffer;
+        }
+        if (target is GXDLMSWiSunSetup wiSun && index == 13)
+        {
+            if (wiSun.ExcludedChannels.Mask is { } mask) return mask;
+            if (wiSun.ExcludedChannels.Ranges is not { } ranges) return null;
+            var rows = new GXArray();
+            rows.AddRange(ranges.Select(range => (object)new GXStructure { range.StartChannelNumber, range.EndChannelNumber }));
+            return new GXStructure { checked((sbyte)ranges.Count), rows };
         }
         var original = target.GetValues().ElementAtOrDefault(index - 1);
         if (original is null && target.GetDataType(index) == DataType.Array)
@@ -153,13 +181,17 @@ internal static class GXDLMSAttributeCodec
             throw new InvalidOperationException(string.Format(System.Globalization.CultureInfo.CurrentCulture, Properties.Resources.CannotDisplayAttribute01, index, args.Error));
         }
 
+        if (value is object[] values && target.GetDataType(index) == DataType.Array)
+        {
+            var rows = new GXArray();
+            rows.AddRange(values.Select(GXWireValue.Copy)!);
+            return rows;
+        }
         if (value is not byte[] bytes)
         {
             return value;
         }
-        // XmlToValue reads decimal numeric values, matching ValueToXml's output.
-        var translator = new GXDLMSTranslator(TranslatorOutputType.SimpleXml) { Hex = false };
-        translator.DataToXml(bytes, out var xml);
-        return GXDLMSTranslator.XmlToValue(xml);
+        // Decode AXDR directly so nested dates, UTF-8 strings and enums keep their wire types.
+        return GXDLMSClient.GetValue(new GXByteBuffer(bytes));
     }
 }

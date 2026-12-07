@@ -1,4 +1,4 @@
-@*
+﻿@*
 // --------------------------------------------------------------------------
 // Gurux Ltd
 //
@@ -30,6 +30,7 @@
 @* <summary>Displays and edits DLMS special days table values and supported actions.</summary> *@
 
 @namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.UI.Components
 @using System.Globalization
 @using Gurux.DLMS
 @using Gurux.DLMS.Objects
@@ -40,16 +41,132 @@
 <section @key="Target" class="gx-object-view">
     <GXObjectViewHeader Title="@Properties.Resources.SpecialDaysTableObject" Target="Target" Edit="Edit" Error="@ActionError" />
     <GXAttributeField Edit="Edit" Index="2" EditorKinds="@(new[] { "number", "datetime", "number" })" Label="@Properties.Resources.Entries" Enabled="CanEditAttribute(2)" Columns="@(new[] { Properties.Resources.Index, Properties.Resources.SpecialDayDate, Properties.Resources.DayID })" CreateRow="@(() => new GXStructure { (ushort)1, new byte[] { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, (byte)1 })" />
-    <fieldset><legend>@Properties.Resources.Methods</legend>
-    <GXValueField Label="@Properties.Resources.EntryIndex" Value="@EntryIndex" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2))" InputKind="number" OnCommit="value => EntryIndex = value" Validate="text => ValidateParameter(nameof(EntryIndex), text)" />
-    <GXValueField Label="@Properties.Resources.DateYyyyMMDd" Value="@EntryDate" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2))" InputKind="date" OnCommit="value => EntryDate = value" Validate="text => ValidateParameter(nameof(EntryDate), text)" />
-    <GXValueField Label="@Properties.Resources.DayID0255" Value="@DayId" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2))" InputKind="number" OnCommit="value => DayId = value" Validate="text => ValidateParameter(nameof(DayId), text)" />
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="InsertAsync">@Properties.Resources.InsertDay</GXButton>
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(2))" OnClick="DeleteAsync">@Properties.Resources.DeleteDay</GXButton>
-    </fieldset>
+    <div class="special-days-actions">
+        <GXButton type="button" data-special-days-action="insert" Disabled="@(!CanInvokeMethod(1))" OnClick="() => BeginMethod(1)">@Properties.Resources.InsertDay</GXButton>
+        <GXButton type="button" data-special-days-action="delete" Disabled="@(!CanInvokeMethod(2))" OnClick="() => BeginMethod(2)">@Properties.Resources.DeleteDay</GXButton>
+    </div>
 </section>
+@if (_method != 0)
+{
+    <GXDialog @key="(_methodTarget, _method)" Id="@_methodDialogId" Title="@MethodTitle" Save="false" ManageFocus="true"
+        OkButtonTitle=""
+        OnOk="AcceptMethodAsync" OnCancel="CancelMethod" class="gx-object-editor-dialog">
+        <ChildContent>
+            @if (_methodError is not null) { <p role="alert">@_methodError</p> }
+            @if (ActionError is not null) { <p role="alert">@ActionError</p> }
+            @foreach (var field in MethodFields)
+            {
+                <GXValueField @key="field.Name" @ref="_methodFields[field.Name]" Label="@field.Label" Value="@_methodDraft[field.Name]"
+                    Enabled="CanAcceptMethod" InputKind="@field.Kind" OnCommit="value => StageParameter(field.Name, value)"
+                    Validate="value => ValidateParameter(field.Name, value)" />
+            }
+        </ChildContent>
+        <FooterContent>
+            <GXButton type="button" data-special-days-action="accept" Disabled="@(!CanAcceptMethod)" OnClick="AcceptMethodAsync">@Properties.Resources.OK</GXButton>
+        </FooterContent>
+    </GXDialog>
+}
 
 @code {
+    private int _method;
+    private bool _methodSubmitting;
+    private string? _methodError;
+    private GXDLMSSpecialDaysTable? _methodTarget;
+    private readonly string _methodDialogId = $"gx-special-days-method-{Guid.NewGuid():N}";
+    private Dictionary<string, string> _methodDraft = new();
+    private readonly Dictionary<string, GXValueField> _methodFields = new();
+
+    private bool CanAcceptMethod => !_methodSubmitting && _method != 0
+        && ReferenceEquals(Target, _methodTarget) && CanInvokeMethod(_method);
+    private string MethodTitle => _method == 1 ? Properties.Resources.InsertDay : Properties.Resources.DeleteDay;
+    private IEnumerable<(string Name, string Label, string Kind)> MethodFields => new[]
+    {
+        (nameof(EntryIndex), Properties.Resources.EntryIndex, "number"),
+        (nameof(EntryDate), Properties.Resources.DateYyyyMMDd, "date"),
+        (nameof(DayId), Properties.Resources.DayID0255, "number")
+    }.Where(parameter => _method == 1 || parameter.Item1 == nameof(EntryIndex));
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        if (_methodTarget is not null && !ReferenceEquals(Target, _methodTarget)) CloseMethodDialog();
+    }
+
+    private Dictionary<string, string> CaptureParameters() => new()
+    {
+        [nameof(EntryIndex)] = EntryIndex, [nameof(EntryDate)] = EntryDate, [nameof(DayId)] = DayId
+    };
+
+    private void BeginMethod(int method)
+    {
+        if (_methodSubmitting || !CanInvokeMethod(method)) return;
+        _method = method;
+        _methodTarget = Target;
+        _methodDraft = CaptureParameters();
+        _methodFields.Clear();
+        _methodError = ActionError = null;
+    }
+
+    private void StageParameter(string name, string value)
+    {
+        if (!CanAcceptMethod) return;
+        _methodDraft[name] = value;
+        _methodError = null;
+    }
+
+    private void CancelMethod()
+    {
+        if (!_methodSubmitting) CloseMethodDialog();
+    }
+
+    private void CloseMethodDialog()
+    {
+        _method = 0;
+        _methodTarget = null;
+        _methodError = null;
+        _methodFields.Clear();
+    }
+
+    private async Task AcceptMethodAsync()
+    {
+        if (!CanAcceptMethod) return;
+        _methodError = _methodFields.Values.Select(field => field.Error).FirstOrDefault(error => error is not null);
+        if (_methodError is not null) return;
+        foreach (var field in MethodFields)
+        {
+            _methodError = ValidateParameter(field.Name, _methodDraft[field.Name]);
+            if (_methodError is not null) return;
+        }
+
+        var target = Target;
+        var method = _method;
+        var draft = _methodDraft;
+        try
+        {
+            var entry = new GXDLMSSpecialDay { Index = ushort.Parse(draft[nameof(EntryIndex)], CultureInfo.InvariantCulture) };
+            if (method == 1)
+            {
+                entry.Date = GXWireValue.ParseDate(draft[nameof(EntryDate)]);
+                entry.DayId = byte.Parse(draft[nameof(DayId)], CultureInfo.InvariantCulture);
+            }
+            _methodSubmitting = true;
+            await InvokeMethodAsync(method, client => method == 1 ? target.Insert(client, entry) : target.Delete(client, entry));
+            if (!IsDisposed && ReferenceEquals(Target, target) && _method == method && ActionError is null)
+            {
+                EntryIndex = draft[nameof(EntryIndex)];
+                EntryDate = draft[nameof(EntryDate)];
+                DayId = draft[nameof(DayId)];
+                CloseMethodDialog();
+            }
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            if (!IsDisposed && ReferenceEquals(Target, target) && _method == method) _methodError = ex.Message;
+        }
+        finally { _methodSubmitting = false; }
+    }
+
+
     /// <summary>
     /// Entry index entered for the selected operation.
     /// </summary>

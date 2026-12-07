@@ -1,3 +1,4 @@
+@using Gurux.UI.Components.Table
 @*
 // --------------------------------------------------------------------------
 // Gurux Ltd
@@ -48,8 +49,13 @@
         <GXAttributeField Edit="Edit" Index="9" Label="@Properties.Resources.DeviceTypeLabel2" Enabled="CanEditAttribute(9)" EnumType="typeof(MBusDeviceType)" />
         <GXAttributeField Edit="Edit" Index="10" Label="@Properties.Resources.MaximumPDUSizeLabel" Enabled="CanEditAttribute(10)" />
     </fieldset>
-    <GXAttributeField Edit="Edit" Index="11" Label="@Properties.Resources.ListeningWindows" Enabled="CanEditAttribute(11)"
-        Columns='@(new[] { Properties.Resources.Start, Properties.Resources.End })' EditorKinds='@(new[] { "datetime", "datetime" })' CreateRow="CreateListeningWindow" />
+    <GXAttributeTable TItem="KeyValuePair<GXDateTime, GXDateTime>" Edit="Edit" Index="11" Label="@Properties.Resources.ListeningWindows" Enabled="CanEditAttribute(11)"
+        Columns='@(new[] { Properties.Resources.Start, Properties.Resources.End })' EditorKinds='@(new[] { "datetime", "datetime" })' CreateRow="CreateListeningWindow" Items="@(model => ((GXDLMSMBusPortSetup)model).ListeningWindow)">
+            <ItemContent Context="window">
+                <GXTd>@GXDLMSObjectEditState.Format(window.Key)</GXTd>
+                <GXTd>@GXDLMSObjectEditState.Format(window.Value)</GXTd>
+            </ItemContent>
+        </GXAttributeTable>
 </section>
 
 @code {

@@ -31,6 +31,7 @@
 
 @namespace Gurux.DLMS.UI.Components.Objects
 @using System.Globalization
+@using Gurux.UI.Components
 @using Gurux.DLMS
 @using Gurux.DLMS.Objects
 @using Gurux.DLMS.Enums
@@ -40,24 +41,159 @@
 <section @key="Target" class="gx-object-view">
     <GXObjectViewHeader Title="@Properties.Resources.ScheduleObject" Target="Target" Edit="Edit" Error="@ActionError" />
     <GXAttributeField Edit="Edit" Index="2" EditorKinds="@(new[] { "number", "bool", "logicalname", "number", "datetime", "number", "text", "text", "datetime", "datetime" })" Label="@Properties.Resources.Entries" Enabled="CanEditAttribute(2)" Columns="@(new[] { Properties.Resources.Index, Properties.Resources.Enable, Properties.Resources.LogicalName, Properties.Resources.Selector, Properties.Resources.SwitchTime, Properties.Resources.ValidityWindow, Properties.Resources.ExecWeekdays, Properties.Resources.ExecSpecDays, Properties.Resources.Begin, Properties.Resources.End })" CreateRow="@(() => new GXStructure { (ushort)1, true, new byte[6], (ushort)0, new byte[4], (ushort)0, new GXBitString("0000000"), new GXBitString("0"), new byte[] { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, new byte[] { 0xFF, 0xFF, 0xFF, 0xFF, 0xFF } })" />
-    <fieldset><legend>@Properties.Resources.Methods</legend>
-    <GXValueField Label="@Properties.Resources.EntryIndex" Value="@EntryIndex" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="number" OnCommit="value => EntryIndex = value" Validate="text => ValidateParameter(nameof(EntryIndex), text)" />
-    <GXValueField Label="@Properties.Resources.EntryEnabled" InputKind="bool" Value="@EntryEnabled.ToString()" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2))" OnCommit="value => EntryEnabled = bool.Parse(value)" Validate="@(text => bool.TryParse(text, out _) ? null : Properties.Resources.EnterTrueOrFalse)" />
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="SetEnabledAsync">@Properties.Resources.ApplyEnableDisable</GXButton>
-    <GXValueField Label="@Properties.Resources.ScriptLogicalName" Value="@ScriptLogicalName" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="text" OnCommit="value => ScriptLogicalName = value" Validate="text => ValidateParameter(nameof(ScriptLogicalName), text)" />
-    <GXValueField Label="@Properties.Resources.ScriptSelector2" Value="@ScriptSelector" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="number" OnCommit="value => ScriptSelector = value" Validate="text => ValidateParameter(nameof(ScriptSelector), text)" />
-    <GXValueField Label="@Properties.Resources.SwitchTimeHHMmSs" Value="@SwitchTime" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="time" OnCommit="value => SwitchTime = value" Validate="text => ValidateParameter(nameof(SwitchTime), text)" />
-    <GXValueField Label="@Properties.Resources.ValidityWindow2" Value="@ValidityWindow" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="number" OnCommit="value => ValidityWindow = value" Validate="text => ValidateParameter(nameof(ValidityWindow), text)" />
-    <GXValueField Label="@Properties.Resources.WeekdayFlags0127" Value="@ExecWeekdays" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="number" OnCommit="value => ExecWeekdays = value" Validate="text => ValidateParameter(nameof(ExecWeekdays), text)" />
-    <GXValueField Label="@Properties.Resources.SpecialDayBitString" Value="@ExecSpecialDays" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="text" OnCommit="value => ExecSpecialDays = value" Validate="text => ValidateParameter(nameof(ExecSpecialDays), text)" />
-    <GXValueField Label="@Properties.Resources.BeginDateYyyyMMDd" Value="@BeginDate" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="date" OnCommit="value => BeginDate = value" Validate="text => ValidateParameter(nameof(BeginDate), text)" />
-    <GXValueField Label="@Properties.Resources.EndDateYyyyMMDd" Value="@EndDate" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2) || CanInvokeMethod(3))" InputKind="date" OnCommit="value => EndDate = value" Validate="text => ValidateParameter(nameof(EndDate), text)" />
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(2))" OnClick="InsertAsync">@Properties.Resources.InsertEntry</GXButton>
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(3))" OnClick="DeleteAsync">@Properties.Resources.DeleteEntry</GXButton>
-    </fieldset>
+    <div class="schedule-actions">
+        <GXButton type="button" data-schedule-action="enable" Disabled="@(!CanInvokeMethod(1))" OnClick="() => BeginMethod(1)">@Properties.Resources.ApplyEnableDisable</GXButton>
+        <GXButton type="button" data-schedule-action="insert" Disabled="@(!CanInvokeMethod(2))" OnClick="() => BeginMethod(2)">@Properties.Resources.InsertEntry</GXButton>
+        <GXButton type="button" data-schedule-action="delete" Disabled="@(!CanInvokeMethod(3))" OnClick="() => BeginMethod(3)">@Properties.Resources.DeleteEntry</GXButton>
+    </div>
 </section>
+@if (_method != 0)
+{
+    <GXDialog @key="(_methodTarget, _method)" Id="@_methodDialogId" Title="@MethodTitle" Save="false" ManageFocus="true"
+        OkButtonTitle=""
+        OnOk="AcceptMethodAsync" OnCancel="CancelMethod" class="gx-object-editor-dialog">
+        <ChildContent>
+            @if (_methodError is not null) { <p role="alert">@_methodError</p> }
+            @if (ActionError is not null) { <p role="alert">@ActionError</p> }
+            @foreach (var field in MethodFields)
+            {
+                <GXValueField @key="field.Name" @ref="_methodFields[field.Name]" Label="@field.Label" Value="@_methodDraft[field.Name]"
+                    Enabled="CanAcceptMethod" InputKind="@field.Kind" OnCommit="value => StageParameter(field.Name, value)"
+                    Validate="value => ValidateParameter(field.Name, value)" />
+            }
+        </ChildContent>
+        <FooterContent>
+            <GXButton type="button" data-schedule-action="accept" Disabled="@(!CanAcceptMethod)" OnClick="AcceptMethodAsync">@Properties.Resources.OK</GXButton>
+        </FooterContent>
+    </GXDialog>
+}
+
 
 @code {
+    private int _method;
+    private bool _methodSubmitting;
+    private string? _methodError;
+    private GXDLMSSchedule? _methodTarget;
+    private readonly string _methodDialogId = $"gx-schedule-method-{Guid.NewGuid():N}";
+    private Dictionary<string, string> _methodDraft = new();
+    private readonly Dictionary<string, GXValueField> _methodFields = new();
+
+    private bool CanAcceptMethod => !_methodSubmitting && _method != 0
+        && ReferenceEquals(Target, _methodTarget) && CanInvokeMethod(_method);
+    private string MethodTitle => _method switch
+    {
+        1 => Properties.Resources.ApplyEnableDisable,
+        2 => Properties.Resources.InsertEntry,
+        _ => Properties.Resources.DeleteEntry
+    };
+
+    private IEnumerable<(string Name, string Label, string Kind)> MethodFields => new[]
+    {
+        (nameof(EntryIndex), Properties.Resources.EntryIndex, "number"),
+        (nameof(EntryEnabled), Properties.Resources.EntryEnabled, "bool"),
+        (nameof(ScriptLogicalName), Properties.Resources.ScriptLogicalName, "text"),
+        (nameof(ScriptSelector), Properties.Resources.ScriptSelector2, "number"),
+        (nameof(SwitchTime), Properties.Resources.SwitchTimeHHMmSs, "time"),
+        (nameof(ValidityWindow), Properties.Resources.ValidityWindow2, "number"),
+        (nameof(ExecWeekdays), Properties.Resources.WeekdayFlags0127, "number"),
+        (nameof(ExecSpecialDays), Properties.Resources.SpecialDayBitString, "text"),
+        (nameof(BeginDate), Properties.Resources.BeginDateYyyyMMDd, "date"),
+        (nameof(EndDate), Properties.Resources.EndDateYyyyMMDd, "date")
+    }.Where(parameter => _method == 2 || parameter.Item1 == nameof(EntryIndex) || _method == 1 && parameter.Item1 == nameof(EntryEnabled));
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        if (_methodTarget is not null && !ReferenceEquals(Target, _methodTarget)) CloseMethodDialog();
+    }
+
+    private Dictionary<string, string> CaptureParameters() => new()
+    {
+        [nameof(EntryIndex)] = EntryIndex, [nameof(EntryEnabled)] = EntryEnabled.ToString(),
+        [nameof(ScriptLogicalName)] = ScriptLogicalName, [nameof(ScriptSelector)] = ScriptSelector,
+        [nameof(SwitchTime)] = SwitchTime, [nameof(ValidityWindow)] = ValidityWindow,
+        [nameof(ExecWeekdays)] = ExecWeekdays, [nameof(ExecSpecialDays)] = ExecSpecialDays,
+        [nameof(BeginDate)] = BeginDate, [nameof(EndDate)] = EndDate
+    };
+
+    private void BeginMethod(int method)
+    {
+        if (_methodSubmitting || !CanInvokeMethod(method)) return;
+        _method = method;
+        _methodTarget = Target;
+        _methodDraft = CaptureParameters();
+        _methodFields.Clear();
+        _methodError = ActionError = null;
+    }
+
+    private void StageParameter(string name, string value)
+    {
+        if (!CanAcceptMethod) return;
+        _methodDraft[name] = value;
+        _methodError = null;
+    }
+
+    private void CancelMethod()
+    {
+        if (!_methodSubmitting) CloseMethodDialog();
+    }
+
+    private void CloseMethodDialog()
+    {
+        _method = 0;
+        _methodTarget = null;
+        _methodError = null;
+        _methodFields.Clear();
+    }
+
+    private async Task AcceptMethodAsync()
+    {
+        if (!CanAcceptMethod) return;
+        _methodError = _methodFields.Values.Select(field => field.Error).FirstOrDefault(error => error is not null);
+        if (_methodError is not null) return;
+        foreach (var field in MethodFields)
+        {
+            _methodError = ValidateParameter(field.Name, _methodDraft[field.Name]);
+            if (_methodError is not null) return;
+        }
+
+        var target = Target;
+        var method = _method;
+        var draft = _methodDraft;
+        try
+        {
+            var entry = method == 2 ? ReadEntry(draft)
+                : new GXScheduleEntry { Index = ushort.Parse(draft[nameof(EntryIndex)], CultureInfo.InvariantCulture) };
+            var enabled = bool.Parse(draft[nameof(EntryEnabled)]);
+            _methodSubmitting = true;
+            await InvokeMethodAsync(method, client => method switch
+            {
+                1 => enabled ? target.Enable(client, entry) : target.Disable(client, entry),
+                2 => target.Insert(client, entry),
+                _ => target.Delete(client, entry)
+            });
+            if (!IsDisposed && ReferenceEquals(Target, target) && _method == method && ActionError is null)
+            {
+                EntryIndex = draft[nameof(EntryIndex)];
+                EntryEnabled = enabled;
+                ScriptLogicalName = draft[nameof(ScriptLogicalName)];
+                ScriptSelector = draft[nameof(ScriptSelector)];
+                SwitchTime = draft[nameof(SwitchTime)];
+                ValidityWindow = draft[nameof(ValidityWindow)];
+                ExecWeekdays = draft[nameof(ExecWeekdays)];
+                ExecSpecialDays = draft[nameof(ExecSpecialDays)];
+                BeginDate = draft[nameof(BeginDate)];
+                EndDate = draft[nameof(EndDate)];
+                CloseMethodDialog();
+            }
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            if (!IsDisposed && ReferenceEquals(Target, target) && _method == method) _methodError = ex.Message;
+        }
+        finally { _methodSubmitting = false; }
+    }
+
     /// <summary>
     /// Entry index entered for the selected operation.
     /// </summary>
@@ -106,31 +242,34 @@
     private GXScheduleEntry ReadIndex() => new GXScheduleEntry { Index = ushort.Parse(EntryIndex, CultureInfo.InvariantCulture) };
     /// <summary>Validates the schedule inputs and builds a complete schedule entry.</summary>
     /// <returns>Validates the schedule inputs and builds a complete schedule entry.</returns>
-    private GXScheduleEntry ReadEntry()
+    private GXScheduleEntry ReadEntry(IReadOnlyDictionary<string, string>? values = null)
     {
-        if (ScriptLogicalName.Split('.').Length != 6 || ScriptLogicalName.Split('.').Any(p => !byte.TryParse(p, out _)))
+        values ??= CaptureParameters();
+        var logicalName = values[nameof(ScriptLogicalName)];
+        if (logicalName.Split('.').Length != 6 || logicalName.Split('.').Any(p => !byte.TryParse(p, out _)))
         {
             throw new FormatException(Properties.Resources.AScriptLogicalNameRequiresSixByteValues);
         }
-        var weekdays = byte.Parse(ExecWeekdays, CultureInfo.InvariantCulture);
+        var weekdays = byte.Parse(values[nameof(ExecWeekdays)], CultureInfo.InvariantCulture);
         if (weekdays > 127)
         {
             throw new FormatException(Properties.Resources.WeekdayFlagsMustBeBetween0And127);
         }
-        if (string.IsNullOrEmpty(ExecSpecialDays) || ExecSpecialDays.Any(c => c != '0' && c != '1'))
+        var specialDays = values[nameof(ExecSpecialDays)];
+        if (string.IsNullOrEmpty(specialDays) || specialDays.Any(c => c != '0' && c != '1'))
         {
             throw new FormatException(Properties.Resources.EnterTheSpecialDayFlagsAsABinaryBitString);
         }
-        var entry = ReadIndex();
-        entry.Enable = EntryEnabled;
-        entry.Script = new GXDLMSScriptTable(ScriptLogicalName);
-        entry.ScriptSelector = ushort.Parse(ScriptSelector, CultureInfo.InvariantCulture);
-        entry.SwitchTime = new GXTime(SwitchTime, CultureInfo.InvariantCulture);
-        entry.ValidityWindow = ushort.Parse(ValidityWindow, CultureInfo.InvariantCulture);
+        var entry = new GXScheduleEntry { Index = ushort.Parse(values[nameof(EntryIndex)], CultureInfo.InvariantCulture) };
+        entry.Enable = bool.Parse(values[nameof(EntryEnabled)]);
+        entry.Script = new GXDLMSScriptTable(logicalName);
+        entry.ScriptSelector = ushort.Parse(values[nameof(ScriptSelector)], CultureInfo.InvariantCulture);
+        entry.SwitchTime = new GXTime(values[nameof(SwitchTime)], CultureInfo.InvariantCulture);
+        entry.ValidityWindow = ushort.Parse(values[nameof(ValidityWindow)], CultureInfo.InvariantCulture);
         entry.ExecWeekdays = (Weekdays)weekdays;
-        entry.ExecSpecDays = ExecSpecialDays;
-        entry.BeginDate = GXWireValue.ParseDate(BeginDate);
-        entry.EndDate = GXWireValue.ParseDate(EndDate);
+        entry.ExecSpecDays = specialDays;
+        entry.BeginDate = GXWireValue.ParseDate(values[nameof(BeginDate)]);
+        entry.EndDate = GXWireValue.ParseDate(values[nameof(EndDate)]);
         var dateParts = DateTimeSkips.Year | DateTimeSkips.Month | DateTimeSkips.Day;
         if ((entry.BeginDate.Skip & dateParts) == 0 && (entry.EndDate.Skip & dateParts) == 0 && entry.BeginDate.Value > entry.EndDate.Value)
         {
@@ -164,6 +303,9 @@
         {
             switch (field)
             {
+                case nameof(EntryEnabled):
+                    bool.Parse(text);
+                    break;
                 case nameof(EntryIndex):
                     {
                         ushort.Parse(text, CultureInfo.InvariantCulture);

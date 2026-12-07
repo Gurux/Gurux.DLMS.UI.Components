@@ -35,8 +35,8 @@
 @if (TypePaths?.Any(path => Matches(path, Prefix)) == true)
 {
     <div class="gx-wire-typed">
-    <div class="gx-dialog-field"><GXLabel>@Properties.Resources.Type</GXLabel><GXDraftInput EnumType="typeof(Gurux.DLMS.Enums.DataType)" Value="@(((int)GXDLMSConverter.GetDLMSDataType(Value!)).ToString())" ValueChanged="ChangeDataType" Disabled="Disabled" /></div>
-    <div class="gx-dialog-field"><GXLabel>@Properties.Resources.Value</GXLabel><GXWireValueEditor @ref="_typedEditor" Value="Value" ValueChanged="ValueChanged" InputKind="InputKind" Disabled="Disabled" /></div>
+    <div class="gx-dialog-field"><GXLabel>@Properties.Resources.Type</GXLabel><GXDraftInput EnumType="typeof(Gurux.DLMS.Enums.DataType)" EnumValues="@(AllowedTypes?.Cast<Enum>().ToArray())" Value="@(((int)GXDLMSConverter.GetDLMSDataType(Value!)).ToString())" ValueChanged="ChangeDataType" Disabled="Disabled" /></div>
+    <div class="gx-dialog-field"><GXLabel>@Properties.Resources.Value</GXLabel><GXWireValueEditor @ref="_typedEditor" Value="Value" ValueChanged="ValueChanged" InputKind="@InputKind" Labels="Labels" Paths="Paths" InputKinds="InputKinds" PathLabels="PathLabels" PathKinds="PathKinds" PathFactories="PathFactories" Prefix="@Prefix" TypePaths="@(TypePaths?.Where(path => !Matches(path, Prefix)).ToArray())" TypeFactories="TypeFactories" TypeChoices="TypeChoices" AllowMemberEditing="@(Value is GXArray or GXStructure && TypeFactories?.ContainsKey(GXDLMSConverter.GetDLMSDataType(Value)) != true)" Disabled="Disabled" /></div>
     </div>
 }
 else if (Value is GXStructure or GXArray)
@@ -49,16 +49,16 @@ else if (Value is GXStructure or GXArray)
                 <GXLabel>@(Labels?.ElementAtOrDefault(cell) ?? Resolve(PathLabels, ChildPath(cell)) ?? string.Format(System.Globalization.CultureInfo.CurrentCulture, Properties.Resources.Value0, cell + 1))</GXLabel>
                 <GXWireValueEditor @key="cell" @ref="_children[cell]" Value="@(Paths is null ? values[cell] : AtPath(Value, Paths[cell]))" ValueChanged="value => ChangeCell(cell, value)"
                     InputKind="@(InputKinds?.ElementAtOrDefault(cell) ?? Resolve(PathKinds, ChildPath(cell)) ?? (InputKind == "hex" && values.ElementAtOrDefault(cell) is byte[] ? "hex" : null))"
-                    PathLabels="PathLabels" PathKinds="PathKinds" PathFactories="PathFactories" TypePaths="TypePaths" Prefix="@ChildPath(cell)" Disabled="Disabled" />
-                @if (Value is GXArray) { <GXButton type="button" Disabled="Disabled" OnClick="() => RemoveItem(cell)">@Properties.Resources.Remove</GXButton> }
+                    PathLabels="PathLabels" PathKinds="PathKinds" PathFactories="PathFactories" TypeChoices="TypeChoices" TypePaths="@(AllowMemberEditing ? new[] { ChildPath(cell) } : TypePaths)" Prefix="@ChildPath(cell)" Disabled="Disabled" />
+                @if (Value is GXArray || AllowMemberEditing) { <GXButton type="button" Disabled="Disabled" OnClick="() => RemoveItem(cell)">@Properties.Resources.Remove</GXButton> }
             </div>
         }
     </div>
-    @if (Value is GXArray) { <GXButton type="button" Disabled="@(Disabled || _itemTemplate is null && ArrayFactory is null)" OnClick="AddItem">@Properties.Resources.Add</GXButton> }
+    @if (Value is GXArray || AllowMemberEditing) { <GXButton type="button" Disabled="@(Disabled || _itemTemplate is null && ArrayFactory is null)" OnClick="AddItem">@Properties.Resources.Add</GXButton> }
 }
 else
 {
-    <GXDraftInput Label="@Properties.Resources.Value" Value="@Text" ValueChanged="ChangeText" InputKind="@Kind" Disabled="Disabled" />
+    <GXDraftInput Label="@Properties.Resources.Value" Value="@Text" ValueChanged="ChangeText" InputKind="@Kind" EnumType="EnumType" Disabled="Disabled" />
 }
 @if (Error is not null) { <p role="alert">@Error</p> }
 
@@ -123,6 +123,16 @@ else
     /// Path prefix identifying this value within a nested structure.
     /// </summary>
     [Parameter] public string Prefix { get; set; } = string.Empty;
+    /// <summary>Gets or sets the enumeration used for a scalar method parameter.</summary>
+    [Parameter] public Type? EnumType { get; set; }
+    /// <summary>Gets or sets defaults for structured CHOICE alternatives.</summary>
+    [Parameter] public IReadOnlyDictionary<Gurux.DLMS.Enums.DataType, Func<object>>? TypeFactories { get; set; }
+    /// <summary>Gets or sets the permitted CHOICE data types at each editor path.</summary>
+    [Parameter] public IReadOnlyDictionary<string, Gurux.DLMS.Enums.DataType[]>? TypeChoices { get; set; }
+    /// <summary>Gets the permitted type alternatives for the current CHOICE path.</summary>
+    private Gurux.DLMS.Enums.DataType[]? AllowedTypes => TypeChoices?.FirstOrDefault(pair => Matches(pair.Key, Prefix)).Value;
+    /// <summary>Gets or sets whether a schema-free CHOICE collection permits adding and removing typed members.</summary>
+    [Parameter] public bool AllowMemberEditing { get; set; }
     /// <summary>
     /// Factories used to create array entries at matching value paths.
     /// </summary>
@@ -294,16 +304,17 @@ else
     /// <returns>True when the requested condition is satisfied; otherwise, false.</returns>
     private static bool Matches(string pattern, string path) => System.Text.RegularExpressions.Regex.IsMatch(path, "^" + System.Text.RegularExpressions.Regex.Escape(pattern).Replace("\\*", "[0-9]+") + "$");
     /// <summary>Gets the factory configured for new elements at the current array path.</summary>
-    private Func<object>? ArrayFactory => PathFactories?.FirstOrDefault(pair => Matches(pair.Key, Prefix)).Value;
+    private Func<object>? ArrayFactory => PathFactories?.FirstOrDefault(pair => Matches(pair.Key, Prefix)).Value
+        ?? (AllowMemberEditing ? () => (int)0 : null);
     /// <summary>Appends a new array element using its configured factory or inferred template.</summary>
     /// <returns>A task that completes when the request or callback has finished.</returns>
     private System.Threading.Tasks.Task AddItem()
     {
-        if (Disabled || Value is not GXArray || _itemTemplate is null && ArrayFactory is null)
+        if (Disabled || Value is not (GXArray or GXStructure) || Value is GXStructure && !AllowMemberEditing || _itemTemplate is null && ArrayFactory is null)
         {
             return System.Threading.Tasks.Task.CompletedTask;
         }
-        var copy = (GXArray)GXWireValue.Copy(Value)!;
+        var copy = (IList<object>)GXWireValue.Copy(Value)!;
         copy.Add(GXWireValue.Copy(ArrayFactory?.Invoke() ?? _itemTemplate)!);
         return ValueChanged.InvokeAsync(copy);
     }
@@ -312,11 +323,11 @@ else
     /// <returns>A task that completes when the request or callback has finished.</returns>
     private System.Threading.Tasks.Task RemoveItem(int index)
     {
-        if (Disabled || Value is not GXArray)
+        if (Disabled || Value is not (GXArray or GXStructure) || Value is GXStructure && !AllowMemberEditing)
         {
             return System.Threading.Tasks.Task.CompletedTask;
         }
-        var copy = (GXArray)GXWireValue.Copy(Value)!;
+        var copy = (IList<object>)GXWireValue.Copy(Value)!;
         copy.RemoveAt(index);
         _children.Clear();
         return ValueChanged.InvokeAsync(copy);
@@ -333,7 +344,11 @@ else
         try
         {
             var type = (Gurux.DLMS.Enums.DataType)int.Parse(text);
-            object? value = type switch
+            if (AllowedTypes is not null && !AllowedTypes.Contains(type))
+            {
+                throw new FormatException(Properties.Resources.InvalidValueForTheSelectedDataType);
+            }
+            object? value = TypeFactories?.TryGetValue(type, out var create) == true ? create() : type switch
             {
                 Gurux.DLMS.Enums.DataType.None => null,
                 Gurux.DLMS.Enums.DataType.Boolean => false,

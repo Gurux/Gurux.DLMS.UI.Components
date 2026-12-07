@@ -1,3 +1,4 @@
+@using Gurux.UI.Components.Table
 @*
 // --------------------------------------------------------------------------
 // Gurux Ltd
@@ -55,11 +56,20 @@
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 5)
     {
-        <GXAttributeField Edit="Edit" Index="5" Label="@Properties.Resources.CallingWindowLabel" Enabled="CanEditAttribute(5)" Columns='@(new[] { Properties.Resources.StartTimeLabel, Properties.Resources.EndTimeLabel })' CreateRow='@(() => new GXStructure { new byte[] { 255, 255, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 }, new byte[] { 255, 255, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 } })' />
+        <GXAttributeTable TItem="KeyValuePair<GXDateTime, GXDateTime>" Edit="Edit" Index="5" EditorKinds="@(new[] { "datetime", "datetime" })" Label="@Properties.Resources.CallingWindowLabel" Enabled="CanEditAttribute(5)" Columns='@(new[] { Properties.Resources.StartTimeLabel, Properties.Resources.EndTimeLabel })' CreateRow='@(() => new GXStructure { new byte[] { 255, 255, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 }, new byte[] { 255, 255, 1, 1, 255, 0, 0, 0, 0, 128, 0, 0 } })' Items="@(model => ((GXDLMSAutoConnect)model).CallingWindow)">
+            <ItemContent Context="window">
+                <GXTd>@GXDLMSObjectEditState.Format(window.Key)</GXTd>
+                <GXTd>@GXDLMSObjectEditState.Format(window.Value)</GXTd>
+            </ItemContent>
+        </GXAttributeTable>
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 6)
     {
-        <GXAttributeField Edit="Edit" Index="6" Label="@Properties.Resources.DestinationLabel" Enabled="CanEditAttribute(6)" Columns='@(new[] { Properties.Resources.DestinationLabel })' CreateRow='@(() => Target.Version == 0 ? (object)string.Empty : Array.Empty<byte>())' />
+        <GXAttributeTable TItem="string" Edit="Edit" Index="6" Label="@Properties.Resources.DestinationLabel" Enabled="CanEditAttribute(6)"
+            Columns='@(new[] { Properties.Resources.DestinationLabel })' CreateRow='@(() => Target.Version == 0 ? (object)string.Empty : Array.Empty<byte>())'
+            InputKind="text" Items="@(model => ((GXDLMSAutoConnect)model).Destinations ?? [])">
+            <ItemContent Context="destination"><GXTd>@destination</GXTd></ItemContent>
+        </GXAttributeTable>
     }
 </div>
 </section>

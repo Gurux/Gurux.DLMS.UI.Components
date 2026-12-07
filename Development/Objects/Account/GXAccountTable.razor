@@ -33,19 +33,25 @@
 @using Gurux.DLMS.Objects.Enums
 @using Gurux.UI.Components
 @using Gurux.UI.Components.Table
+@using Gurux.UI.Components.ContextMenu
 
 <div class="account-reference-table">
     @if (!Editing && Error is not null) { <p role="alert">@Error</p> }
     <div class="account-table-scroll">
-        <GXTable @key="(Edit, Index, GXDLMSObjectEditState.Format(Rows))" TItem="int" ItemsProvider="ProvideRows" Filter="false" Menu="false" Total="false" ShowAllData="true" AllowColumnCustomization="false" OnRowChanged="SelectRow" aria-label="@Title">
+        <GXTable @key="(Edit, Index, GXDLMSObjectEditState.Format(Rows))" TItem="int" ItemsProvider="ProvideRows" Active="SelectedRow" Filter="false" Menu="CanEditNow" Total="false" ShowAllData="true" AllowColumnCustomization="false" OnRowChanged="SelectRow" aria-label="@Title">
+            <MenuContent>
+                @if (CanEditNow && HasSelection)
+                {
+                    <GXContextMenuItem Text="@Properties.Resources.Edit" OnClick="BeginEdit" />
+                    <GXContextMenuItem Text="@Properties.Resources.Remove" OnClick="BeginRemove" />
+                }
+            </MenuContent>
             <HeaderContent Context="unused">@foreach (var header in Headers) { <GXTh TItem="int" Name="@header">@header</GXTh> }</HeaderContent>
             <ItemContent Context="row">@foreach (var cell in Cells(row)) { <GXTd @ondblclick="() => EditRow(row)">@cell</GXTd> }</ItemContent>
         </GXTable>
     </div>
     <div class="account-table-actions">
         <GXButton type="button" Disabled="@(!Enabled)" OnClick="BeginAdd">@Properties.Resources.Add</GXButton>
-        <GXButton type="button" Disabled="@(!Enabled || !HasSelection)" OnClick="BeginEdit">@Properties.Resources.Edit</GXButton>
-        <GXButton type="button" Disabled="@(!Enabled || !HasSelection)" OnClick="BeginRemove">@Properties.Resources.Remove</GXButton>
     </div>
     @if (Editing)
     {

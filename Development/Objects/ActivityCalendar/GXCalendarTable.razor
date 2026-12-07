@@ -33,22 +33,21 @@
 @using Gurux.DLMS.Objects
 @using Gurux.UI.Components
 @using Gurux.UI.Components.Table
+@using Gurux.UI.Components.ContextMenu
 
 <fieldset class="gx-calendar-table"><legend>@Label</legend>
 @if (!Editing && Error is not null) { <p role="alert">@Error</p> }
 <div class="gx-calendar-scroll">
-    <GXTable @key="TableKey" TItem="int" ItemsProvider="GetRows" Save="false" ShowAllData="true" Total="false" Filter="false" Menu="false" CanEdit="false">
+    <GXTable @key="TableKey" TItem="int" @bind-Active="SelectedRow" ItemsProvider="GetRows" Save="false" ShowAllData="true" Total="false" Filter="false" Menu="@(Kind == 2 || Writable)" CanEdit="false">
+        <MenuContent>
+            @if (Kind == 2) { <GXContextMenuItem Text="@Properties.Resources.Actions" OnClick="() => SelectDay(SelectedRow)" /> }
+            @if (Writable) { <GXContextMenuItem Text="@Properties.Resources.Edit" OnClick="() => LoadRow(SelectedRow)" /><GXContextMenuItem Text="@Properties.Resources.Remove" OnClick="() => BeginRemove(SelectedRow, false)" /> }
+        </MenuContent>
         <HeaderContent>
             @foreach (var header in Headers) { <GXTh TItem="int" Name="@header">@header</GXTh> }
-            <GXTh TItem="int" Name="Edit">@Properties.Resources.Edit2</GXTh>
         </HeaderContent>
         <ItemContent Context="row">
             @foreach (var cell in RowCells(row)) { <GXTd>@cell</GXTd> }
-            <GXTd>
-                @if (Kind == 2) { <GXButton type="button" OnClick="() => SelectDay(row)">@Properties.Resources.Actions</GXButton> }
-                <GXButton type="button" Disabled="@(!Enabled)" OnClick="() => LoadRow(row)">@Properties.Resources.Edit</GXButton>
-                <GXButton type="button" Disabled="@(!Enabled)" OnClick="() => BeginRemove(row, false)">@Properties.Resources.Remove</GXButton>
-            </GXTd>
         </ItemContent>
     </GXTable>
 </div>
@@ -56,11 +55,13 @@
 @if (Kind == 2 && SelectedRow >= 0 && SelectedRow < RowCount)
 {
     <fieldset><legend>@Properties.Resources.DayActions</legend>
-    <GXTable @key="ActionTableKey" TItem="int" ItemsProvider="GetActions" Save="false" ShowAllData="true" Total="false" Filter="false" Menu="false" CanEdit="false">
-        <HeaderContent><GXTh TItem="int" Name="Time">@Properties.Resources.StartTime</GXTh><GXTh TItem="int" Name="Script">@Properties.Resources.Script</GXTh><GXTh TItem="int" Name="Selector">@Properties.Resources.Selector</GXTh><GXTh TItem="int" Name="Edit">@Properties.Resources.Edit2</GXTh></HeaderContent>
+    <GXTable @key="ActionTableKey" TItem="int" @bind-Active="SelectedAction" ItemsProvider="GetActions" Save="false" ShowAllData="true" Total="false" Filter="false" Menu="@Writable" CanEdit="false">
+        <MenuContent>
+            @if (Writable) { <GXContextMenuItem Text="@Properties.Resources.Edit" OnClick="() => LoadAction(SelectedAction)" /><GXContextMenuItem Text="@Properties.Resources.Remove" OnClick="() => BeginRemove(SelectedAction, true)" /> }
+        </MenuContent>
+        <HeaderContent><GXTh TItem="int" Name="Time">@Properties.Resources.StartTime</GXTh><GXTh TItem="int" Name="Script">@Properties.Resources.Script</GXTh><GXTh TItem="int" Name="Selector">@Properties.Resources.Selector</GXTh></HeaderContent>
         <ItemContent Context="row">
             <GXTd>@DayActions[row].StartTime</GXTd><GXTd>@DayActions[row].ScriptLogicalName</GXTd><GXTd>@DayActions[row].ScriptSelector</GXTd>
-            <GXTd><GXButton type="button" Disabled="@(!Enabled)" OnClick="() => LoadAction(row)">@Properties.Resources.Edit</GXButton><GXButton type="button" Disabled="@(!Enabled)" OnClick="() => BeginRemove(row, true)">@Properties.Resources.Remove</GXButton></GXTd>
         </ItemContent>
     </GXTable>
     <GXButton type="button" Disabled="@(!Enabled)" OnClick="BeginAddAction">@Properties.Resources.AddAction</GXButton>

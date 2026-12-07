@@ -1,0 +1,207 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@* <summary>Displays and edits G3PlcHybridRfMacSetup attributes using COSEM wire types and dialog-based array editors.</summary> *@
+
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS
+@using Gurux.DLMS.Objects
+@using Gurux.DLMS.Enums
+@using Gurux.DLMS.Objects.Enums
+@inherits GXDLMSObjectViewBase<GXDLMSG3PlcHybridRfMacSetup>
+
+<section class="gx-network-view" @key="Target">
+    <GXObjectViewHeader Target="Target" Edit="Edit" Error="@ActionError" />
+    <fieldset class="gx-object-fields">
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 2)
+        {
+            <GXAttributeField Edit="Edit" Index="2" Label='@GXObjectEditorLabels.Text("MacMaxBeRf")' Enabled="CanEditAttribute(2)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 3)
+        {
+            <GXAttributeField Edit="Edit" Index="3" Label='@GXObjectEditorLabels.Text("MacMaxCsmaBackoffsRf")' Enabled="CanEditAttribute(3)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
+        {
+            <GXAttributeField Edit="Edit" Index="4" Label='@GXObjectEditorLabels.Text("MacMaxFrameRetriesRf")' Enabled="CanEditAttribute(4)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 5)
+        {
+            <GXAttributeField Edit="Edit" Index="5" Label='@GXObjectEditorLabels.Text("MacMinBeRf")' Enabled="CanEditAttribute(5)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 6)
+        {
+            <GXAttributeField Edit="Edit" Index="6" Label='@GXObjectEditorLabels.Text("MacFrameCounterRf")' Enabled="CanEditAttribute(6)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 7)
+        {
+            <GXAttributeField Edit="Edit" Index="7" Label='@GXObjectEditorLabels.Text("MacDuplicateDetectionTtlRf")' Enabled="CanEditAttribute(7)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 8)
+        {
+            <GXAttributeField Edit="Edit" Index="8" Label='@GXObjectEditorLabels.Text("MacPosTableRf")' Enabled="CanEditAttribute(8)" Columns='@((Target.Version == 0 ? GXObjectEditorLabels.Columns("ShortAddress", "ForwardLqi", "ReverseLqi", "DutyCycle", "ForwardTxPowerOffset", "ReverseTxPowerOffset", "PosValidTime", "SlotNumber", "Offset", "ClockDrift", "TimingAccuracy", "ReverseLqiValidTime").Take(7).ToArray() : GXObjectEditorLabels.Columns("ShortAddress", "ForwardLqi", "ReverseLqi", "DutyCycle", "ForwardTxPowerOffset", "ReverseTxPowerOffset", "PosValidTime", "SlotNumber", "Offset", "ClockDrift", "TimingAccuracy", "ReverseLqiValidTime")))' CreateRow='@(() => CreatePosEntry())' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 9)
+        {
+            <GXAttributeField Edit="Edit" Index="9" Label='@GXObjectEditorLabels.Text("MacOperatingModeRf")' Enabled="CanEditAttribute(9)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 10)
+        {
+            <GXAttributeField Edit="Edit" Index="10" Label='@GXObjectEditorLabels.Text("MacChannelNumberRf")' Enabled="CanEditAttribute(10)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 11)
+        {
+            <GXAttributeField Edit="Edit" Index="11" Label='@GXObjectEditorLabels.Text("MacDutyCycleUsageRf")' Enabled="CanEditAttribute(11)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 12)
+        {
+            <GXAttributeField Edit="Edit" Index="12" Label='@GXObjectEditorLabels.Text("MacDutyCyclePeriodRf")' Enabled="CanEditAttribute(12)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 13)
+        {
+            <GXAttributeField Edit="Edit" Index="13" Label='@GXObjectEditorLabels.Text("MacDutyCycleLimitRf")' Enabled="CanEditAttribute(13)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 14)
+        {
+            <GXAttributeField Edit="Edit" Index="14" Label='@GXObjectEditorLabels.Text("MacDutyCycleThresholdRf")' Enabled="CanEditAttribute(14)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 15)
+        {
+            <GXAttributeField Edit="Edit" Index="15" Label='@GXObjectEditorLabels.Text("MacDisablePhyRf")' Enabled="CanEditAttribute(15)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 16)
+        {
+            <GXAttributeField Edit="Edit" Index="16" Label='@GXObjectEditorLabels.Text("MacFrequencyBandRf")' Enabled="CanEditAttribute(16)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 17)
+        {
+            <GXAttributeField Edit="Edit" Index="17" Label='@GXObjectEditorLabels.Text("MacTransmitAttenRf")' Enabled="CanEditAttribute(17)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 18)
+        {
+            <GXAttributeField Edit="Edit" Index="18" Label='@GXObjectEditorLabels.Text("MacAdaptivePowerStepRf")' Enabled="CanEditAttribute(18)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 19)
+        {
+            <GXAttributeField Edit="Edit" Index="19" Label='@GXObjectEditorLabels.Text("MacAdaptivePowerHighBoundRf")' Enabled="CanEditAttribute(19)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 20)
+        {
+            <GXAttributeField Edit="Edit" Index="20" Label='@GXObjectEditorLabels.Text("MacAdaptivePowerLowBoundRf")' Enabled="CanEditAttribute(20)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 21)
+        {
+            <GXAttributeField Edit="Edit" Index="21" Label='@GXObjectEditorLabels.Text("MacPosRecentEntriesRf")' Enabled="CanEditAttribute(21)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 22)
+        {
+            <GXAttributeField Edit="Edit" Index="22" Label='@GXObjectEditorLabels.Text("MacHoppingEnabledRf")' Enabled="CanEditAttribute(22)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 23)
+        {
+            <GXAttributeField Edit="Edit" Index="23" Label='@GXObjectEditorLabels.Text("MacBroadcastIntervalDurationRf")' Enabled="CanEditAttribute(23)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 24)
+        {
+            <GXAttributeField Edit="Edit" Index="24" Label='@GXObjectEditorLabels.Text("MacBroadcastSlotDurationRf")' Enabled="CanEditAttribute(24)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 25)
+        {
+            <GXAttributeField Edit="Edit" Index="25" Label='@GXObjectEditorLabels.Text("MacUnicastSlotDurationRf")' Enabled="CanEditAttribute(25)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 26)
+        {
+            <GXAttributeField Edit="Edit" Index="26" Label='@GXObjectEditorLabels.Text("MacExtendedBitmapRf")' Enabled="CanEditAttribute(26)" InputKind="text" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 27)
+        {
+            <GXAttributeField Edit="Edit" Index="27" Label='@GXObjectEditorLabels.Text("MacBeaconRandomizationWindowLengthRf")' Enabled="CanEditAttribute(27)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 28)
+        {
+            <GXAttributeField Edit="Edit" Index="28" Label='@GXObjectEditorLabels.Text("MacAdditionalChannelScanTimeRf")' Enabled="CanEditAttribute(28)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 29)
+        {
+            <GXAttributeField Edit="Edit" Index="29" Label='@GXObjectEditorLabels.Text("MacMaxCcaAttemptsRetriesRf")' Enabled="CanEditAttribute(29)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 30)
+        {
+            <GXAttributeField Edit="Edit" Index="30" Label='@GXObjectEditorLabels.Text("MacMinInterTxIntervalRf")' Enabled="CanEditAttribute(30)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 31)
+        {
+            <GXAttributeField Edit="Edit" Index="31" Label='@GXObjectEditorLabels.Text("MacInitialRetryTimeRf")' Enabled="CanEditAttribute(31)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 32)
+        {
+            <GXAttributeField Edit="Edit" Index="32" Label='@GXObjectEditorLabels.Text("MacMaximumRetryTimeRf")' Enabled="CanEditAttribute(32)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 33)
+        {
+            <GXAttributeField Edit="Edit" Index="33" Label='@GXObjectEditorLabels.Text("MacMaxClockDriftRf")' Enabled="CanEditAttribute(33)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 34)
+        {
+            <GXAttributeField Edit="Edit" Index="34" Label='@GXObjectEditorLabels.Text("MacFhUnicastScheduleAddressRf")' Enabled="CanEditAttribute(34)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 35)
+        {
+            <GXAttributeField Edit="Edit" Index="35" Label='@GXObjectEditorLabels.Text("MacFhUnicastSlotNumberRf")' Enabled="CanEditAttribute(35)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 36)
+        {
+            <GXAttributeField Edit="Edit" Index="36" Label='@GXObjectEditorLabels.Text("MacFhUnicastOffsetRf")' Enabled="CanEditAttribute(36)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 37)
+        {
+            <GXAttributeField Edit="Edit" Index="37" Label='@GXObjectEditorLabels.Text("MacMinGuardTimeRf")' Enabled="CanEditAttribute(37)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 38)
+        {
+            <GXAttributeField Edit="Edit" Index="38" Label='@GXObjectEditorLabels.Text("MacMaxBcastResyncWaitUnitRf")' Enabled="CanEditAttribute(38)"  />
+        }
+    </fieldset>
+    @if (((IGXDLMSBase)Target).GetMethodCount() >= 1)
+    {
+        <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("GetPosTableEntry")' Enabled="CanInvokeMethod(1)" CreateParameters='@(() => (ushort)0)' OnInvoke="GetPosTableEntryAsync" InputKind="number" />
+    }
+</section>
+
+@code {
+    /// <summary>Creates an RF POS entry matching the selected COSEM class version.</summary>
+    private object CreatePosEntry()
+    {
+        var row = new GXStructure { (ushort)0, (byte)0, (byte)255, (byte)0, (byte)0, (byte)0, (byte)0 };
+        if (Target.Version > 0) row.AddRange(new object[] { (ushort)0, (byte)0, (byte)255, (byte)0, (byte)0 });
+        return row;
+    }
+    /// <summary>Requests POS entries for the supplied short address.</summary>
+    private Task GetPosTableEntryAsync(object? value) => InvokeMethodAsync(1, client => Target.GetPosTableEntry(client, (ushort)value!));
+}

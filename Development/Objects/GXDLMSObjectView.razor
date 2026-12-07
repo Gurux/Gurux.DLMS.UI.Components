@@ -132,6 +132,7 @@
     /// <summary>Gets or sets the callback receiving changes to the local profile range end.</summary>
     [Parameter] public EventCallback<DateTime?> ProfileRangeEndChanged { get; set; }
     /// <summary>Stores the resolved component type for the current COSEM object.</summary>
+    [System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.All)]
     private Type? _viewType;
     /// <summary>Stores the editor access policy associated with the current target.</summary>
     private GXObjectEditorAccess? _access;
@@ -166,7 +167,7 @@
             _parameters[nameof(GXProfileGenericView.RangeEnd)] = ProfileRangeEnd!;
             _parameters[nameof(GXProfileGenericView.RangeEndChanged)] = ProfileRangeEndChanged;
         }
-        if (_viewType == typeof(GXDLMSUnixTimeView))
+        if (_viewType == typeof(GXDLMSUnixTimeView) || _viewType == typeof(GXClockView))
         {
             _parameters["WriteEnabled"] = ImmediateWriteEnabled;
             _parameters["OnWriteRequested"] = OnWriteRequested;

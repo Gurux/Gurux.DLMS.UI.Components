@@ -35,6 +35,7 @@
 @using Gurux.DLMS.Objects
 @using Gurux.DLMS.Enums
 @using Gurux.DLMS.Objects.Enums
+@using Gurux.UI.Components.Table
 @inherits GXDLMSObjectViewBase<GXDLMSRegisterMonitor>
 
 <section @key="Target" class="gx-object-view">
@@ -45,9 +46,19 @@
         <GXAttributeField Edit="Edit" Index="3" Part="2" Label="@Properties.Resources.Index" Enabled="CanEditAttribute(3)" />
     </fieldset>
     <fieldset><legend>@Properties.Resources.Thresholds</legend>
-        <GXAttributeField Edit="Edit" Index="2" Label="@Properties.Resources.Thresholds" Enabled="CanEditAttribute(2)" Columns="@(new[] { Properties.Resources.Threshold })" CreateRow="@(() => (int)0)" />
+        <GXAttributeTable TItem="object" Edit="Edit" Index="2" Label="@Properties.Resources.Thresholds" Enabled="CanEditAttribute(2)"
+            Columns="@(new[] { Properties.Resources.Threshold })" CreateRow="CreateThreshold" EditorTypePaths='@(new[] { "" })'
+            Items="@(model => ((GXDLMSRegisterMonitor)model).Thresholds ?? [])">
+            <ItemContent Context="threshold"><GXTd>@GXDLMSObjectEditState.Format(threshold)</GXTd></ItemContent>
+        </GXAttributeTable>
     </fieldset>
     <fieldset><legend>@Properties.Resources.Actions</legend>
         <GXAttributeField Edit="Edit" Index="4" Label="@Properties.Resources.Actions" Enabled="CanEditAttribute(4)" Columns="@(new[] { Properties.Resources.UpLogicalName, Properties.Resources.UpScriptSelector, Properties.Resources.DownLogicalName, Properties.Resources.DownScriptSelector })" CreateRow="@(() => new GXStructure { new GXStructure { new byte[6], (ushort)0 }, new GXStructure { new byte[6], (ushort)0 } })" />
     </fieldset>
 </section>
+
+@code {
+    /// <summary>Starts a new threshold with the existing value type, defaulting to Int32 for an empty list.</summary>
+    private object CreateThreshold()
+        => GXWireValue.Copy(((GXDLMSRegisterMonitor)Edit.GetDisplayTarget(2)).Thresholds?.FirstOrDefault()) ?? 0;
+}

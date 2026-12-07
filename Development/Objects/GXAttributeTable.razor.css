@@ -1,0 +1,5 @@
+.gx-attribute-table ::deep .gx-row-menu {
+    width: 1%;
+    white-space: nowrap;
+    text-align: right;
+}

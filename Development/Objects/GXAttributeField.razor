@@ -32,24 +32,38 @@
 @namespace Gurux.DLMS.UI.Components.Objects
 @using Gurux.UI.Components
 @using Gurux.UI.Components.Table
+@using Gurux.UI.Components.ContextMenu
 
-<div class="gx-attribute-field gx-field-row">
+<div class="gx-attribute-field gx-field-row @(TableContent is not null || IsCollection ? "gx-collection-field" : null)">
     <GXLabel for="@(_id + "-display")">@Label</GXLabel>
     <div class="gx-field-value">
-        @if (IsCollection)
+        @if (TableContent is not null)
+        {
+            @TableContent(this)
+        }
+        else if (IsCollection)
         {
             <div class="gx-attribute-table">
-                <GXTable @key="(Edit, Index, CurrentPath)" @ref="_table" TItem="int" ItemsProvider="ProvideRows" Filter="false" Menu="false" Total="false" ShowAllData="true" AllowColumnCustomization="false">
+                <GXTable @key="(Edit, Index, CurrentPath, ((Gurux.DLMS.GXArray)CurrentValue!).Count)" @ref="_table" TItem="int" ItemsProvider="ProvideRows" @bind-Active="_menuRow" Filter="false" Menu="CanEditNow" Total="false" ShowAllData="true" AllowColumnCustomization="false">
+                    <MenuContent>
+                        @if (CanEditNow && _menuRow >= 0 && _menuRow < ((Gurux.DLMS.GXArray)CurrentValue!).Count)
+                        {
+                            <GXContextMenuItem Text="@Properties.Resources.Edit" OnClick="() => BeginRow(_menuRow)" />
+                            <GXContextMenuItem Text="@Properties.Resources.Remove" OnClick="() => BeginRemove(_menuRow)" />
+                        }
+                    </MenuContent>
                     <HeaderContent Context="unused">
                         @foreach (var name in Columns ?? [Label]) { <GXTh TItem="int" Name="@name">@name</GXTh> }
-                        <GXTh TItem="int" Name="Actions">@Properties.Resources.Actions</GXTh>
                     </HeaderContent>
                     <ItemContent Context="row">
                         @foreach (var cell in Cells(row)) { <GXTd>@cell</GXTd> }
-                        <GXTd><GXButton type="button" Disabled="@(!Enabled)" OnClick="() => BeginRow(row)">@Properties.Resources.Edit</GXButton><GXButton type="button" Disabled="@(!Enabled)" OnClick="() => BeginRemove(row)">@Properties.Resources.Remove</GXButton></GXTd>
                     </ItemContent>
                 </GXTable>
                 <GXButton type="button" Disabled="@(!Enabled || CreateRow is null && ((Gurux.DLMS.GXArray)CurrentValue!).Count == 0)" OnClick="BeginAdd">@Properties.Resources.Add</GXButton>
+                @if (AllowTypeChange)
+                {
+                    <GXButton type="button" Disabled="@(!Enabled)" OnClick="BeginEdit">@GXObjectEditorLabels.Text("EditValueType")</GXButton>
+                }
             </div>
         }
         else if (IsSimple)
@@ -73,9 +87,9 @@
         <ChildContent>
             @if (Error is not null) { <p role="alert">@Error</p> }
             @if (_remove) { <p>Remove the selected @Label row?</p> }
-            else if (_row.HasValue || _wireDraft is Gurux.DLMS.GXArray or Gurux.DLMS.GXStructure)
+            else if (_row.HasValue || _wireDraft is Gurux.DLMS.GXArray or Gurux.DLMS.GXStructure || EditorTypePaths?.Contains("") == true)
             {
-                <GXWireValueEditor @ref="_wireEditor" Value="_wireDraft" ValueChanged="value => _wireDraft = value" Labels="@(EditorLabels ?? Columns)" Paths="@(EditorLabels is not null ? null : ColumnPaths ?? ColumnIndices?.Select(index => index.ToString()).ToArray())" InputKinds="EditorKinds" PathLabels="EditorPathLabels" PathKinds="EditorPathKinds" PathFactories="EditorPathFactories" TypePaths="EditorTypePaths" InputKind="InputKind" Disabled="@(!Enabled)" />
+                <GXWireValueEditor @ref="_wireEditor" Value="_wireDraft" ValueChanged="value => _wireDraft = value" Labels="@(EditorLabels ?? Columns)" Paths="@(EditorLabels is not null ? null : ColumnPaths ?? ColumnIndices?.Select(index => index.ToString()).ToArray())" InputKinds="EditorKinds" PathLabels="EditorPathLabels" PathKinds="EditorPathKinds" PathFactories="EditorPathFactories" TypePaths="EditorTypePaths" TypeFactories="EditorTypeFactories" TypeChoices="EditorTypeChoices" InputKind="@InputKind" Disabled="@(!Enabled)" />
             }
             else
             {

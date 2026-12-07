@@ -161,7 +161,8 @@ else
         {
             try
             {
-                return GXDLMSConverter.SystemTitleToString(Standard.DLMS, Target.GetDirty(5, out var pending) && pending is byte[] title ? title : Target.ServerSystemTitle, true);
+                return GXDLMSConverter.SystemTitleToString(Standard.DLMS, Target.GetDirty(5, out var pending) && pending is byte[] title ? title : Target.ServerSystemTitle, true)
+                    .ReplaceLineEndings(" ").Trim();
             }
             catch (Exception error) when (error is not OutOfMemoryException) { return string.Empty; }
         }

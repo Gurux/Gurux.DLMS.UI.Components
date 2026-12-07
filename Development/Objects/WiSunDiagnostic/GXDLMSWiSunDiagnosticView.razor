@@ -1,0 +1,69 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@* <summary>Displays and edits WiSunDiagnostic attributes using COSEM wire types and dialog-based array editors.</summary> *@
+
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS
+@using Gurux.DLMS.Objects
+@using Gurux.DLMS.Enums
+@using Gurux.DLMS.Objects.Enums
+@inherits GXDLMSObjectViewBase<GXDLMSWiSunDiagnostic>
+
+<section class="gx-network-view" @key="Target">
+    <GXObjectViewHeader Target="Target" Edit="Edit" Error="@ActionError" />
+    <fieldset class="gx-object-fields">
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 2)
+        {
+            <GXAttributeField Edit="Edit" Index="2" Label='@GXObjectEditorLabels.Text("SystemDescription")' Enabled="CanEditAttribute(2)" InputKind="ascii" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 3)
+        {
+            <GXAttributeField Edit="Edit" Index="3" Label='@GXObjectEditorLabels.Text("InterfaceNumber")' Enabled="CanEditAttribute(3)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
+        {
+            <GXAttributeField Edit="Edit" Index="4" Label='@GXObjectEditorLabels.Text("InterfaceTable")' Enabled="CanEditAttribute(4)" Columns='@(GXObjectEditorLabels.Columns("Description", "PhysicalAddress", "InOctets", "InUnicastPackets", "InNonUnicastPackets", "InErrors", "InUnknownProtocols", "OutOctets", "OutUnicastPackets", "OutNonUnicastPackets", "OutErrors", "OutQueueLength"))' CreateRow='@(() => new GXStructure { Array.Empty<byte>(), new byte[8], (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0, (uint)0 })' EditorKinds='@(new[] { "ascii", "hex", "number", "number", "number", "number", "number", "number", "number", "number", "number", "number" })' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 5)
+        {
+            <GXAttributeField Edit="Edit" Index="5" Label='@GXObjectEditorLabels.Text("NeighbourTableInformation")' Enabled="CanEditAttribute(5)" Columns='@(GXObjectEditorLabels.Columns("NeighbourId", "NeighbourType", "DeviceRank", "Rssi", "EtxToParent"))' CreateRow='@(() => new GXStructure { new byte[8], new GXEnum(0), (byte)0, (ushort)0, (uint)0 })' EditorKinds='@(new[] { "hex", "number", "number", "number", "number" })' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 6)
+        {
+            <GXAttributeField Edit="Edit" Index="6" Label='@GXObjectEditorLabels.Text("TransmissionInformation")' Enabled="CanEditAttribute(6)" Columns='@(GXObjectEditorLabels.Columns("NeighbourId", "NumberOfReceptions", "NumberOfSuccessfulTransmissions", "NumberOfFailedTransmissions"))' CreateRow='@(() => new GXStructure { new byte[8], (uint)0, (uint)0, (uint)0 })' EditorKinds='@(new[] { "hex", "number", "number", "number" })' />
+        }
+    </fieldset>
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="ResetAsync">@GXObjectEditorLabels.Text("Reset")</GXButton>
+</section>
+
+@code {
+    /// <summary>Requests the Reset operation through the host action handler.</summary>
+    private Task ResetAsync() => InvokeMethodAsync(1, client => Target.Reset(client));
+}

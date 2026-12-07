@@ -3394,4 +3394,1096 @@
   <data name="CaptureObjectAttributeAndData" xml:space="preserve">
     <value>{0} / attribut {1} / données {2}</value>
   </data>
+  <data name="ApplicationVersion" xml:space="preserve">
+    <value>Version de l’application</value>
+  </data>
+  <data name="AverageLqi" xml:space="preserve">
+    <value>LQI moyen</value>
+  </data>
+  <data name="AverageRssi" xml:space="preserve">
+    <value>RSSI moyen</value>
+  </data>
+  <data name="BlacklistedNeighbourAddress" xml:space="preserve">
+    <value>Adresse du voisin bloqué</value>
+  </data>
+  <data name="Cause" xml:space="preserve">
+    <value>Cause</value>
+  </data>
+  <data name="CertificateEntity" xml:space="preserve">
+    <value>Entité du certificat</value>
+  </data>
+  <data name="ClockDrift" xml:space="preserve">
+    <value>Dérive de l’horloge</value>
+  </data>
+  <data name="CompressionDecompressionAction" xml:space="preserve">
+    <value>Action de compression/décompression</value>
+  </data>
+  <data name="CoverageEnhancement" xml:space="preserve">
+    <value>Amélioration de la couverture</value>
+  </data>
+  <data name="DatagramTagLength" xml:space="preserve">
+    <value>Longueur de l’étiquette du datagramme</value>
+  </data>
+  <data name="DecoderReferenceNumber" xml:space="preserve">
+    <value>Numéro de référence du décodeur</value>
+  </data>
+  <data name="DelayAfterTransmission" xml:space="preserve">
+    <value>Délai après transmission</value>
+  </data>
+  <data name="DeviceRank" xml:space="preserve">
+    <value>Rang de l’appareil</value>
+  </data>
+  <data name="DirectionIndicator" xml:space="preserve">
+    <value>Indicateur de direction</value>
+  </data>
+  <data name="DownlinkDataRate" xml:space="preserve">
+    <value>Débit descendant</value>
+  </data>
+  <data name="DownlinkFrequency" xml:space="preserve">
+    <value>Fréquence descendante</value>
+  </data>
+  <data name="DutyCycle" xml:space="preserve">
+    <value>Rapport cyclique</value>
+  </data>
+  <data name="EndChannelNumber" xml:space="preserve">
+    <value>Numéro du canal final</value>
+  </data>
+  <data name="EtxToParent" xml:space="preserve">
+    <value>ETX vers le parent</value>
+  </data>
+  <data name="FieldDescriptors" xml:space="preserve">
+    <value>Descripteurs de champ</value>
+  </data>
+  <data name="FieldId" xml:space="preserve">
+    <value>Identifiant du champ</value>
+  </data>
+  <data name="FieldLength" xml:space="preserve">
+    <value>Longueur du champ</value>
+  </data>
+  <data name="FieldPosition" xml:space="preserve">
+    <value>Position du champ</value>
+  </data>
+  <data name="ForwardLqi" xml:space="preserve">
+    <value>LQI aller</value>
+  </data>
+  <data name="ForwardTxPowerOffset" xml:space="preserve">
+    <value>Décalage de puissance TX aller</value>
+  </data>
+  <data name="FragmentCompressedNumberLength" xml:space="preserve">
+    <value>Longueur du numéro de fragment compressé</value>
+  </data>
+  <data name="GroupEValues" xml:space="preserve">
+    <value>Valeurs du groupe E</value>
+  </data>
+  <data name="HardwareVersion" xml:space="preserve">
+    <value>Version matérielle</value>
+  </data>
+  <data name="HashedTrustCenterLinkKey" xml:space="preserve">
+    <value>Clé de liaison hachée du centre de confiance</value>
+  </data>
+  <data name="InErrors" xml:space="preserve">
+    <value>Erreurs entrantes</value>
+  </data>
+  <data name="InNonUnicastPackets" xml:space="preserve">
+    <value>Paquets entrants non unicast</value>
+  </data>
+  <data name="InOctets" xml:space="preserve">
+    <value>Octets entrants</value>
+  </data>
+  <data name="InUnicastPackets" xml:space="preserve">
+    <value>Paquets unicast entrants</value>
+  </data>
+  <data name="InUnknownProtocols" xml:space="preserve">
+    <value>Protocoles entrants inconnus</value>
+  </data>
+  <data name="InactivityTimer" xml:space="preserve">
+    <value>Minuterie d’inactivité</value>
+  </data>
+  <data name="InterleavedPacketTransmission" xml:space="preserve">
+    <value>Transmission de paquets entrelacée</value>
+  </data>
+  <data name="IsRouter" xml:space="preserve">
+    <value>Est un routeur</value>
+  </data>
+  <data name="IssuerId" xml:space="preserve">
+    <value>Identifiant de l’émetteur</value>
+  </data>
+  <data name="Kdc" xml:space="preserve">
+    <value>Kdc</value>
+  </data>
+  <data name="KeyType" xml:space="preserve">
+    <value>Type de clé</value>
+  </data>
+  <data name="LSapSelector" xml:space="preserve">
+    <value>Sélecteur L-SAP</value>
+  </data>
+  <data name="LastCommunication" xml:space="preserve">
+    <value>Dernière communication</value>
+  </data>
+  <data name="LengthOfWaitingLSdu" xml:space="preserve">
+    <value>Longueur de la L-SDU en attente</value>
+  </data>
+  <data name="MatchingOperator" xml:space="preserve">
+    <value>Opérateur de correspondance</value>
+  </data>
+  <data name="MaxLqi" xml:space="preserve">
+    <value>LQI maximal</value>
+  </data>
+  <data name="MaxRssi" xml:space="preserve">
+    <value>RSSI maximal</value>
+  </data>
+  <data name="MaximumAckRequests" xml:space="preserve">
+    <value>Nombre maximal de demandes ACK</value>
+  </data>
+  <data name="MaximumFrameCounter" xml:space="preserve">
+    <value>Compteur de trames maximal</value>
+  </data>
+  <data name="MaximumPacketSize" xml:space="preserve">
+    <value>Taille maximale des paquets</value>
+  </data>
+  <data name="MediaType" xml:space="preserve">
+    <value>Type de média</value>
+  </data>
+  <data name="MinLqi" xml:space="preserve">
+    <value>LQI minimal</value>
+  </data>
+  <data name="MinRssi" xml:space="preserve">
+    <value>RSSI minimal</value>
+  </data>
+  <data name="MinimumFrameCounter" xml:space="preserve">
+    <value>Compteur de trames minimal</value>
+  </data>
+  <data name="MirrorControl" xml:space="preserve">
+    <value>Contrôle du miroir</value>
+  </data>
+  <data name="NeighbourId" xml:space="preserve">
+    <value>Identifiant du voisin</value>
+  </data>
+  <data name="NeighbourType" xml:space="preserve">
+    <value>Type de voisin</value>
+  </data>
+  <data name="NextHopAddress" xml:space="preserve">
+    <value>Adresse du prochain saut</value>
+  </data>
+  <data name="NumberOfChannels" xml:space="preserve">
+    <value>Nombre de canaux</value>
+  </data>
+  <data name="NumberOfFailedTransmissions" xml:space="preserve">
+    <value>Nombre de transmissions échouées</value>
+  </data>
+  <data name="NumberOfHops" xml:space="preserve">
+    <value>Nombre de sauts</value>
+  </data>
+  <data name="NumberOfRanges" xml:space="preserve">
+    <value>Nombre de plages</value>
+  </data>
+  <data name="NumberOfReceptions" xml:space="preserve">
+    <value>Nombre de réceptions</value>
+  </data>
+  <data name="NumberOfSuccessfulTransmissions" xml:space="preserve">
+    <value>Nombre de transmissions réussies</value>
+  </data>
+  <data name="Offset" xml:space="preserve">
+    <value>Décalage</value>
+  </data>
+  <data name="OperatingClassDesignator" xml:space="preserve">
+    <value>Désignation de la classe de fonctionnement</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>Origine</value>
+  </data>
+  <data name="OutErrors" xml:space="preserve">
+    <value>Erreurs sortantes</value>
+  </data>
+  <data name="OutNonUnicastPackets" xml:space="preserve">
+    <value>Paquets sortants non unicast</value>
+  </data>
+  <data name="OutOctets" xml:space="preserve">
+    <value>Octets sortants</value>
+  </data>
+  <data name="OutQueueLength" xml:space="preserve">
+    <value>Longueur de la file de sortie</value>
+  </data>
+  <data name="OutUnicastPackets" xml:space="preserve">
+    <value>Paquets unicast sortants</value>
+  </data>
+  <data name="PaddingBitsValue" xml:space="preserve">
+    <value>Valeur des bits de remplissage</value>
+  </data>
+  <data name="PaddingLayer2WordSize" xml:space="preserve">
+    <value>Taille du mot de remplissage de couche 2</value>
+  </data>
+  <data name="PanCheckDigit" xml:space="preserve">
+    <value>Chiffre de contrôle PAN</value>
+  </data>
+  <data name="PhysicalAddress" xml:space="preserve">
+    <value>Adresse physique</value>
+  </data>
+  <data name="PosValidTime" xml:space="preserve">
+    <value>Durée de validité POS</value>
+  </data>
+  <data name="QRxLevMinCE1" xml:space="preserve">
+    <value>QRxLevMinCE1</value>
+  </data>
+  <data name="QRxlevMin" xml:space="preserve">
+    <value>QRxlevMin</value>
+  </data>
+  <data name="QRxlevMinCE" xml:space="preserve">
+    <value>QRxlevMinCE</value>
+  </data>
+  <data name="Ranges" xml:space="preserve">
+    <value>Plages</value>
+  </data>
+  <data name="RcsAlgorithm" xml:space="preserve">
+    <value>Algorithme RCS</value>
+  </data>
+  <data name="ReferenceTableId" xml:space="preserve">
+    <value>Identifiant de la table de référence</value>
+  </data>
+  <data name="ReferenceTableMapping" xml:space="preserve">
+    <value>Correspondance de la table de référence</value>
+  </data>
+  <data name="RegionalParametersVersion" xml:space="preserve">
+    <value>Version des paramètres régionaux</value>
+  </data>
+  <data name="RegulatoryDomainIdentifier" xml:space="preserve">
+    <value>Identifiant du domaine réglementaire</value>
+  </data>
+  <data name="ReliabilityMode" xml:space="preserve">
+    <value>Mode de fiabilité</value>
+  </data>
+  <data name="RetransmissionTimer" xml:space="preserve">
+    <value>Minuterie de retransmission</value>
+  </data>
+  <data name="ReverseLqi" xml:space="preserve">
+    <value>LQI retour</value>
+  </data>
+  <data name="ReverseLqiValidTime" xml:space="preserve">
+    <value>Durée de validité du LQI retour</value>
+  </data>
+  <data name="ReverseTxPowerOffset" xml:space="preserve">
+    <value>Décalage de puissance TX retour</value>
+  </data>
+  <data name="RouteCost" xml:space="preserve">
+    <value>Coût de la route</value>
+  </data>
+  <data name="Rssi" xml:space="preserve">
+    <value>RSSI</value>
+  </data>
+  <data name="RuleId" xml:space="preserve">
+    <value>Identifiant de règle</value>
+  </data>
+  <data name="RuleIdLength" xml:space="preserve">
+    <value>Longueur de l’identifiant de règle</value>
+  </data>
+  <data name="RuleIdScheme" xml:space="preserve">
+    <value>Schéma d’identifiant de règle</value>
+  </data>
+  <data name="RuleParameters" xml:space="preserve">
+    <value>Paramètres de règle</value>
+  </data>
+  <data name="SignalLevel" xml:space="preserve">
+    <value>Niveau du signal</value>
+  </data>
+  <data name="SignalToNoiseRatio" xml:space="preserve">
+    <value>Rapport signal/bruit</value>
+  </data>
+  <data name="SlotNumber" xml:space="preserve">
+    <value>Numéro de créneau</value>
+  </data>
+  <data name="SoftwareVersion" xml:space="preserve">
+    <value>Version logicielle</value>
+  </data>
+  <data name="StackVersion" xml:space="preserve">
+    <value>Version de la pile</value>
+  </data>
+  <data name="StartChannelNumber" xml:space="preserve">
+    <value>Numéro du canal initial</value>
+  </data>
+  <data name="T3324" xml:space="preserve">
+    <value>T3324</value>
+  </data>
+  <data name="T3402" xml:space="preserve">
+    <value>T3402</value>
+  </data>
+  <data name="T3412" xml:space="preserve">
+    <value>T3412</value>
+  </data>
+  <data name="T3412ext2" xml:space="preserve">
+    <value>T3412ext2</value>
+  </data>
+  <data name="TPTW" xml:space="preserve">
+    <value>TPTW</value>
+  </data>
+  <data name="TargetValue" xml:space="preserve">
+    <value>Valeur cible</value>
+  </data>
+  <data name="TeDRX" xml:space="preserve">
+    <value>TeDRX</value>
+  </data>
+  <data name="TimeSinceLastJoinAccept" xml:space="preserve">
+    <value>Temps depuis la dernière acceptation de connexion</value>
+  </data>
+  <data name="TimeSinceLastJoinRequest" xml:space="preserve">
+    <value>Temps depuis la dernière demande de connexion</value>
+  </data>
+  <data name="TimingAccuracy" xml:space="preserve">
+    <value>Précision temporelle</value>
+  </data>
+  <data name="TokenCarrierType" xml:space="preserve">
+    <value>Type de support du jeton</value>
+  </data>
+  <data name="TotalJoinRequestCounter" xml:space="preserve">
+    <value>Compteur total des demandes de connexion</value>
+  </data>
+  <data name="TransmissionFailures" xml:space="preserve">
+    <value>Échecs de transmission</value>
+  </data>
+  <data name="TransmissionSuccesses" xml:space="preserve">
+    <value>Transmissions réussies</value>
+  </data>
+  <data name="WeakLinkCount" xml:space="preserve">
+    <value>Nombre de liaisons faibles</value>
+  </data>
+  <data name="WindowLength" xml:space="preserve">
+    <value>Longueur de la fenêtre</value>
+  </data>
+  <data name="EditValueType" xml:space="preserve">
+    <value>Modifier le type de valeur</value>
+  </data>
+  <data name="MeterPan" xml:space="preserve">
+    <value>Numéro de compte principal du compteur</value>
+  </data>
+  <data name="Commodity" xml:space="preserve">
+    <value>Produit fourni</value>
+  </data>
+  <data name="TokenCarrierTypes" xml:space="preserve">
+    <value>Types de support du jeton</value>
+  </data>
+  <data name="EncryptionAlgorithm" xml:space="preserve">
+    <value>Algorithme de chiffrement</value>
+  </data>
+  <data name="SupplyGroupCode" xml:space="preserve">
+    <value>Code du groupe de fourniture</value>
+  </data>
+  <data name="TariffIndex" xml:space="preserve">
+    <value>Indice tarifaire</value>
+  </data>
+  <data name="KeyRevisionNumber" xml:space="preserve">
+    <value>Numéro de révision de la clé</value>
+  </data>
+  <data name="KeyExpiryNumber" xml:space="preserve">
+    <value>Numéro d’expiration de la clé</value>
+  </data>
+  <data name="KctSupported" xml:space="preserve">
+    <value>Jetons de changement de clé pris en charge</value>
+  </data>
+  <data name="StsCertificate" xml:space="preserve">
+    <value>Certificat STS</value>
+  </data>
+  <data name="NetworkParameters" xml:space="preserve">
+    <value>Paramètres réseau</value>
+  </data>
+  <data name="ReportingSystemList" xml:space="preserve">
+    <value>Liste des systèmes de rapport</value>
+  </data>
+  <data name="StatusWord" xml:space="preserve">
+    <value>Mot d’état</value>
+  </data>
+  <data name="MappingTable" xml:space="preserve">
+    <value>Table de correspondance</value>
+  </data>
+  <data name="AckRxCounter" xml:space="preserve">
+    <value>Compteur d’ACK reçus</value>
+  </data>
+  <data name="AckTxCounter" xml:space="preserve">
+    <value>Compteur d’ACK transmis</value>
+  </data>
+  <data name="ActiveDevices" xml:space="preserve">
+    <value>Appareils actifs</value>
+  </data>
+  <data name="AdaptiveDataRateMode" xml:space="preserve">
+    <value>Mode de débit adaptatif</value>
+  </data>
+  <data name="AdjustmentMethod" xml:space="preserve">
+    <value>Méthode d’ajustement</value>
+  </data>
+  <data name="AdpBlacklistTable" xml:space="preserve">
+    <value>Table de blocage ADP</value>
+  </data>
+  <data name="AdpLastGasp" xml:space="preserve">
+    <value>Dernier message ADP lors d’une coupure</value>
+  </data>
+  <data name="AdpProbingInterval" xml:space="preserve">
+    <value>Intervalle de sondage ADP</value>
+  </data>
+  <data name="AdpRoutingTable" xml:space="preserve">
+    <value>Table de routage ADP</value>
+  </data>
+  <data name="AdpUseBackupMedia" xml:space="preserve">
+    <value>ADP utiliser le support de secours</value>
+  </data>
+  <data name="ApsInterframeDelay" xml:space="preserve">
+    <value>Délai entre trames APS</value>
+  </data>
+  <data name="ApsMaxWindowSize" xml:space="preserve">
+    <value>Taille maximale de fenêtre APS</value>
+  </data>
+  <data name="AttestationToken" xml:space="preserve">
+    <value>Jeton d’attestation</value>
+  </data>
+  <data name="BacklogOverflows" xml:space="preserve">
+    <value>Débordements de file</value>
+  </data>
+  <data name="BackupPan" xml:space="preserve">
+    <value>Sauvegarder le PAN</value>
+  </data>
+  <data name="ChangeClass" xml:space="preserve">
+    <value>Changer de classe</value>
+  </data>
+  <data name="ChangeRegion" xml:space="preserve">
+    <value>Changer de région</value>
+  </data>
+  <data name="ChannelFunction" xml:space="preserve">
+    <value>Fonction du canal</value>
+  </data>
+  <data name="ChannelMask" xml:space="preserve">
+    <value>Masque de canaux</value>
+  </data>
+  <data name="ChannelPlan" xml:space="preserve">
+    <value>Plan de canaux</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>Classe</value>
+  </data>
+  <data name="CloseTunnelTimeout" xml:space="preserve">
+    <value>Délai de fermeture du tunnel</value>
+  </data>
+  <data name="ComModuleState" xml:space="preserve">
+    <value>État du module de communication</value>
+  </data>
+  <data name="CompressionDecompressionRules" xml:space="preserve">
+    <value>Règles de compression/décompression</value>
+  </data>
+  <data name="ControlMessageK" xml:space="preserve">
+    <value>K des messages de contrôle</value>
+  </data>
+  <data name="ControlMessageMaximumInterval" xml:space="preserve">
+    <value>Intervalle maximal des messages de contrôle</value>
+  </data>
+  <data name="ControlMessageMinimumInterval" xml:space="preserve">
+    <value>Intervalle minimal des messages de contrôle</value>
+  </data>
+  <data name="ControlMessageTimerExpirations" xml:space="preserve">
+    <value>Expirations de la minuterie des messages de contrôle</value>
+  </data>
+  <data name="CpasAddress" xml:space="preserve">
+    <value>Adresse CPAS</value>
+  </data>
+  <data name="CpasEtherType" xml:space="preserve">
+    <value>EtherType CPAS</value>
+  </data>
+  <data name="CreatePan" xml:space="preserve">
+    <value>Créer un PAN</value>
+  </data>
+  <data name="DataMessageK" xml:space="preserve">
+    <value>K des messages de données</value>
+  </data>
+  <data name="DataMessageMaximumInterval" xml:space="preserve">
+    <value>Intervalle maximal des messages de données</value>
+  </data>
+  <data name="DataMessageMinimumInterval" xml:space="preserve">
+    <value>Intervalle minimal des messages de données</value>
+  </data>
+  <data name="DataMessageTimerExpirations" xml:space="preserve">
+    <value>Expirations de la minuterie des messages de données</value>
+  </data>
+  <data name="DefaultDioIntervalDoublings" xml:space="preserve">
+    <value>Doublements par défaut de l’intervalle DIO</value>
+  </data>
+  <data name="DefaultDioIntervalMinimum" xml:space="preserve">
+    <value>Intervalle DIO minimal par défaut</value>
+  </data>
+  <data name="DeviceOperation" xml:space="preserve">
+    <value>Fonctionnement de l’appareil</value>
+  </data>
+  <data name="DisconnectFromNetwork" xml:space="preserve">
+    <value>Déconnecter du réseau</value>
+  </data>
+  <data name="DiscoveryMaximumInterval" xml:space="preserve">
+    <value>Intervalle maximal de découverte</value>
+  </data>
+  <data name="DiscoveryMinimumInterval" xml:space="preserve">
+    <value>Intervalle minimal de découverte</value>
+  </data>
+  <data name="DodagDestinationAdvertisementTriggerSequenceNumber" xml:space="preserve">
+    <value>Numéro de séquence du déclencheur d’annonce de destination DODAG</value>
+  </data>
+  <data name="DodagId" xml:space="preserve">
+    <value>Identifiant DODAG</value>
+  </data>
+  <data name="DodagPreference" xml:space="preserve">
+    <value>Préférence DODAG</value>
+  </data>
+  <data name="DodagRank" xml:space="preserve">
+    <value>Rang DODAG</value>
+  </data>
+  <data name="DodagVersionNumber" xml:space="preserve">
+    <value>Numéro de version DODAG</value>
+  </data>
+  <data name="DomainId" xml:space="preserve">
+    <value>Identifiant du domaine</value>
+  </data>
+  <data name="EnableDisableJoining" xml:space="preserve">
+    <value>Activer/désactiver la connexion</value>
+  </data>
+  <data name="EncryptionMode" xml:space="preserve">
+    <value>Mode de chiffrement</value>
+  </data>
+  <data name="ExcludedChannels" xml:space="preserve">
+    <value>Canaux exclus</value>
+  </data>
+  <data name="ExtendedPanId" xml:space="preserve">
+    <value>Identifiant PAN étendu</value>
+  </data>
+  <data name="FragmentationReassemblyParameters" xml:space="preserve">
+    <value>Paramètres de fragmentation/réassemblage</value>
+  </data>
+  <data name="FragmentsRxCounter" xml:space="preserve">
+    <value>Compteur de fragments reçus</value>
+  </data>
+  <data name="FragmentsTxCounter" xml:space="preserve">
+    <value>Compteur de fragments transmis</value>
+  </data>
+  <data name="FrequencyInvalid" xml:space="preserve">
+    <value>Fréquence invalide</value>
+  </data>
+  <data name="GenerateAttestationToken" xml:space="preserve">
+    <value>Générer un jeton d’attestation</value>
+  </data>
+  <data name="Grounded" xml:space="preserve">
+    <value>Objectif de routage atteint</value>
+  </data>
+  <data name="IdentifyDevice" xml:space="preserve">
+    <value>Identifier l’appareil</value>
+  </data>
+  <data name="InFramesConfirmedCounter" xml:space="preserve">
+    <value>Compteur de trames entrantes confirmées</value>
+  </data>
+  <data name="InFramesUnconfirmedCounter" xml:space="preserve">
+    <value>Compteur de trames entrantes non confirmées</value>
+  </data>
+  <data name="InitialEncryptionKey" xml:space="preserve">
+    <value>Clé de chiffrement initiale</value>
+  </data>
+  <data name="InMacAnswerErrorCounter" xml:space="preserve">
+    <value>Compteur d’erreurs de réponse MAC entrantes</value>
+  </data>
+  <data name="InMacCommandCounter" xml:space="preserve">
+    <value>Compteur de commandes MAC entrantes</value>
+  </data>
+  <data name="InMacIgnoredCounter" xml:space="preserve">
+    <value>Compteur de MAC entrants ignorés</value>
+  </data>
+  <data name="InterfaceNumber" xml:space="preserve">
+    <value>Numéro d’interface</value>
+  </data>
+  <data name="InterfaceTable" xml:space="preserve">
+    <value>Table des interfaces</value>
+  </data>
+  <data name="InternalErrorCode" xml:space="preserve">
+    <value>Code d’erreur interne</value>
+  </data>
+  <data name="IpAliveTime" xml:space="preserve">
+    <value>Durée de vie IP</value>
+  </data>
+  <data name="IpHeaderCompType" xml:space="preserve">
+    <value>Type de compression d’en-tête IP</value>
+  </data>
+  <data name="JoinState" xml:space="preserve">
+    <value>État de connexion</value>
+  </data>
+  <data name="JoinStrategy" xml:space="preserve">
+    <value>Stratégie de connexion</value>
+  </data>
+  <data name="JoinTimeout" xml:space="preserve">
+    <value>Délai de connexion</value>
+  </data>
+  <data name="LateAck" xml:space="preserve">
+    <value>ACK tardif</value>
+  </data>
+  <data name="Layer2Received" xml:space="preserve">
+    <value>Reçus en couche 2</value>
+  </data>
+  <data name="Layer3Received" xml:space="preserve">
+    <value>Reçus en couche 3</value>
+  </data>
+  <data name="LinkKey" xml:space="preserve">
+    <value>Clé de liaison</value>
+  </data>
+  <data name="LoginPassword" xml:space="preserve">
+    <value>Mot de passe de connexion</value>
+  </data>
+  <data name="LostMessages" xml:space="preserve">
+    <value>Messages perdus</value>
+  </data>
+  <data name="LpwanReference" xml:space="preserve">
+    <value>Référence LPWAN</value>
+  </data>
+  <data name="MasterStationCpasAddress" xml:space="preserve">
+    <value>Adresse CPAS de la station principale</value>
+  </data>
+  <data name="MasterStationId" xml:space="preserve">
+    <value>Identifiant de la station principale</value>
+  </data>
+  <data name="MaxFrameLength" xml:space="preserve">
+    <value>Longueur maximale de trame</value>
+  </data>
+  <data name="MaximumIncomingTransferSize" xml:space="preserve">
+    <value>Taille maximale de transfert entrant</value>
+  </data>
+  <data name="MaximumOutgoingTransferSize" xml:space="preserve">
+    <value>Taille maximale de transfert sortant</value>
+  </data>
+  <data name="MaximumTransmitEirpSetting" xml:space="preserve">
+    <value>Réglage EIRP maximal de transmission</value>
+  </data>
+  <data name="MeanRssiRx1" xml:space="preserve">
+    <value>RSSI moyen RX1</value>
+  </data>
+  <data name="MeanRssiRx2" xml:space="preserve">
+    <value>RSSI moyen RX2</value>
+  </data>
+  <data name="MeanSnrRx1" xml:space="preserve">
+    <value>SNR moyen RX1</value>
+  </data>
+  <data name="MeanSnrRx2" xml:space="preserve">
+    <value>SNR moyen RX2</value>
+  </data>
+  <data name="MessagesReceived" xml:space="preserve">
+    <value>Messages reçus</value>
+  </data>
+  <data name="MessagesValidated" xml:space="preserve">
+    <value>Messages validés</value>
+  </data>
+  <data name="MetrologicalIdentification" xml:space="preserve">
+    <value>Identification métrologique</value>
+  </data>
+  <data name="MissedMessages" xml:space="preserve">
+    <value>Messages manqués</value>
+  </data>
+  <data name="ModemVersions" xml:space="preserve">
+    <value>Versions du modem</value>
+  </data>
+  <data name="ModeOfOperation" xml:space="preserve">
+    <value>Mode de fonctionnement</value>
+  </data>
+  <data name="MulticastParameters" xml:space="preserve">
+    <value>Paramètres de multidiffusion</value>
+  </data>
+  <data name="NeighbourTableInformation" xml:space="preserve">
+    <value>Informations de la table des voisins</value>
+  </data>
+  <data name="NetworkKey" xml:space="preserve">
+    <value>Clé réseau</value>
+  </data>
+  <data name="NetworkName" xml:space="preserve">
+    <value>Nom du réseau</value>
+  </data>
+  <data name="NodeId" xml:space="preserve">
+    <value>Identifiant du nœud</value>
+  </data>
+  <data name="NoReceiveBuffer" xml:space="preserve">
+    <value>Aucun tampon de réception</value>
+  </data>
+  <data name="NumberOfSamplesAfterTrigger" xml:space="preserve">
+    <value>Échantillons après déclenchement</value>
+  </data>
+  <data name="NumberOfSamplesBeforeTrigger" xml:space="preserve">
+    <value>Échantillons avant déclenchement</value>
+  </data>
+  <data name="OutFramesConfirmedCounter" xml:space="preserve">
+    <value>Compteur de trames sortantes confirmées</value>
+  </data>
+  <data name="OutFramesUnconfirmedCounter" xml:space="preserve">
+    <value>Compteur de trames sortantes non confirmées</value>
+  </data>
+  <data name="OutputType" xml:space="preserve">
+    <value>Type de sortie</value>
+  </data>
+  <data name="PacketErrorRate" xml:space="preserve">
+    <value>Taux d’erreur des paquets</value>
+  </data>
+  <data name="PacketsRxCounter" xml:space="preserve">
+    <value>Compteur de paquets reçus</value>
+  </data>
+  <data name="PacketsTxCounter" xml:space="preserve">
+    <value>Compteur de paquets transmis</value>
+  </data>
+  <data name="ParentStationId" xml:space="preserve">
+    <value>Identifiant de la station parente</value>
+  </data>
+  <data name="PlcSignalQualityStatus" xml:space="preserve">
+    <value>État de qualité du signal PLC</value>
+  </data>
+  <data name="ProactiveForwarding" xml:space="preserve">
+    <value>Transfert proactif</value>
+  </data>
+  <data name="ProcessedValue" xml:space="preserve">
+    <value>Valeur traitée</value>
+  </data>
+  <data name="ProcessedValueActions" xml:space="preserve">
+    <value>Actions sur la valeur traitée</value>
+  </data>
+  <data name="ProcessedValueThresholds" xml:space="preserve">
+    <value>Seuils de la valeur traitée</value>
+  </data>
+  <data name="ProgramId" xml:space="preserve">
+    <value>Identifiant du programme</value>
+  </data>
+  <data name="ProtocolAddress" xml:space="preserve">
+    <value>Adresse du protocole</value>
+  </data>
+  <data name="ProtocolVersion" xml:space="preserve">
+    <value>Version du protocole</value>
+  </data>
+  <data name="QualificationDeclaration" xml:space="preserve">
+    <value>Déclaration de qualification</value>
+  </data>
+  <data name="RawValue" xml:space="preserve">
+    <value>Valeur brute</value>
+  </data>
+  <data name="RawValueActions" xml:space="preserve">
+    <value>Actions sur la valeur brute</value>
+  </data>
+  <data name="RawValueThresholds" xml:space="preserve">
+    <value>Seuils de la valeur brute</value>
+  </data>
+  <data name="ReceivedMessageStatus" xml:space="preserve">
+    <value>État du message reçu</value>
+  </data>
+  <data name="ReceiveTxFull" xml:space="preserve">
+    <value>Base de transactions pleine en réception</value>
+  </data>
+  <data name="RegionalParameters" xml:space="preserve">
+    <value>Paramètres régionaux</value>
+  </data>
+  <data name="RegisterDevice" xml:space="preserve">
+    <value>Enregistrer l’appareil</value>
+  </data>
+  <data name="RegulatoryChannelExclusions" xml:space="preserve">
+    <value>Exclusions réglementaires de canaux</value>
+  </data>
+  <data name="RejoinInterval" xml:space="preserve">
+    <value>Intervalle de reconnexion</value>
+  </data>
+  <data name="RejoinRetryInterval" xml:space="preserve">
+    <value>Intervalle de nouvelle tentative de connexion</value>
+  </data>
+  <data name="RemoveMirror" xml:space="preserve">
+    <value>Supprimer le miroir</value>
+  </data>
+  <data name="RemovePan" xml:space="preserve">
+    <value>Supprimer le PAN</value>
+  </data>
+  <data name="ReplyStatusList" xml:space="preserve">
+    <value>Liste des états de réponse</value>
+  </data>
+  <data name="ResetJoinState" xml:space="preserve">
+    <value>Réinitialiser l’état de connexion</value>
+  </data>
+  <data name="RestorePan" xml:space="preserve">
+    <value>Restaurer le PAN</value>
+  </data>
+  <data name="RoutingMethod" xml:space="preserve">
+    <value>Méthode de routage</value>
+  </data>
+  <data name="RplInstanceId" xml:space="preserve">
+    <value>Identifiant d’instance RPL</value>
+  </data>
+  <data name="RtsCts" xml:space="preserve">
+    <value>RTS/CTS</value>
+  </data>
+  <data name="SamplingRate" xml:space="preserve">
+    <value>Fréquence d’échantillonnage</value>
+  </data>
+  <data name="ScalerAndUnit" xml:space="preserve">
+    <value>Facteur d’échelle et unité</value>
+  </data>
+  <data name="ScanAttempts" xml:space="preserve">
+    <value>Tentatives de balayage</value>
+  </data>
+  <data name="SealingMethod" xml:space="preserve">
+    <value>Méthode de scellement</value>
+  </data>
+  <data name="SecondaryGroupId" xml:space="preserve">
+    <value>Identifiant du groupe secondaire</value>
+  </data>
+  <data name="SeedEntryLifetime" xml:space="preserve">
+    <value>Durée de vie de l’entrée initiale</value>
+  </data>
+  <data name="SenderAddress" xml:space="preserve">
+    <value>Adresse de l’expéditeur</value>
+  </data>
+  <data name="ServerPort" xml:space="preserve">
+    <value>Port du serveur</value>
+  </data>
+  <data name="StackProfile" xml:space="preserve">
+    <value>Profil de pile</value>
+  </data>
+  <data name="StartUpControl" xml:space="preserve">
+    <value>Contrôle du démarrage</value>
+  </data>
+  <data name="StationId" xml:space="preserve">
+    <value>Identifiant de station</value>
+  </data>
+  <data name="SubnetId" xml:space="preserve">
+    <value>Identifiant de sous-réseau</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>Description du système</value>
+  </data>
+  <data name="TableCellDefinition" xml:space="preserve">
+    <value>Définition de cellule de table</value>
+  </data>
+  <data name="TableCellValues" xml:space="preserve">
+    <value>Valeurs des cellules de table</value>
+  </data>
+  <data name="TimeBetweenScans" xml:space="preserve">
+    <value>Temps entre balayages</value>
+  </data>
+  <data name="TimeUnit" xml:space="preserve">
+    <value>Unité de temps</value>
+  </data>
+  <data name="TransmissionErrors" xml:space="preserve">
+    <value>Erreurs de transmission</value>
+  </data>
+  <data name="TransmissionInformation" xml:space="preserve">
+    <value>Informations de transmission</value>
+  </data>
+  <data name="TransmitNoData" xml:space="preserve">
+    <value>Transmission sans données</value>
+  </data>
+  <data name="TransmitTxFailure" xml:space="preserve">
+    <value>Échec TX de transmission</value>
+  </data>
+  <data name="TransmitTxRetries" xml:space="preserve">
+    <value>Nouvelles tentatives TX de transmission</value>
+  </data>
+  <data name="Trigger" xml:space="preserve">
+    <value>Déclencher</value>
+  </data>
+  <data name="TriggerSource" xml:space="preserve">
+    <value>Source de déclenchement</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Heure de déclenchement</value>
+  </data>
+  <data name="TrustCenterAddress" xml:space="preserve">
+    <value>Adresse du centre de confiance</value>
+  </data>
+  <data name="UniqueNodeId" xml:space="preserve">
+    <value>Identifiant unique du nœud</value>
+  </data>
+  <data name="UnregisterAllDevices" xml:space="preserve">
+    <value>Désinscrire tous les appareils</value>
+  </data>
+  <data name="UnregisterDevice" xml:space="preserve">
+    <value>Désinscrire l’appareil</value>
+  </data>
+  <data name="UpdateLinkKey" xml:space="preserve">
+    <value>Mettre à jour la clé de liaison</value>
+  </data>
+  <data name="UpdateNetworkKey" xml:space="preserve">
+    <value>Mettre à jour la clé réseau</value>
+  </data>
+  <data name="UseInsecureJoin" xml:space="preserve">
+    <value>Utiliser une connexion non sécurisée</value>
+  </data>
+  <data name="WaveformData" xml:space="preserve">
+    <value>Données de forme d’onde</value>
+  </data>
+  <data name="Z" xml:space="preserve">
+    <value>Z</value>
+  </data>
+  <data name="AdpClusterMinLqiRf" xml:space="preserve">
+    <value>ADP RF — LQI minimal du cluster</value>
+  </data>
+  <data name="AdpClusterTrickleIRf" xml:space="preserve">
+    <value>ADP RF — Trickle I du cluster</value>
+  </data>
+  <data name="AdpClusterTrickleKRf" xml:space="preserve">
+    <value>ADP RF — Trickle K du cluster</value>
+  </data>
+  <data name="AdpDelayHighLqiRf" xml:space="preserve">
+    <value>ADP RF — Délai pour LQI élevé</value>
+  </data>
+  <data name="AdpDelayLowLqiRf" xml:space="preserve">
+    <value>ADP RF — Délai pour LQI faible</value>
+  </data>
+  <data name="AdpHighLqiValueRf" xml:space="preserve">
+    <value>ADP RF — Valeur LQI élevée</value>
+  </data>
+  <data name="AdpLowLqiValueRf" xml:space="preserve">
+    <value>ADP RF — Valeur LQI faible</value>
+  </data>
+  <data name="AdpRoutingConfigurationRf" xml:space="preserve">
+    <value>ADP RF — Configuration du routage</value>
+  </data>
+  <data name="AdpRreqJitterHighLqiRf" xml:space="preserve">
+    <value>ADP RF — Gigue RREQ à LQI élevé</value>
+  </data>
+  <data name="AdpRreqJitterLowLqiRf" xml:space="preserve">
+    <value>ADP RF — Gigue RREQ à LQI faible</value>
+  </data>
+  <data name="AdpTrickleLqiThresholdHighRf" xml:space="preserve">
+    <value>ADP RF — Seuil Trickle LQI haut</value>
+  </data>
+  <data name="AdpTrickleLqiThresholdLowRf" xml:space="preserve">
+    <value>ADP RF — Seuil Trickle LQI bas</value>
+  </data>
+  <data name="AdpWeakLqiValueRf" xml:space="preserve">
+    <value>ADP RF — Valeur LQI faible</value>
+  </data>
+  <data name="MacAdaptivePowerHighBoundRf" xml:space="preserve">
+    <value>MAC RF — Limite supérieure de puissance adaptative</value>
+  </data>
+  <data name="MacAdaptivePowerLowBoundRf" xml:space="preserve">
+    <value>MAC RF — Limite inférieure de puissance adaptative</value>
+  </data>
+  <data name="MacAdaptivePowerStepRf" xml:space="preserve">
+    <value>MAC RF — Pas de puissance adaptative</value>
+  </data>
+  <data name="MacAdditionalChannelScanTimeRf" xml:space="preserve">
+    <value>MAC RF — Temps de balayage de canal supplémentaire</value>
+  </data>
+  <data name="MacBeaconRandomizationWindowLengthRf" xml:space="preserve">
+    <value>MAC RF — Longueur de fenêtre de randomisation des balises</value>
+  </data>
+  <data name="MacBroadcastIntervalDurationRf" xml:space="preserve">
+    <value>MAC RF — Durée de l’intervalle de diffusion</value>
+  </data>
+  <data name="MacBroadcastSlotDurationRf" xml:space="preserve">
+    <value>MAC RF — Durée du créneau de diffusion</value>
+  </data>
+  <data name="MacChannelNumberRf" xml:space="preserve">
+    <value>MAC RF — Numéro de canal</value>
+  </data>
+  <data name="MacDisablePhyRf" xml:space="preserve">
+    <value>MAC RF — Désactiver PHY</value>
+  </data>
+  <data name="MacDuplicateDetectionTtlRf" xml:space="preserve">
+    <value>MAC RF — TTL de détection des doublons</value>
+  </data>
+  <data name="MacDuplicateFrameCountRf" xml:space="preserve">
+    <value>MAC RF — Nombre de trames en double</value>
+  </data>
+  <data name="MacDutyCycleLimitRf" xml:space="preserve">
+    <value>MAC RF — Limite du rapport cyclique</value>
+  </data>
+  <data name="MacDutyCyclePeriodRf" xml:space="preserve">
+    <value>MAC RF — Période du rapport cyclique</value>
+  </data>
+  <data name="MacDutyCycleThresholdRf" xml:space="preserve">
+    <value>MAC RF — Seuil du rapport cyclique</value>
+  </data>
+  <data name="MacDutyCycleUsageRf" xml:space="preserve">
+    <value>MAC RF — Utilisation du rapport cyclique</value>
+  </data>
+  <data name="MacExtendedBitmapRf" xml:space="preserve">
+    <value>MAC RF — Bitmap étendue</value>
+  </data>
+  <data name="MacFcsErrorCountRf" xml:space="preserve">
+    <value>MAC RF — Nombre d’erreurs FCS</value>
+  </data>
+  <data name="MacFhUnicastOffsetRf" xml:space="preserve">
+    <value>MAC RF — Décalage unicast FH</value>
+  </data>
+  <data name="MacFhUnicastScheduleAddressRf" xml:space="preserve">
+    <value>MAC RF — Adresse du calendrier unicast FH</value>
+  </data>
+  <data name="MacFhUnicastSlotNumberRf" xml:space="preserve">
+    <value>MAC RF — Numéro de créneau unicast FH</value>
+  </data>
+  <data name="MacFrameCounterRf" xml:space="preserve">
+    <value>MAC RF — Compteur de trames</value>
+  </data>
+  <data name="MacFrequencyBandRf" xml:space="preserve">
+    <value>MAC RF — Bande de fréquences</value>
+  </data>
+  <data name="MacHoppingEnabledRf" xml:space="preserve">
+    <value>MAC RF — Saut de fréquence activé</value>
+  </data>
+  <data name="MacInitialRetryTimeRf" xml:space="preserve">
+    <value>MAC RF — Délai initial de nouvelle tentative</value>
+  </data>
+  <data name="MacMaxBcastResyncWaitUnitRf" xml:space="preserve">
+    <value>MAC RF — Unité d’attente maximale de resynchronisation de diffusion</value>
+  </data>
+  <data name="MacMaxBeRf" xml:space="preserve">
+    <value>MAC RF — BE maximal</value>
+  </data>
+  <data name="MacMaxCcaAttemptsRetriesRf" xml:space="preserve">
+    <value>MAC RF — Nombre maximal de nouvelles tentatives CCA</value>
+  </data>
+  <data name="MacMaxClockDriftRf" xml:space="preserve">
+    <value>MAC RF — Dérive maximale de l’horloge</value>
+  </data>
+  <data name="MacMaxCsmaBackoffsRf" xml:space="preserve">
+    <value>MAC RF — Nombre maximal de temporisations CSMA</value>
+  </data>
+  <data name="MacMaxFrameRetriesRf" xml:space="preserve">
+    <value>MAC RF — Nombre maximal de retransmissions de trame</value>
+  </data>
+  <data name="MacMaximumRetryTimeRf" xml:space="preserve">
+    <value>MAC RF — Délai maximal de nouvelle tentative</value>
+  </data>
+  <data name="MacMinBeRf" xml:space="preserve">
+    <value>MAC RF — BE minimal</value>
+  </data>
+  <data name="MacMinGuardTimeRf" xml:space="preserve">
+    <value>MAC RF — Temps de garde minimal</value>
+  </data>
+  <data name="MacMinInterTxIntervalRf" xml:space="preserve">
+    <value>MAC RF — Intervalle minimal entre transmissions</value>
+  </data>
+  <data name="MacMultipleRetryCountRf" xml:space="preserve">
+    <value>MAC RF — Nombre de tentatives multiples</value>
+  </data>
+  <data name="MacOperatingModeRf" xml:space="preserve">
+    <value>MAC RF — Mode de fonctionnement</value>
+  </data>
+  <data name="MacPosRecentEntriesRf" xml:space="preserve">
+    <value>MAC RF — Entrées POS récentes</value>
+  </data>
+  <data name="MacPosTableRf" xml:space="preserve">
+    <value>MAC RF — Table POS</value>
+  </data>
+  <data name="MacRetryCountRf" xml:space="preserve">
+    <value>MAC RF — Nombre de nouvelles tentatives</value>
+  </data>
+  <data name="MacRxSuccessCountRf" xml:space="preserve">
+    <value>MAC RF — Nombre de réceptions réussies</value>
+  </data>
+  <data name="MacSecurityFailureCountRf" xml:space="preserve">
+    <value>MAC RF — Nombre d’échecs de sécurité</value>
+  </data>
+  <data name="MacTransmitAttenRf" xml:space="preserve">
+    <value>MAC RF — Atténuation de transmission</value>
+  </data>
+  <data name="MacTxFailCountRf" xml:space="preserve">
+    <value>MAC RF — Nombre de transmissions échouées</value>
+  </data>
+  <data name="MacTxSuccessCountRf" xml:space="preserve">
+    <value>MAC RF — Nombre de transmissions réussies</value>
+  </data>
+  <data name="MacUnicastSlotDurationRf" xml:space="preserve">
+    <value>MAC RF — Durée du créneau unicast</value>
+  </data>
+  <data name="ResetRegisterInitializesValue" xml:space="preserve">
+    <value>La réinitialisation remettra la valeur du registre à sa valeur initiale. Voulez-vous continuer ?</value>
+  </data>
+  <data name="ResetProfileClearsBuffer" xml:space="preserve">
+    <value>La réinitialisation videra le tampon du profil. Voulez-vous continuer ?</value>
+  </data>
 </root>

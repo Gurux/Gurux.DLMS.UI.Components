@@ -3394,4 +3394,1096 @@
   <data name="ChargeReference" xml:space="preserve">
     <value>Debiteringsreferens</value>
   </data>
+  <data name="ApplicationVersion" xml:space="preserve">
+    <value>Programversion</value>
+  </data>
+  <data name="AverageLqi" xml:space="preserve">
+    <value>Genomsnittlig LQI</value>
+  </data>
+  <data name="AverageRssi" xml:space="preserve">
+    <value>Genomsnittlig RSSI</value>
+  </data>
+  <data name="BlacklistedNeighbourAddress" xml:space="preserve">
+    <value>Blockerad grannes adress</value>
+  </data>
+  <data name="Cause" xml:space="preserve">
+    <value>Orsak</value>
+  </data>
+  <data name="CertificateEntity" xml:space="preserve">
+    <value>Certifikatenhet</value>
+  </data>
+  <data name="ClockDrift" xml:space="preserve">
+    <value>Klockdrift</value>
+  </data>
+  <data name="CompressionDecompressionAction" xml:space="preserve">
+    <value>Komprimerings-/dekomprimeringsåtgärd</value>
+  </data>
+  <data name="CoverageEnhancement" xml:space="preserve">
+    <value>Täckningsförbättring</value>
+  </data>
+  <data name="DatagramTagLength" xml:space="preserve">
+    <value>Datagrammets tagglängd</value>
+  </data>
+  <data name="DecoderReferenceNumber" xml:space="preserve">
+    <value>Avkodarens referensnummer</value>
+  </data>
+  <data name="DelayAfterTransmission" xml:space="preserve">
+    <value>Fördröjning efter sändning</value>
+  </data>
+  <data name="DeviceRank" xml:space="preserve">
+    <value>Enhetens rang</value>
+  </data>
+  <data name="DirectionIndicator" xml:space="preserve">
+    <value>Riktningsindikator</value>
+  </data>
+  <data name="DownlinkDataRate" xml:space="preserve">
+    <value>Datalänkshastighet nedåt</value>
+  </data>
+  <data name="DownlinkFrequency" xml:space="preserve">
+    <value>Nedlänksfrekvens</value>
+  </data>
+  <data name="DutyCycle" xml:space="preserve">
+    <value>Arbetscykel</value>
+  </data>
+  <data name="EndChannelNumber" xml:space="preserve">
+    <value>Slutkanalnummer</value>
+  </data>
+  <data name="EtxToParent" xml:space="preserve">
+    <value>ETX till överordnad nod</value>
+  </data>
+  <data name="FieldDescriptors" xml:space="preserve">
+    <value>Fältbeskrivningar</value>
+  </data>
+  <data name="FieldId" xml:space="preserve">
+    <value>Fält-ID</value>
+  </data>
+  <data name="FieldLength" xml:space="preserve">
+    <value>Fältlängd</value>
+  </data>
+  <data name="FieldPosition" xml:space="preserve">
+    <value>Fältposition</value>
+  </data>
+  <data name="ForwardLqi" xml:space="preserve">
+    <value>Framåtriktad LQI</value>
+  </data>
+  <data name="ForwardTxPowerOffset" xml:space="preserve">
+    <value>Framåtriktad TX-effektförskjutning</value>
+  </data>
+  <data name="FragmentCompressedNumberLength" xml:space="preserve">
+    <value>Komprimerat fragmentnummers längd</value>
+  </data>
+  <data name="GroupEValues" xml:space="preserve">
+    <value>Grupp E-värden</value>
+  </data>
+  <data name="HardwareVersion" xml:space="preserve">
+    <value>Maskinvaruversion</value>
+  </data>
+  <data name="HashedTrustCenterLinkKey" xml:space="preserve">
+    <value>Hashad länknyckel för tillitscenter</value>
+  </data>
+  <data name="InErrors" xml:space="preserve">
+    <value>Inkommande fel</value>
+  </data>
+  <data name="InNonUnicastPackets" xml:space="preserve">
+    <value>Inkommande icke-unicastpaket</value>
+  </data>
+  <data name="InOctets" xml:space="preserve">
+    <value>Inkommande oktetter</value>
+  </data>
+  <data name="InUnicastPackets" xml:space="preserve">
+    <value>Inkommande unicastpaket</value>
+  </data>
+  <data name="InUnknownProtocols" xml:space="preserve">
+    <value>Inkommande okända protokoll</value>
+  </data>
+  <data name="InactivityTimer" xml:space="preserve">
+    <value>Inaktivitetstimer</value>
+  </data>
+  <data name="InterleavedPacketTransmission" xml:space="preserve">
+    <value>Sammanflätad paketöverföring</value>
+  </data>
+  <data name="IsRouter" xml:space="preserve">
+    <value>Är router</value>
+  </data>
+  <data name="IssuerId" xml:space="preserve">
+    <value>Utfärdar-ID</value>
+  </data>
+  <data name="Kdc" xml:space="preserve">
+    <value>Kdc</value>
+  </data>
+  <data name="KeyType" xml:space="preserve">
+    <value>Nyckeltyp</value>
+  </data>
+  <data name="LSapSelector" xml:space="preserve">
+    <value>L-SAP-väljare</value>
+  </data>
+  <data name="LastCommunication" xml:space="preserve">
+    <value>Senaste kommunikation</value>
+  </data>
+  <data name="LengthOfWaitingLSdu" xml:space="preserve">
+    <value>Längd på väntande L-SDU</value>
+  </data>
+  <data name="MatchingOperator" xml:space="preserve">
+    <value>Matchningsoperator</value>
+  </data>
+  <data name="MaxLqi" xml:space="preserve">
+    <value>Högsta LQI</value>
+  </data>
+  <data name="MaxRssi" xml:space="preserve">
+    <value>Högsta RSSI</value>
+  </data>
+  <data name="MaximumAckRequests" xml:space="preserve">
+    <value>Maximalt antal ACK-begäranden</value>
+  </data>
+  <data name="MaximumFrameCounter" xml:space="preserve">
+    <value>Högsta ramräknarvärde</value>
+  </data>
+  <data name="MaximumPacketSize" xml:space="preserve">
+    <value>Maximal paketstorlek</value>
+  </data>
+  <data name="MediaType" xml:space="preserve">
+    <value>Medietyp</value>
+  </data>
+  <data name="MinLqi" xml:space="preserve">
+    <value>Lägsta LQI</value>
+  </data>
+  <data name="MinRssi" xml:space="preserve">
+    <value>Lägsta RSSI</value>
+  </data>
+  <data name="MinimumFrameCounter" xml:space="preserve">
+    <value>Lägsta ramräknarvärde</value>
+  </data>
+  <data name="MirrorControl" xml:space="preserve">
+    <value>Speglingskontroll</value>
+  </data>
+  <data name="NeighbourId" xml:space="preserve">
+    <value>Grann-ID</value>
+  </data>
+  <data name="NeighbourType" xml:space="preserve">
+    <value>Granntyp</value>
+  </data>
+  <data name="NextHopAddress" xml:space="preserve">
+    <value>Nästa hopps adress</value>
+  </data>
+  <data name="NumberOfChannels" xml:space="preserve">
+    <value>Antal kanaler</value>
+  </data>
+  <data name="NumberOfFailedTransmissions" xml:space="preserve">
+    <value>Antal misslyckade sändningar</value>
+  </data>
+  <data name="NumberOfHops" xml:space="preserve">
+    <value>Antal hopp</value>
+  </data>
+  <data name="NumberOfRanges" xml:space="preserve">
+    <value>Antal intervall</value>
+  </data>
+  <data name="NumberOfReceptions" xml:space="preserve">
+    <value>Antal mottagningar</value>
+  </data>
+  <data name="NumberOfSuccessfulTransmissions" xml:space="preserve">
+    <value>Antal lyckade sändningar</value>
+  </data>
+  <data name="Offset" xml:space="preserve">
+    <value>Förskjutning</value>
+  </data>
+  <data name="OperatingClassDesignator" xml:space="preserve">
+    <value>Driftsklassbeteckning</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>Ursprung</value>
+  </data>
+  <data name="OutErrors" xml:space="preserve">
+    <value>Utgående fel</value>
+  </data>
+  <data name="OutNonUnicastPackets" xml:space="preserve">
+    <value>Utgående icke-unicastpaket</value>
+  </data>
+  <data name="OutOctets" xml:space="preserve">
+    <value>Utgående oktetter</value>
+  </data>
+  <data name="OutQueueLength" xml:space="preserve">
+    <value>Utgående kölängd</value>
+  </data>
+  <data name="OutUnicastPackets" xml:space="preserve">
+    <value>Utgående unicastpaket</value>
+  </data>
+  <data name="PaddingBitsValue" xml:space="preserve">
+    <value>Utfyllnadsbitarnas värde</value>
+  </data>
+  <data name="PaddingLayer2WordSize" xml:space="preserve">
+    <value>Lager 2-utfyllnadsordets storlek</value>
+  </data>
+  <data name="PanCheckDigit" xml:space="preserve">
+    <value>PAN-kontrollsiffra</value>
+  </data>
+  <data name="PhysicalAddress" xml:space="preserve">
+    <value>Fysisk adress</value>
+  </data>
+  <data name="PosValidTime" xml:space="preserve">
+    <value>POS-giltighetstid</value>
+  </data>
+  <data name="QRxLevMinCE1" xml:space="preserve">
+    <value>QRxLevMinCE1</value>
+  </data>
+  <data name="QRxlevMin" xml:space="preserve">
+    <value>QRxlevMin</value>
+  </data>
+  <data name="QRxlevMinCE" xml:space="preserve">
+    <value>QRxlevMinCE</value>
+  </data>
+  <data name="Ranges" xml:space="preserve">
+    <value>Intervall</value>
+  </data>
+  <data name="RcsAlgorithm" xml:space="preserve">
+    <value>RCS-algoritm</value>
+  </data>
+  <data name="ReferenceTableId" xml:space="preserve">
+    <value>Referenstabellens ID</value>
+  </data>
+  <data name="ReferenceTableMapping" xml:space="preserve">
+    <value>Referenstabellens mappning</value>
+  </data>
+  <data name="RegionalParametersVersion" xml:space="preserve">
+    <value>Version för regionala parametrar</value>
+  </data>
+  <data name="RegulatoryDomainIdentifier" xml:space="preserve">
+    <value>Regleringsdomänens identifierare</value>
+  </data>
+  <data name="ReliabilityMode" xml:space="preserve">
+    <value>Tillförlitlighetsläge</value>
+  </data>
+  <data name="RetransmissionTimer" xml:space="preserve">
+    <value>Omsändningstimer</value>
+  </data>
+  <data name="ReverseLqi" xml:space="preserve">
+    <value>Bakåtriktad LQI</value>
+  </data>
+  <data name="ReverseLqiValidTime" xml:space="preserve">
+    <value>Giltighetstid för bakåtriktad LQI</value>
+  </data>
+  <data name="ReverseTxPowerOffset" xml:space="preserve">
+    <value>Bakåtriktad TX-effektförskjutning</value>
+  </data>
+  <data name="RouteCost" xml:space="preserve">
+    <value>Ruttkostnad</value>
+  </data>
+  <data name="Rssi" xml:space="preserve">
+    <value>RSSI</value>
+  </data>
+  <data name="RuleId" xml:space="preserve">
+    <value>Regel-ID</value>
+  </data>
+  <data name="RuleIdLength" xml:space="preserve">
+    <value>Regel-ID-längd</value>
+  </data>
+  <data name="RuleIdScheme" xml:space="preserve">
+    <value>Regel-ID-schema</value>
+  </data>
+  <data name="RuleParameters" xml:space="preserve">
+    <value>Regelparametrar</value>
+  </data>
+  <data name="SignalLevel" xml:space="preserve">
+    <value>Signalnivå</value>
+  </data>
+  <data name="SignalToNoiseRatio" xml:space="preserve">
+    <value>Signal-brusförhållande</value>
+  </data>
+  <data name="SlotNumber" xml:space="preserve">
+    <value>Tidsluckans nummer</value>
+  </data>
+  <data name="SoftwareVersion" xml:space="preserve">
+    <value>Programvaruversion</value>
+  </data>
+  <data name="StackVersion" xml:space="preserve">
+    <value>Protokollstackens version</value>
+  </data>
+  <data name="StartChannelNumber" xml:space="preserve">
+    <value>Startkanalnummer</value>
+  </data>
+  <data name="T3324" xml:space="preserve">
+    <value>T3324</value>
+  </data>
+  <data name="T3402" xml:space="preserve">
+    <value>T3402</value>
+  </data>
+  <data name="T3412" xml:space="preserve">
+    <value>T3412</value>
+  </data>
+  <data name="T3412ext2" xml:space="preserve">
+    <value>T3412ext2</value>
+  </data>
+  <data name="TPTW" xml:space="preserve">
+    <value>TPTW</value>
+  </data>
+  <data name="TargetValue" xml:space="preserve">
+    <value>Målvärde</value>
+  </data>
+  <data name="TeDRX" xml:space="preserve">
+    <value>TeDRX</value>
+  </data>
+  <data name="TimeSinceLastJoinAccept" xml:space="preserve">
+    <value>Tid sedan senaste anslutningsgodkännande</value>
+  </data>
+  <data name="TimeSinceLastJoinRequest" xml:space="preserve">
+    <value>Tid sedan senaste anslutningsbegäran</value>
+  </data>
+  <data name="TimingAccuracy" xml:space="preserve">
+    <value>Tidsnoggrannhet</value>
+  </data>
+  <data name="TokenCarrierType" xml:space="preserve">
+    <value>Tokenbärartyp</value>
+  </data>
+  <data name="TotalJoinRequestCounter" xml:space="preserve">
+    <value>Totalt antal anslutningsbegäranden</value>
+  </data>
+  <data name="TransmissionFailures" xml:space="preserve">
+    <value>Misslyckade sändningar</value>
+  </data>
+  <data name="TransmissionSuccesses" xml:space="preserve">
+    <value>Lyckade sändningar</value>
+  </data>
+  <data name="WeakLinkCount" xml:space="preserve">
+    <value>Antal svaga länkar</value>
+  </data>
+  <data name="WindowLength" xml:space="preserve">
+    <value>Fönsterlängd</value>
+  </data>
+  <data name="EditValueType" xml:space="preserve">
+    <value>Redigera värdetyp</value>
+  </data>
+  <data name="MeterPan" xml:space="preserve">
+    <value>Mätarens primära kontonummer</value>
+  </data>
+  <data name="Commodity" xml:space="preserve">
+    <value>Nyttighet</value>
+  </data>
+  <data name="TokenCarrierTypes" xml:space="preserve">
+    <value>Tokenbärartyper</value>
+  </data>
+  <data name="EncryptionAlgorithm" xml:space="preserve">
+    <value>Krypteringsalgoritm</value>
+  </data>
+  <data name="SupplyGroupCode" xml:space="preserve">
+    <value>Leveransgruppskod</value>
+  </data>
+  <data name="TariffIndex" xml:space="preserve">
+    <value>Tariffindex</value>
+  </data>
+  <data name="KeyRevisionNumber" xml:space="preserve">
+    <value>Nyckelns revisionsnummer</value>
+  </data>
+  <data name="KeyExpiryNumber" xml:space="preserve">
+    <value>Nyckelns utgångsnummer</value>
+  </data>
+  <data name="KctSupported" xml:space="preserve">
+    <value>Nyckelbytestoken som stöds</value>
+  </data>
+  <data name="StsCertificate" xml:space="preserve">
+    <value>STS-certifikat</value>
+  </data>
+  <data name="NetworkParameters" xml:space="preserve">
+    <value>Nätverksparametrar</value>
+  </data>
+  <data name="ReportingSystemList" xml:space="preserve">
+    <value>Lista över rapporteringssystem</value>
+  </data>
+  <data name="StatusWord" xml:space="preserve">
+    <value>Statusord</value>
+  </data>
+  <data name="MappingTable" xml:space="preserve">
+    <value>Mappningstabell</value>
+  </data>
+  <data name="AckRxCounter" xml:space="preserve">
+    <value>Räknare för mottagna ACK</value>
+  </data>
+  <data name="AckTxCounter" xml:space="preserve">
+    <value>Räknare för sända ACK</value>
+  </data>
+  <data name="ActiveDevices" xml:space="preserve">
+    <value>Aktiva enheter</value>
+  </data>
+  <data name="AdaptiveDataRateMode" xml:space="preserve">
+    <value>Läge för adaptiv datahastighet</value>
+  </data>
+  <data name="AdjustmentMethod" xml:space="preserve">
+    <value>Justeringsmetod</value>
+  </data>
+  <data name="AdpBlacklistTable" xml:space="preserve">
+    <value>ADP-blockeringstabell</value>
+  </data>
+  <data name="AdpLastGasp" xml:space="preserve">
+    <value>ADP-sista meddelande vid strömavbrott</value>
+  </data>
+  <data name="AdpProbingInterval" xml:space="preserve">
+    <value>ADP-sonderingsintervall</value>
+  </data>
+  <data name="AdpRoutingTable" xml:space="preserve">
+    <value>ADP-routningstabell</value>
+  </data>
+  <data name="AdpUseBackupMedia" xml:space="preserve">
+    <value>ADP använd reservmedium</value>
+  </data>
+  <data name="ApsInterframeDelay" xml:space="preserve">
+    <value>APS-fördröjning mellan ramar</value>
+  </data>
+  <data name="ApsMaxWindowSize" xml:space="preserve">
+    <value>APS maximal fönsterstorlek</value>
+  </data>
+  <data name="AttestationToken" xml:space="preserve">
+    <value>Attesteringstoken</value>
+  </data>
+  <data name="BacklogOverflows" xml:space="preserve">
+    <value>Kööverflöden</value>
+  </data>
+  <data name="BackupPan" xml:space="preserve">
+    <value>Säkerhetskopiera PAN</value>
+  </data>
+  <data name="ChangeClass" xml:space="preserve">
+    <value>Ändra klass</value>
+  </data>
+  <data name="ChangeRegion" xml:space="preserve">
+    <value>Ändra region</value>
+  </data>
+  <data name="ChannelFunction" xml:space="preserve">
+    <value>Kanalfunktion</value>
+  </data>
+  <data name="ChannelMask" xml:space="preserve">
+    <value>Kanalmask</value>
+  </data>
+  <data name="ChannelPlan" xml:space="preserve">
+    <value>Kanalplan</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>Klass</value>
+  </data>
+  <data name="CloseTunnelTimeout" xml:space="preserve">
+    <value>Tidsgräns för tunnelstängning</value>
+  </data>
+  <data name="ComModuleState" xml:space="preserve">
+    <value>Kommunikationsmodulens tillstånd</value>
+  </data>
+  <data name="CompressionDecompressionRules" xml:space="preserve">
+    <value>Komprimerings-/dekomprimeringsregler</value>
+  </data>
+  <data name="ControlMessageK" xml:space="preserve">
+    <value>Styrmeddelande K</value>
+  </data>
+  <data name="ControlMessageMaximumInterval" xml:space="preserve">
+    <value>Maximalt intervall för styrmeddelanden</value>
+  </data>
+  <data name="ControlMessageMinimumInterval" xml:space="preserve">
+    <value>Minimalt intervall för styrmeddelanden</value>
+  </data>
+  <data name="ControlMessageTimerExpirations" xml:space="preserve">
+    <value>Utgångar för styrmeddelandetimer</value>
+  </data>
+  <data name="CpasAddress" xml:space="preserve">
+    <value>CPAS-adress</value>
+  </data>
+  <data name="CpasEtherType" xml:space="preserve">
+    <value>CPAS EtherType</value>
+  </data>
+  <data name="CreatePan" xml:space="preserve">
+    <value>Skapa PAN</value>
+  </data>
+  <data name="DataMessageK" xml:space="preserve">
+    <value>Datameddelande K</value>
+  </data>
+  <data name="DataMessageMaximumInterval" xml:space="preserve">
+    <value>Maximalt intervall för datameddelanden</value>
+  </data>
+  <data name="DataMessageMinimumInterval" xml:space="preserve">
+    <value>Minimalt intervall för datameddelanden</value>
+  </data>
+  <data name="DataMessageTimerExpirations" xml:space="preserve">
+    <value>Utgångar för datameddelandetimer</value>
+  </data>
+  <data name="DefaultDioIntervalDoublings" xml:space="preserve">
+    <value>Standardantal fördubblingar av DIO-intervall</value>
+  </data>
+  <data name="DefaultDioIntervalMinimum" xml:space="preserve">
+    <value>Minsta DIO-intervall som standard</value>
+  </data>
+  <data name="DeviceOperation" xml:space="preserve">
+    <value>Enhetsfunktion</value>
+  </data>
+  <data name="DisconnectFromNetwork" xml:space="preserve">
+    <value>Koppla från nätverket</value>
+  </data>
+  <data name="DiscoveryMaximumInterval" xml:space="preserve">
+    <value>Maximalt upptäcktsintervall</value>
+  </data>
+  <data name="DiscoveryMinimumInterval" xml:space="preserve">
+    <value>Minimalt upptäcktsintervall</value>
+  </data>
+  <data name="DodagDestinationAdvertisementTriggerSequenceNumber" xml:space="preserve">
+    <value>DODAG-sekvensnummer för utlösning av destinationsannonsering</value>
+  </data>
+  <data name="DodagId" xml:space="preserve">
+    <value>DODAG-ID</value>
+  </data>
+  <data name="DodagPreference" xml:space="preserve">
+    <value>DODAG-preferens</value>
+  </data>
+  <data name="DodagRank" xml:space="preserve">
+    <value>DODAG-rang</value>
+  </data>
+  <data name="DodagVersionNumber" xml:space="preserve">
+    <value>DODAG-versionsnummer</value>
+  </data>
+  <data name="DomainId" xml:space="preserve">
+    <value>Domän-ID</value>
+  </data>
+  <data name="EnableDisableJoining" xml:space="preserve">
+    <value>Aktivera/inaktivera anslutning</value>
+  </data>
+  <data name="EncryptionMode" xml:space="preserve">
+    <value>Krypteringsläge</value>
+  </data>
+  <data name="ExcludedChannels" xml:space="preserve">
+    <value>Uteslutna kanaler</value>
+  </data>
+  <data name="ExtendedPanId" xml:space="preserve">
+    <value>Utökat PAN-ID</value>
+  </data>
+  <data name="FragmentationReassemblyParameters" xml:space="preserve">
+    <value>Fragmenterings-/återmonteringsparametrar</value>
+  </data>
+  <data name="FragmentsRxCounter" xml:space="preserve">
+    <value>Räknare för mottagna fragment</value>
+  </data>
+  <data name="FragmentsTxCounter" xml:space="preserve">
+    <value>Räknare för sända fragment</value>
+  </data>
+  <data name="FrequencyInvalid" xml:space="preserve">
+    <value>Ogiltig frekvens</value>
+  </data>
+  <data name="GenerateAttestationToken" xml:space="preserve">
+    <value>Generera attesteringstoken</value>
+  </data>
+  <data name="Grounded" xml:space="preserve">
+    <value>Routningsmål uppfyllt</value>
+  </data>
+  <data name="IdentifyDevice" xml:space="preserve">
+    <value>Identifiera enhet</value>
+  </data>
+  <data name="InFramesConfirmedCounter" xml:space="preserve">
+    <value>Räknare för inkommande bekräftade ramar</value>
+  </data>
+  <data name="InFramesUnconfirmedCounter" xml:space="preserve">
+    <value>Räknare för inkommande obekräftade ramar</value>
+  </data>
+  <data name="InitialEncryptionKey" xml:space="preserve">
+    <value>Ursprunglig krypteringsnyckel</value>
+  </data>
+  <data name="InMacAnswerErrorCounter" xml:space="preserve">
+    <value>Räknare för inkommande MAC-svarsfel</value>
+  </data>
+  <data name="InMacCommandCounter" xml:space="preserve">
+    <value>Räknare för inkommande MAC-kommandon</value>
+  </data>
+  <data name="InMacIgnoredCounter" xml:space="preserve">
+    <value>Räknare för ignorerade inkommande MAC</value>
+  </data>
+  <data name="InterfaceNumber" xml:space="preserve">
+    <value>Gränssnittsnummer</value>
+  </data>
+  <data name="InterfaceTable" xml:space="preserve">
+    <value>Gränssnittstabell</value>
+  </data>
+  <data name="InternalErrorCode" xml:space="preserve">
+    <value>Intern felkod</value>
+  </data>
+  <data name="IpAliveTime" xml:space="preserve">
+    <value>IP-livstid</value>
+  </data>
+  <data name="IpHeaderCompType" xml:space="preserve">
+    <value>Komprimeringstyp för IP-huvud</value>
+  </data>
+  <data name="JoinState" xml:space="preserve">
+    <value>Anslutningstillstånd</value>
+  </data>
+  <data name="JoinStrategy" xml:space="preserve">
+    <value>Anslutningsstrategi</value>
+  </data>
+  <data name="JoinTimeout" xml:space="preserve">
+    <value>Tidsgräns för anslutning</value>
+  </data>
+  <data name="LateAck" xml:space="preserve">
+    <value>Försenad ACK</value>
+  </data>
+  <data name="Layer2Received" xml:space="preserve">
+    <value>Mottaget på lager 2</value>
+  </data>
+  <data name="Layer3Received" xml:space="preserve">
+    <value>Mottaget på lager 3</value>
+  </data>
+  <data name="LinkKey" xml:space="preserve">
+    <value>Länknyckel</value>
+  </data>
+  <data name="LoginPassword" xml:space="preserve">
+    <value>Inloggningslösenord</value>
+  </data>
+  <data name="LostMessages" xml:space="preserve">
+    <value>Förlorade meddelanden</value>
+  </data>
+  <data name="LpwanReference" xml:space="preserve">
+    <value>LPWAN-referens</value>
+  </data>
+  <data name="MasterStationCpasAddress" xml:space="preserve">
+    <value>Huvudstationens CPAS-adress</value>
+  </data>
+  <data name="MasterStationId" xml:space="preserve">
+    <value>Huvudstations-ID</value>
+  </data>
+  <data name="MaxFrameLength" xml:space="preserve">
+    <value>Maximal ramlängd</value>
+  </data>
+  <data name="MaximumIncomingTransferSize" xml:space="preserve">
+    <value>Maximal inkommande överföringsstorlek</value>
+  </data>
+  <data name="MaximumOutgoingTransferSize" xml:space="preserve">
+    <value>Maximal utgående överföringsstorlek</value>
+  </data>
+  <data name="MaximumTransmitEirpSetting" xml:space="preserve">
+    <value>Maximal EIRP-inställning för sändning</value>
+  </data>
+  <data name="MeanRssiRx1" xml:space="preserve">
+    <value>Genomsnittlig RSSI RX1</value>
+  </data>
+  <data name="MeanRssiRx2" xml:space="preserve">
+    <value>Genomsnittlig RSSI RX2</value>
+  </data>
+  <data name="MeanSnrRx1" xml:space="preserve">
+    <value>Genomsnittlig SNR RX1</value>
+  </data>
+  <data name="MeanSnrRx2" xml:space="preserve">
+    <value>Genomsnittlig SNR RX2</value>
+  </data>
+  <data name="MessagesReceived" xml:space="preserve">
+    <value>Mottagna meddelanden</value>
+  </data>
+  <data name="MessagesValidated" xml:space="preserve">
+    <value>Validerade meddelanden</value>
+  </data>
+  <data name="MetrologicalIdentification" xml:space="preserve">
+    <value>Metrologisk identifiering</value>
+  </data>
+  <data name="MissedMessages" xml:space="preserve">
+    <value>Missade meddelanden</value>
+  </data>
+  <data name="ModemVersions" xml:space="preserve">
+    <value>Modemversioner</value>
+  </data>
+  <data name="ModeOfOperation" xml:space="preserve">
+    <value>Driftläge</value>
+  </data>
+  <data name="MulticastParameters" xml:space="preserve">
+    <value>Multicastparametrar</value>
+  </data>
+  <data name="NeighbourTableInformation" xml:space="preserve">
+    <value>Granntabellinformation</value>
+  </data>
+  <data name="NetworkKey" xml:space="preserve">
+    <value>Nätverksnyckel</value>
+  </data>
+  <data name="NetworkName" xml:space="preserve">
+    <value>Nätverksnamn</value>
+  </data>
+  <data name="NodeId" xml:space="preserve">
+    <value>Nod-ID</value>
+  </data>
+  <data name="NoReceiveBuffer" xml:space="preserve">
+    <value>Ingen mottagningsbuffert</value>
+  </data>
+  <data name="NumberOfSamplesAfterTrigger" xml:space="preserve">
+    <value>Samplar efter utlösning</value>
+  </data>
+  <data name="NumberOfSamplesBeforeTrigger" xml:space="preserve">
+    <value>Samplar före utlösning</value>
+  </data>
+  <data name="OutFramesConfirmedCounter" xml:space="preserve">
+    <value>Räknare för utgående bekräftade ramar</value>
+  </data>
+  <data name="OutFramesUnconfirmedCounter" xml:space="preserve">
+    <value>Räknare för utgående obekräftade ramar</value>
+  </data>
+  <data name="OutputType" xml:space="preserve">
+    <value>Utdatatyp</value>
+  </data>
+  <data name="PacketErrorRate" xml:space="preserve">
+    <value>Paketfelfrekvens</value>
+  </data>
+  <data name="PacketsRxCounter" xml:space="preserve">
+    <value>Räknare för mottagna paket</value>
+  </data>
+  <data name="PacketsTxCounter" xml:space="preserve">
+    <value>Räknare för sända paket</value>
+  </data>
+  <data name="ParentStationId" xml:space="preserve">
+    <value>Överordnad stations ID</value>
+  </data>
+  <data name="PlcSignalQualityStatus" xml:space="preserve">
+    <value>Status för PLC-signalkvalitet</value>
+  </data>
+  <data name="ProactiveForwarding" xml:space="preserve">
+    <value>Proaktiv vidarebefordran</value>
+  </data>
+  <data name="ProcessedValue" xml:space="preserve">
+    <value>Bearbetat värde</value>
+  </data>
+  <data name="ProcessedValueActions" xml:space="preserve">
+    <value>Åtgärder för bearbetat värde</value>
+  </data>
+  <data name="ProcessedValueThresholds" xml:space="preserve">
+    <value>Trösklar för bearbetat värde</value>
+  </data>
+  <data name="ProgramId" xml:space="preserve">
+    <value>Program-ID</value>
+  </data>
+  <data name="ProtocolAddress" xml:space="preserve">
+    <value>Protokolladress</value>
+  </data>
+  <data name="ProtocolVersion" xml:space="preserve">
+    <value>Protokollversion</value>
+  </data>
+  <data name="QualificationDeclaration" xml:space="preserve">
+    <value>Kvalifikationsförsäkran</value>
+  </data>
+  <data name="RawValue" xml:space="preserve">
+    <value>Råvärde</value>
+  </data>
+  <data name="RawValueActions" xml:space="preserve">
+    <value>Åtgärder för råvärde</value>
+  </data>
+  <data name="RawValueThresholds" xml:space="preserve">
+    <value>Trösklar för råvärde</value>
+  </data>
+  <data name="ReceivedMessageStatus" xml:space="preserve">
+    <value>Status för mottaget meddelande</value>
+  </data>
+  <data name="ReceiveTxFull" xml:space="preserve">
+    <value>Transaktionsdatabas full vid mottagning</value>
+  </data>
+  <data name="RegionalParameters" xml:space="preserve">
+    <value>Regionala parametrar</value>
+  </data>
+  <data name="RegisterDevice" xml:space="preserve">
+    <value>Registrera enhet</value>
+  </data>
+  <data name="RegulatoryChannelExclusions" xml:space="preserve">
+    <value>Regleringsmässigt uteslutna kanaler</value>
+  </data>
+  <data name="RejoinInterval" xml:space="preserve">
+    <value>Återanslutningsintervall</value>
+  </data>
+  <data name="RejoinRetryInterval" xml:space="preserve">
+    <value>Intervall för återanslutningsförsök</value>
+  </data>
+  <data name="RemoveMirror" xml:space="preserve">
+    <value>Ta bort spegel</value>
+  </data>
+  <data name="RemovePan" xml:space="preserve">
+    <value>Ta bort PAN</value>
+  </data>
+  <data name="ReplyStatusList" xml:space="preserve">
+    <value>Lista över svarsstatus</value>
+  </data>
+  <data name="ResetJoinState" xml:space="preserve">
+    <value>Återställ anslutningstillstånd</value>
+  </data>
+  <data name="RestorePan" xml:space="preserve">
+    <value>Återställ PAN</value>
+  </data>
+  <data name="RoutingMethod" xml:space="preserve">
+    <value>Routningsmetod</value>
+  </data>
+  <data name="RplInstanceId" xml:space="preserve">
+    <value>RPL-instans-ID</value>
+  </data>
+  <data name="RtsCts" xml:space="preserve">
+    <value>RTS/CTS</value>
+  </data>
+  <data name="SamplingRate" xml:space="preserve">
+    <value>Samplingsfrekvens</value>
+  </data>
+  <data name="ScalerAndUnit" xml:space="preserve">
+    <value>Skalfaktor och enhet</value>
+  </data>
+  <data name="ScanAttempts" xml:space="preserve">
+    <value>Skanningsförsök</value>
+  </data>
+  <data name="SealingMethod" xml:space="preserve">
+    <value>Förseglingsmetod</value>
+  </data>
+  <data name="SecondaryGroupId" xml:space="preserve">
+    <value>Sekundärt grupp-ID</value>
+  </data>
+  <data name="SeedEntryLifetime" xml:space="preserve">
+    <value>Livstid för startpost</value>
+  </data>
+  <data name="SenderAddress" xml:space="preserve">
+    <value>Avsändaradress</value>
+  </data>
+  <data name="ServerPort" xml:space="preserve">
+    <value>Serverport</value>
+  </data>
+  <data name="StackProfile" xml:space="preserve">
+    <value>Protokollstackprofil</value>
+  </data>
+  <data name="StartUpControl" xml:space="preserve">
+    <value>Startkontroll</value>
+  </data>
+  <data name="StationId" xml:space="preserve">
+    <value>Stations-ID</value>
+  </data>
+  <data name="SubnetId" xml:space="preserve">
+    <value>Undernäts-ID</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>Systembeskrivning</value>
+  </data>
+  <data name="TableCellDefinition" xml:space="preserve">
+    <value>Definition av tabellcell</value>
+  </data>
+  <data name="TableCellValues" xml:space="preserve">
+    <value>Tabellcellvärden</value>
+  </data>
+  <data name="TimeBetweenScans" xml:space="preserve">
+    <value>Tid mellan skanningar</value>
+  </data>
+  <data name="TimeUnit" xml:space="preserve">
+    <value>Tidsenhet</value>
+  </data>
+  <data name="TransmissionErrors" xml:space="preserve">
+    <value>Sändningsfel</value>
+  </data>
+  <data name="TransmissionInformation" xml:space="preserve">
+    <value>Sändningsinformation</value>
+  </data>
+  <data name="TransmitNoData" xml:space="preserve">
+    <value>Sändning utan data</value>
+  </data>
+  <data name="TransmitTxFailure" xml:space="preserve">
+    <value>Sändning TX-fel</value>
+  </data>
+  <data name="TransmitTxRetries" xml:space="preserve">
+    <value>Sändning TX-återförsök</value>
+  </data>
+  <data name="Trigger" xml:space="preserve">
+    <value>Utlös</value>
+  </data>
+  <data name="TriggerSource" xml:space="preserve">
+    <value>Utlösningskälla</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>Utlösningstid</value>
+  </data>
+  <data name="TrustCenterAddress" xml:space="preserve">
+    <value>Tillitscentrets adress</value>
+  </data>
+  <data name="UniqueNodeId" xml:space="preserve">
+    <value>Unikt nod-ID</value>
+  </data>
+  <data name="UnregisterAllDevices" xml:space="preserve">
+    <value>Avregistrera alla enheter</value>
+  </data>
+  <data name="UnregisterDevice" xml:space="preserve">
+    <value>Avregistrera enhet</value>
+  </data>
+  <data name="UpdateLinkKey" xml:space="preserve">
+    <value>Uppdatera länknyckel</value>
+  </data>
+  <data name="UpdateNetworkKey" xml:space="preserve">
+    <value>Uppdatera nätverksnyckel</value>
+  </data>
+  <data name="UseInsecureJoin" xml:space="preserve">
+    <value>Använd osäker anslutning</value>
+  </data>
+  <data name="WaveformData" xml:space="preserve">
+    <value>Vågformsdata</value>
+  </data>
+  <data name="Z" xml:space="preserve">
+    <value>Z</value>
+  </data>
+  <data name="AdpClusterMinLqiRf" xml:space="preserve">
+    <value>ADP RF — Kluster minsta LQI</value>
+  </data>
+  <data name="AdpClusterTrickleIRf" xml:space="preserve">
+    <value>ADP RF — Kluster Trickle I</value>
+  </data>
+  <data name="AdpClusterTrickleKRf" xml:space="preserve">
+    <value>ADP RF — Kluster Trickle K</value>
+  </data>
+  <data name="AdpDelayHighLqiRf" xml:space="preserve">
+    <value>ADP RF — Fördröjning vid hög LQI</value>
+  </data>
+  <data name="AdpDelayLowLqiRf" xml:space="preserve">
+    <value>ADP RF — Fördröjning vid låg LQI</value>
+  </data>
+  <data name="AdpHighLqiValueRf" xml:space="preserve">
+    <value>ADP RF — Högt LQI-värde</value>
+  </data>
+  <data name="AdpLowLqiValueRf" xml:space="preserve">
+    <value>ADP RF — Lågt LQI-värde</value>
+  </data>
+  <data name="AdpRoutingConfigurationRf" xml:space="preserve">
+    <value>ADP RF — Routningskonfiguration</value>
+  </data>
+  <data name="AdpRreqJitterHighLqiRf" xml:space="preserve">
+    <value>ADP RF — RREQ-jitter vid hög LQI</value>
+  </data>
+  <data name="AdpRreqJitterLowLqiRf" xml:space="preserve">
+    <value>ADP RF — RREQ-jitter vid låg LQI</value>
+  </data>
+  <data name="AdpTrickleLqiThresholdHighRf" xml:space="preserve">
+    <value>ADP RF — Övre Trickle LQI-tröskel</value>
+  </data>
+  <data name="AdpTrickleLqiThresholdLowRf" xml:space="preserve">
+    <value>ADP RF — Nedre Trickle LQI-tröskel</value>
+  </data>
+  <data name="AdpWeakLqiValueRf" xml:space="preserve">
+    <value>ADP RF — Svagt LQI-värde</value>
+  </data>
+  <data name="MacAdaptivePowerHighBoundRf" xml:space="preserve">
+    <value>MAC RF — Övre gräns för adaptiv effekt</value>
+  </data>
+  <data name="MacAdaptivePowerLowBoundRf" xml:space="preserve">
+    <value>MAC RF — Nedre gräns för adaptiv effekt</value>
+  </data>
+  <data name="MacAdaptivePowerStepRf" xml:space="preserve">
+    <value>MAC RF — Adaptivt effektsteg</value>
+  </data>
+  <data name="MacAdditionalChannelScanTimeRf" xml:space="preserve">
+    <value>MAC RF — Ytterligare kanalskanningstid</value>
+  </data>
+  <data name="MacBeaconRandomizationWindowLengthRf" xml:space="preserve">
+    <value>MAC RF — Längd på fyrens randomiseringsfönster</value>
+  </data>
+  <data name="MacBroadcastIntervalDurationRf" xml:space="preserve">
+    <value>MAC RF — Sändningsintervallets längd</value>
+  </data>
+  <data name="MacBroadcastSlotDurationRf" xml:space="preserve">
+    <value>MAC RF — Sändningsluckans längd</value>
+  </data>
+  <data name="MacChannelNumberRf" xml:space="preserve">
+    <value>MAC RF — Kanalnummer</value>
+  </data>
+  <data name="MacDisablePhyRf" xml:space="preserve">
+    <value>MAC RF — Inaktivera PHY</value>
+  </data>
+  <data name="MacDuplicateDetectionTtlRf" xml:space="preserve">
+    <value>MAC RF — TTL för dubblettidentifiering</value>
+  </data>
+  <data name="MacDuplicateFrameCountRf" xml:space="preserve">
+    <value>MAC RF — Antal dubblettramar</value>
+  </data>
+  <data name="MacDutyCycleLimitRf" xml:space="preserve">
+    <value>MAC RF — Arbetscykelgräns</value>
+  </data>
+  <data name="MacDutyCyclePeriodRf" xml:space="preserve">
+    <value>MAC RF — Arbetscykelperiod</value>
+  </data>
+  <data name="MacDutyCycleThresholdRf" xml:space="preserve">
+    <value>MAC RF — Arbetscykeltröskel</value>
+  </data>
+  <data name="MacDutyCycleUsageRf" xml:space="preserve">
+    <value>MAC RF — Arbetscykelanvändning</value>
+  </data>
+  <data name="MacExtendedBitmapRf" xml:space="preserve">
+    <value>MAC RF — Utökad bitmapp</value>
+  </data>
+  <data name="MacFcsErrorCountRf" xml:space="preserve">
+    <value>MAC RF — Antal FCS-fel</value>
+  </data>
+  <data name="MacFhUnicastOffsetRf" xml:space="preserve">
+    <value>MAC RF — FH-unicastförskjutning</value>
+  </data>
+  <data name="MacFhUnicastScheduleAddressRf" xml:space="preserve">
+    <value>MAC RF — Adress för FH-unicastschema</value>
+  </data>
+  <data name="MacFhUnicastSlotNumberRf" xml:space="preserve">
+    <value>MAC RF — FH-unicastluckans nummer</value>
+  </data>
+  <data name="MacFrameCounterRf" xml:space="preserve">
+    <value>MAC RF — Ramräknare</value>
+  </data>
+  <data name="MacFrequencyBandRf" xml:space="preserve">
+    <value>MAC RF — Frekvensband</value>
+  </data>
+  <data name="MacHoppingEnabledRf" xml:space="preserve">
+    <value>MAC RF — Frekvenshoppning aktiverad</value>
+  </data>
+  <data name="MacInitialRetryTimeRf" xml:space="preserve">
+    <value>MAC RF — Tid för första återförsök</value>
+  </data>
+  <data name="MacMaxBcastResyncWaitUnitRf" xml:space="preserve">
+    <value>MAC RF — Maximal vänteenhet för omsynkronisering av sändning</value>
+  </data>
+  <data name="MacMaxBeRf" xml:space="preserve">
+    <value>MAC RF — Högsta BE</value>
+  </data>
+  <data name="MacMaxCcaAttemptsRetriesRf" xml:space="preserve">
+    <value>MAC RF — Maximalt antal CCA-återförsök</value>
+  </data>
+  <data name="MacMaxClockDriftRf" xml:space="preserve">
+    <value>MAC RF — Maximal klockdrift</value>
+  </data>
+  <data name="MacMaxCsmaBackoffsRf" xml:space="preserve">
+    <value>MAC RF — Maximalt antal CSMA-backoff</value>
+  </data>
+  <data name="MacMaxFrameRetriesRf" xml:space="preserve">
+    <value>MAC RF — Maximalt antal ramåterförsök</value>
+  </data>
+  <data name="MacMaximumRetryTimeRf" xml:space="preserve">
+    <value>MAC RF — Maximal återförsökstid</value>
+  </data>
+  <data name="MacMinBeRf" xml:space="preserve">
+    <value>MAC RF — Lägsta BE</value>
+  </data>
+  <data name="MacMinGuardTimeRf" xml:space="preserve">
+    <value>MAC RF — Minimal skyddstid</value>
+  </data>
+  <data name="MacMinInterTxIntervalRf" xml:space="preserve">
+    <value>MAC RF — Minimalt intervall mellan sändningar</value>
+  </data>
+  <data name="MacMultipleRetryCountRf" xml:space="preserve">
+    <value>MAC RF — Antal multipla återförsök</value>
+  </data>
+  <data name="MacOperatingModeRf" xml:space="preserve">
+    <value>MAC RF — Driftläge</value>
+  </data>
+  <data name="MacPosRecentEntriesRf" xml:space="preserve">
+    <value>MAC RF — Senaste POS-poster</value>
+  </data>
+  <data name="MacPosTableRf" xml:space="preserve">
+    <value>MAC RF — POS-tabell</value>
+  </data>
+  <data name="MacRetryCountRf" xml:space="preserve">
+    <value>MAC RF — Antal återförsök</value>
+  </data>
+  <data name="MacRxSuccessCountRf" xml:space="preserve">
+    <value>MAC RF — Antal lyckade mottagningar</value>
+  </data>
+  <data name="MacSecurityFailureCountRf" xml:space="preserve">
+    <value>MAC RF — Antal säkerhetsfel</value>
+  </data>
+  <data name="MacTransmitAttenRf" xml:space="preserve">
+    <value>MAC RF — Sändningsdämpning</value>
+  </data>
+  <data name="MacTxFailCountRf" xml:space="preserve">
+    <value>MAC RF — Antal misslyckade sändningar</value>
+  </data>
+  <data name="MacTxSuccessCountRf" xml:space="preserve">
+    <value>MAC RF — Antal lyckade sändningar</value>
+  </data>
+  <data name="MacUnicastSlotDurationRf" xml:space="preserve">
+    <value>MAC RF — Unicastluckans längd</value>
+  </data>
+  <data name="ResetRegisterInitializesValue" xml:space="preserve">
+    <value>Återställning initierar registervärdet. Vill du fortsätta?</value>
+  </data>
+  <data name="ResetProfileClearsBuffer" xml:space="preserve">
+    <value>Återställning tömmer profilbufferten. Vill du fortsätta?</value>
+  </data>
 </root>

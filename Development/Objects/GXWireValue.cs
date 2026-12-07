@@ -56,9 +56,10 @@ internal static class GXWireValue
     /// <summary>Copies the pending attribute value, falling back to the confirmed wire representation.</summary>
     /// <param name="edit">The edit state containing the model and its pending attribute values.</param>
     /// <param name="index">The one-based COSEM attribute or method index.</param>
+    /// <param name="useConfirmedWire">Whether retained wire values may override the current model.</param>
     /// <returns>The selected or copied value, or null when the source value is null.</returns>
-    public static object? Read(GXDLMSObjectEditState edit, int index)
-        => Copy(edit.Target.GetDirty(index, out var pending) ? pending : GXDLMSAttributeCodec.Read(edit.Target, index));
+    public static object? Read(GXDLMSObjectEditState edit, int index, bool useConfirmedWire = true)
+        => Copy(edit.Target.GetDirty(index, out var pending) ? pending : GXDLMSAttributeCodec.Read(edit.Target, index, useConfirmedWire));
     /// <summary>Formats logical names, collection cells and scalar wire values for display.</summary>
     /// <param name="value">The input value to convert, format or stage.</param>
     /// <returns>The formatted text for the supplied value.</returns>
@@ -159,7 +160,7 @@ internal static class GXWireValue
             }
             else
             {
-                clone = source.Target.Clone();
+                clone = CloneForValidation(source.Target);
             }
 
             var trial = GXDLMSObjectEditState.For(clone);
@@ -168,5 +169,46 @@ internal static class GXWireValue
             return error is null;
         }
         catch (Exception ex) when (ex is not OutOfMemoryException) { error = ex.Message; return false; }
+    }
+
+    /// <summary>Copies models whose interface classes are not yet supported by the library XML clone factory.</summary>
+    internal static GXDLMSObject CloneForValidation(GXDLMSObject source)
+    {
+        GXDLMSObject clone = source switch
+        {
+            GXDLMSRegisterTable table => new GXDLMSRegisterTable(table.LogicalName)
+            {
+                TableCellValues = (GXArray)Copy(table.TableCellValues)!,
+                TableCellDefinition = new GXDLMSRegisterTableDefinition
+                {
+                    ClassId = table.TableCellDefinition.ClassId,
+                    LogicalName = table.TableCellDefinition.LogicalName,
+                    GroupEValues = table.TableCellDefinition.GroupEValues.ToArray(),
+                    AttributeIndex = table.TableCellDefinition.AttributeIndex
+                },
+                Scaler = table.Scaler, Unit = table.Unit
+            },
+            GXDLMSMeasurementDataMonitoring monitor => new GXDLMSMeasurementDataMonitoring(monitor.LogicalName)
+            {
+                WaveformData = (GXArray)Copy(monitor.WaveformData)!, WaveformDataType = monitor.WaveformDataType,
+                TriggerTime = monitor.TriggerTime,
+                TriggerSource = new GXDLMSMeasurementTriggerSource { Origin = monitor.TriggerSource.Origin, Cause = monitor.TriggerSource.Cause },
+                Status = monitor.Status, SamplingRate = monitor.SamplingRate,
+                NumberOfSamplesBeforeTrigger = monitor.NumberOfSamplesBeforeTrigger,
+                NumberOfSamplesAfterTrigger = monitor.NumberOfSamplesAfterTrigger,
+                Scaler = monitor.Scaler, Unit = monitor.Unit
+            },
+            _ => source.Clone()
+        };
+        clone.Version = source.Version;
+        if (source is IGXDLMSBase details)
+        {
+            for (var index = 2; index <= details.GetAttributeCount(); ++index)
+            {
+                clone.SetDataType(index, source.GetDataType(index));
+                clone.SetUIDataType(index, source.GetUIDataType(index));
+            }
+        }
+        return clone;
     }
 }

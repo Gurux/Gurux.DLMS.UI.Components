@@ -3394,4 +3394,1096 @@
   <data name="CaptureObjectAttributeAndData" xml:space="preserve">
     <value>{0} / विशेषता {1} / डेटा {2}</value>
   </data>
+  <data name="ApplicationVersion" xml:space="preserve">
+    <value>अनुप्रयोग संस्करण</value>
+  </data>
+  <data name="AverageLqi" xml:space="preserve">
+    <value>औसत LQI</value>
+  </data>
+  <data name="AverageRssi" xml:space="preserve">
+    <value>औसत RSSI</value>
+  </data>
+  <data name="BlacklistedNeighbourAddress" xml:space="preserve">
+    <value>अवरुद्ध पड़ोसी का पता</value>
+  </data>
+  <data name="Cause" xml:space="preserve">
+    <value>कारण</value>
+  </data>
+  <data name="CertificateEntity" xml:space="preserve">
+    <value>प्रमाणपत्र इकाई</value>
+  </data>
+  <data name="ClockDrift" xml:space="preserve">
+    <value>घड़ी का विचलन</value>
+  </data>
+  <data name="CompressionDecompressionAction" xml:space="preserve">
+    <value>संपीड़न/विसंपीड़न क्रिया</value>
+  </data>
+  <data name="CoverageEnhancement" xml:space="preserve">
+    <value>कवरेज संवर्धन</value>
+  </data>
+  <data name="DatagramTagLength" xml:space="preserve">
+    <value>डेटाग्राम टैग की लंबाई</value>
+  </data>
+  <data name="DecoderReferenceNumber" xml:space="preserve">
+    <value>डिकोडर संदर्भ संख्या</value>
+  </data>
+  <data name="DelayAfterTransmission" xml:space="preserve">
+    <value>प्रेषण के बाद विलंब</value>
+  </data>
+  <data name="DeviceRank" xml:space="preserve">
+    <value>डिवाइस रैंक</value>
+  </data>
+  <data name="DirectionIndicator" xml:space="preserve">
+    <value>दिशा संकेतक</value>
+  </data>
+  <data name="DownlinkDataRate" xml:space="preserve">
+    <value>डाउनलिंक डेटा दर</value>
+  </data>
+  <data name="DownlinkFrequency" xml:space="preserve">
+    <value>डाउनलिंक आवृत्ति</value>
+  </data>
+  <data name="DutyCycle" xml:space="preserve">
+    <value>कार्य चक्र</value>
+  </data>
+  <data name="EndChannelNumber" xml:space="preserve">
+    <value>अंतिम चैनल संख्या</value>
+  </data>
+  <data name="EtxToParent" xml:space="preserve">
+    <value>मूल नोड तक ETX</value>
+  </data>
+  <data name="FieldDescriptors" xml:space="preserve">
+    <value>फ़ील्ड विवरणक</value>
+  </data>
+  <data name="FieldId" xml:space="preserve">
+    <value>फ़ील्ड ID</value>
+  </data>
+  <data name="FieldLength" xml:space="preserve">
+    <value>फ़ील्ड की लंबाई</value>
+  </data>
+  <data name="FieldPosition" xml:space="preserve">
+    <value>फ़ील्ड की स्थिति</value>
+  </data>
+  <data name="ForwardLqi" xml:space="preserve">
+    <value>अग्रेषित LQI</value>
+  </data>
+  <data name="ForwardTxPowerOffset" xml:space="preserve">
+    <value>अग्रेषित TX शक्ति ऑफ़सेट</value>
+  </data>
+  <data name="FragmentCompressedNumberLength" xml:space="preserve">
+    <value>संपीड़ित खंड संख्या की लंबाई</value>
+  </data>
+  <data name="GroupEValues" xml:space="preserve">
+    <value>समूह E मान</value>
+  </data>
+  <data name="HardwareVersion" xml:space="preserve">
+    <value>हार्डवेयर संस्करण</value>
+  </data>
+  <data name="HashedTrustCenterLinkKey" xml:space="preserve">
+    <value>हैश की गई ट्रस्ट सेंटर लिंक कुंजी</value>
+  </data>
+  <data name="InErrors" xml:space="preserve">
+    <value>आवक त्रुटियाँ</value>
+  </data>
+  <data name="InNonUnicastPackets" xml:space="preserve">
+    <value>आवक गैर-यूनिकास्ट पैकेट</value>
+  </data>
+  <data name="InOctets" xml:space="preserve">
+    <value>आवक ऑक्टेट</value>
+  </data>
+  <data name="InUnicastPackets" xml:space="preserve">
+    <value>आवक यूनिकास्ट पैकेट</value>
+  </data>
+  <data name="InUnknownProtocols" xml:space="preserve">
+    <value>आवक अज्ञात प्रोटोकॉल</value>
+  </data>
+  <data name="InactivityTimer" xml:space="preserve">
+    <value>निष्क्रियता टाइमर</value>
+  </data>
+  <data name="InterleavedPacketTransmission" xml:space="preserve">
+    <value>इंटरलीव्ड पैकेट प्रेषण</value>
+  </data>
+  <data name="IsRouter" xml:space="preserve">
+    <value>राउटर है</value>
+  </data>
+  <data name="IssuerId" xml:space="preserve">
+    <value>जारीकर्ता ID</value>
+  </data>
+  <data name="Kdc" xml:space="preserve">
+    <value>Kdc</value>
+  </data>
+  <data name="KeyType" xml:space="preserve">
+    <value>कुंजी प्रकार</value>
+  </data>
+  <data name="LSapSelector" xml:space="preserve">
+    <value>L-SAP चयनकर्ता</value>
+  </data>
+  <data name="LastCommunication" xml:space="preserve">
+    <value>अंतिम संचार</value>
+  </data>
+  <data name="LengthOfWaitingLSdu" xml:space="preserve">
+    <value>प्रतीक्षारत L-SDU की लंबाई</value>
+  </data>
+  <data name="MatchingOperator" xml:space="preserve">
+    <value>मिलान ऑपरेटर</value>
+  </data>
+  <data name="MaxLqi" xml:space="preserve">
+    <value>अधिकतम LQI</value>
+  </data>
+  <data name="MaxRssi" xml:space="preserve">
+    <value>अधिकतम RSSI</value>
+  </data>
+  <data name="MaximumAckRequests" xml:space="preserve">
+    <value>अधिकतम ACK अनुरोध</value>
+  </data>
+  <data name="MaximumFrameCounter" xml:space="preserve">
+    <value>अधिकतम फ़्रेम काउंटर</value>
+  </data>
+  <data name="MaximumPacketSize" xml:space="preserve">
+    <value>अधिकतम पैकेट आकार</value>
+  </data>
+  <data name="MediaType" xml:space="preserve">
+    <value>मीडिया प्रकार</value>
+  </data>
+  <data name="MinLqi" xml:space="preserve">
+    <value>न्यूनतम LQI</value>
+  </data>
+  <data name="MinRssi" xml:space="preserve">
+    <value>न्यूनतम RSSI</value>
+  </data>
+  <data name="MinimumFrameCounter" xml:space="preserve">
+    <value>न्यूनतम फ़्रेम काउंटर</value>
+  </data>
+  <data name="MirrorControl" xml:space="preserve">
+    <value>मिरर नियंत्रण</value>
+  </data>
+  <data name="NeighbourId" xml:space="preserve">
+    <value>पड़ोसी ID</value>
+  </data>
+  <data name="NeighbourType" xml:space="preserve">
+    <value>पड़ोसी प्रकार</value>
+  </data>
+  <data name="NextHopAddress" xml:space="preserve">
+    <value>अगले हॉप का पता</value>
+  </data>
+  <data name="NumberOfChannels" xml:space="preserve">
+    <value>चैनलों की संख्या</value>
+  </data>
+  <data name="NumberOfFailedTransmissions" xml:space="preserve">
+    <value>विफल प्रेषणों की संख्या</value>
+  </data>
+  <data name="NumberOfHops" xml:space="preserve">
+    <value>हॉप की संख्या</value>
+  </data>
+  <data name="NumberOfRanges" xml:space="preserve">
+    <value>सीमाओं की संख्या</value>
+  </data>
+  <data name="NumberOfReceptions" xml:space="preserve">
+    <value>प्राप्तियों की संख्या</value>
+  </data>
+  <data name="NumberOfSuccessfulTransmissions" xml:space="preserve">
+    <value>सफल प्रेषणों की संख्या</value>
+  </data>
+  <data name="Offset" xml:space="preserve">
+    <value>ऑफ़सेट</value>
+  </data>
+  <data name="OperatingClassDesignator" xml:space="preserve">
+    <value>संचालन वर्ग सूचक</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>मूल</value>
+  </data>
+  <data name="OutErrors" xml:space="preserve">
+    <value>जावक त्रुटियाँ</value>
+  </data>
+  <data name="OutNonUnicastPackets" xml:space="preserve">
+    <value>जावक गैर-यूनिकास्ट पैकेट</value>
+  </data>
+  <data name="OutOctets" xml:space="preserve">
+    <value>जावक ऑक्टेट</value>
+  </data>
+  <data name="OutQueueLength" xml:space="preserve">
+    <value>जावक कतार की लंबाई</value>
+  </data>
+  <data name="OutUnicastPackets" xml:space="preserve">
+    <value>जावक यूनिकास्ट पैकेट</value>
+  </data>
+  <data name="PaddingBitsValue" xml:space="preserve">
+    <value>पैडिंग बिट्स का मान</value>
+  </data>
+  <data name="PaddingLayer2WordSize" xml:space="preserve">
+    <value>परत 2 पैडिंग शब्द का आकार</value>
+  </data>
+  <data name="PanCheckDigit" xml:space="preserve">
+    <value>PAN जाँच अंक</value>
+  </data>
+  <data name="PhysicalAddress" xml:space="preserve">
+    <value>भौतिक पता</value>
+  </data>
+  <data name="PosValidTime" xml:space="preserve">
+    <value>POS वैधता अवधि</value>
+  </data>
+  <data name="QRxLevMinCE1" xml:space="preserve">
+    <value>QRxLevMinCE1</value>
+  </data>
+  <data name="QRxlevMin" xml:space="preserve">
+    <value>QRxlevMin</value>
+  </data>
+  <data name="QRxlevMinCE" xml:space="preserve">
+    <value>QRxlevMinCE</value>
+  </data>
+  <data name="Ranges" xml:space="preserve">
+    <value>सीमाएँ</value>
+  </data>
+  <data name="RcsAlgorithm" xml:space="preserve">
+    <value>RCS एल्गोरिदम</value>
+  </data>
+  <data name="ReferenceTableId" xml:space="preserve">
+    <value>संदर्भ तालिका ID</value>
+  </data>
+  <data name="ReferenceTableMapping" xml:space="preserve">
+    <value>संदर्भ तालिका मैपिंग</value>
+  </data>
+  <data name="RegionalParametersVersion" xml:space="preserve">
+    <value>क्षेत्रीय पैरामीटर संस्करण</value>
+  </data>
+  <data name="RegulatoryDomainIdentifier" xml:space="preserve">
+    <value>नियामक डोमेन पहचानकर्ता</value>
+  </data>
+  <data name="ReliabilityMode" xml:space="preserve">
+    <value>विश्वसनीयता मोड</value>
+  </data>
+  <data name="RetransmissionTimer" xml:space="preserve">
+    <value>पुनः प्रेषण टाइमर</value>
+  </data>
+  <data name="ReverseLqi" xml:space="preserve">
+    <value>विपरीत LQI</value>
+  </data>
+  <data name="ReverseLqiValidTime" xml:space="preserve">
+    <value>विपरीत LQI वैधता अवधि</value>
+  </data>
+  <data name="ReverseTxPowerOffset" xml:space="preserve">
+    <value>विपरीत TX शक्ति ऑफ़सेट</value>
+  </data>
+  <data name="RouteCost" xml:space="preserve">
+    <value>मार्ग लागत</value>
+  </data>
+  <data name="Rssi" xml:space="preserve">
+    <value>RSSI</value>
+  </data>
+  <data name="RuleId" xml:space="preserve">
+    <value>नियम ID</value>
+  </data>
+  <data name="RuleIdLength" xml:space="preserve">
+    <value>नियम ID की लंबाई</value>
+  </data>
+  <data name="RuleIdScheme" xml:space="preserve">
+    <value>नियम ID योजना</value>
+  </data>
+  <data name="RuleParameters" xml:space="preserve">
+    <value>नियम पैरामीटर</value>
+  </data>
+  <data name="SignalLevel" xml:space="preserve">
+    <value>सिग्नल स्तर</value>
+  </data>
+  <data name="SignalToNoiseRatio" xml:space="preserve">
+    <value>सिग्नल-शोर अनुपात</value>
+  </data>
+  <data name="SlotNumber" xml:space="preserve">
+    <value>स्लॉट संख्या</value>
+  </data>
+  <data name="SoftwareVersion" xml:space="preserve">
+    <value>सॉफ़्टवेयर संस्करण</value>
+  </data>
+  <data name="StackVersion" xml:space="preserve">
+    <value>स्टैक संस्करण</value>
+  </data>
+  <data name="StartChannelNumber" xml:space="preserve">
+    <value>प्रारंभिक चैनल संख्या</value>
+  </data>
+  <data name="T3324" xml:space="preserve">
+    <value>T3324</value>
+  </data>
+  <data name="T3402" xml:space="preserve">
+    <value>T3402</value>
+  </data>
+  <data name="T3412" xml:space="preserve">
+    <value>T3412</value>
+  </data>
+  <data name="T3412ext2" xml:space="preserve">
+    <value>T3412ext2</value>
+  </data>
+  <data name="TPTW" xml:space="preserve">
+    <value>TPTW</value>
+  </data>
+  <data name="TargetValue" xml:space="preserve">
+    <value>लक्षित मान</value>
+  </data>
+  <data name="TeDRX" xml:space="preserve">
+    <value>TeDRX</value>
+  </data>
+  <data name="TimeSinceLastJoinAccept" xml:space="preserve">
+    <value>अंतिम जुड़ने की स्वीकृति से समय</value>
+  </data>
+  <data name="TimeSinceLastJoinRequest" xml:space="preserve">
+    <value>अंतिम जुड़ने के अनुरोध से समय</value>
+  </data>
+  <data name="TimingAccuracy" xml:space="preserve">
+    <value>समय सटीकता</value>
+  </data>
+  <data name="TokenCarrierType" xml:space="preserve">
+    <value>टोकन वाहक प्रकार</value>
+  </data>
+  <data name="TotalJoinRequestCounter" xml:space="preserve">
+    <value>कुल जुड़ने के अनुरोधों का काउंटर</value>
+  </data>
+  <data name="TransmissionFailures" xml:space="preserve">
+    <value>प्रेषण विफलताएँ</value>
+  </data>
+  <data name="TransmissionSuccesses" xml:space="preserve">
+    <value>सफल प्रेषण</value>
+  </data>
+  <data name="WeakLinkCount" xml:space="preserve">
+    <value>कमज़ोर लिंक की संख्या</value>
+  </data>
+  <data name="WindowLength" xml:space="preserve">
+    <value>विंडो की लंबाई</value>
+  </data>
+  <data name="EditValueType" xml:space="preserve">
+    <value>मान का प्रकार संपादित करें</value>
+  </data>
+  <data name="MeterPan" xml:space="preserve">
+    <value>मीटर की प्राथमिक खाता संख्या</value>
+  </data>
+  <data name="Commodity" xml:space="preserve">
+    <value>आपूर्ति वस्तु</value>
+  </data>
+  <data name="TokenCarrierTypes" xml:space="preserve">
+    <value>टोकन वाहक प्रकार</value>
+  </data>
+  <data name="EncryptionAlgorithm" xml:space="preserve">
+    <value>एन्क्रिप्शन एल्गोरिदम</value>
+  </data>
+  <data name="SupplyGroupCode" xml:space="preserve">
+    <value>आपूर्ति समूह कोड</value>
+  </data>
+  <data name="TariffIndex" xml:space="preserve">
+    <value>टैरिफ सूचकांक</value>
+  </data>
+  <data name="KeyRevisionNumber" xml:space="preserve">
+    <value>कुंजी संशोधन संख्या</value>
+  </data>
+  <data name="KeyExpiryNumber" xml:space="preserve">
+    <value>कुंजी समाप्ति संख्या</value>
+  </data>
+  <data name="KctSupported" xml:space="preserve">
+    <value>समर्थित कुंजी परिवर्तन टोकन</value>
+  </data>
+  <data name="StsCertificate" xml:space="preserve">
+    <value>STS प्रमाणपत्र</value>
+  </data>
+  <data name="NetworkParameters" xml:space="preserve">
+    <value>नेटवर्क पैरामीटर</value>
+  </data>
+  <data name="ReportingSystemList" xml:space="preserve">
+    <value>रिपोर्टिंग सिस्टम सूची</value>
+  </data>
+  <data name="StatusWord" xml:space="preserve">
+    <value>स्थिति शब्द</value>
+  </data>
+  <data name="MappingTable" xml:space="preserve">
+    <value>मैपिंग तालिका</value>
+  </data>
+  <data name="AckRxCounter" xml:space="preserve">
+    <value>प्राप्त ACK काउंटर</value>
+  </data>
+  <data name="AckTxCounter" xml:space="preserve">
+    <value>प्रेषित ACK काउंटर</value>
+  </data>
+  <data name="ActiveDevices" xml:space="preserve">
+    <value>सक्रिय डिवाइस</value>
+  </data>
+  <data name="AdaptiveDataRateMode" xml:space="preserve">
+    <value>अनुकूली डेटा दर मोड</value>
+  </data>
+  <data name="AdjustmentMethod" xml:space="preserve">
+    <value>समायोजन विधि</value>
+  </data>
+  <data name="AdpBlacklistTable" xml:space="preserve">
+    <value>ADP अवरोध तालिका</value>
+  </data>
+  <data name="AdpLastGasp" xml:space="preserve">
+    <value>बिजली कटने पर ADP अंतिम संदेश</value>
+  </data>
+  <data name="AdpProbingInterval" xml:space="preserve">
+    <value>ADP जाँच अंतराल</value>
+  </data>
+  <data name="AdpRoutingTable" xml:space="preserve">
+    <value>ADP रूटिंग तालिका</value>
+  </data>
+  <data name="AdpUseBackupMedia" xml:space="preserve">
+    <value>ADP बैकअप माध्यम का उपयोग</value>
+  </data>
+  <data name="ApsInterframeDelay" xml:space="preserve">
+    <value>APS फ़्रेम के बीच विलंब</value>
+  </data>
+  <data name="ApsMaxWindowSize" xml:space="preserve">
+    <value>APS अधिकतम विंडो आकार</value>
+  </data>
+  <data name="AttestationToken" xml:space="preserve">
+    <value>सत्यापन टोकन</value>
+  </data>
+  <data name="BacklogOverflows" xml:space="preserve">
+    <value>बैकलॉग अतिप्रवाह</value>
+  </data>
+  <data name="BackupPan" xml:space="preserve">
+    <value>PAN का बैकअप लें</value>
+  </data>
+  <data name="ChangeClass" xml:space="preserve">
+    <value>वर्ग बदलें</value>
+  </data>
+  <data name="ChangeRegion" xml:space="preserve">
+    <value>क्षेत्र बदलें</value>
+  </data>
+  <data name="ChannelFunction" xml:space="preserve">
+    <value>चैनल कार्य</value>
+  </data>
+  <data name="ChannelMask" xml:space="preserve">
+    <value>चैनल मास्क</value>
+  </data>
+  <data name="ChannelPlan" xml:space="preserve">
+    <value>चैनल योजना</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>वर्ग</value>
+  </data>
+  <data name="CloseTunnelTimeout" xml:space="preserve">
+    <value>टनल बंद करने का समय समाप्ति</value>
+  </data>
+  <data name="ComModuleState" xml:space="preserve">
+    <value>संचार मॉड्यूल की स्थिति</value>
+  </data>
+  <data name="CompressionDecompressionRules" xml:space="preserve">
+    <value>संपीड़न/विसंपीड़न नियम</value>
+  </data>
+  <data name="ControlMessageK" xml:space="preserve">
+    <value>नियंत्रण संदेश K</value>
+  </data>
+  <data name="ControlMessageMaximumInterval" xml:space="preserve">
+    <value>नियंत्रण संदेश अधिकतम अंतराल</value>
+  </data>
+  <data name="ControlMessageMinimumInterval" xml:space="preserve">
+    <value>नियंत्रण संदेश न्यूनतम अंतराल</value>
+  </data>
+  <data name="ControlMessageTimerExpirations" xml:space="preserve">
+    <value>नियंत्रण संदेश टाइमर समाप्तियाँ</value>
+  </data>
+  <data name="CpasAddress" xml:space="preserve">
+    <value>CPAS पता</value>
+  </data>
+  <data name="CpasEtherType" xml:space="preserve">
+    <value>CPAS EtherType</value>
+  </data>
+  <data name="CreatePan" xml:space="preserve">
+    <value>PAN बनाएँ</value>
+  </data>
+  <data name="DataMessageK" xml:space="preserve">
+    <value>डेटा संदेश K</value>
+  </data>
+  <data name="DataMessageMaximumInterval" xml:space="preserve">
+    <value>डेटा संदेश अधिकतम अंतराल</value>
+  </data>
+  <data name="DataMessageMinimumInterval" xml:space="preserve">
+    <value>डेटा संदेश न्यूनतम अंतराल</value>
+  </data>
+  <data name="DataMessageTimerExpirations" xml:space="preserve">
+    <value>डेटा संदेश टाइमर समाप्तियाँ</value>
+  </data>
+  <data name="DefaultDioIntervalDoublings" xml:space="preserve">
+    <value>डिफ़ॉल्ट DIO अंतराल दुगुनीकरण</value>
+  </data>
+  <data name="DefaultDioIntervalMinimum" xml:space="preserve">
+    <value>डिफ़ॉल्ट न्यूनतम DIO अंतराल</value>
+  </data>
+  <data name="DeviceOperation" xml:space="preserve">
+    <value>डिवाइस संचालन</value>
+  </data>
+  <data name="DisconnectFromNetwork" xml:space="preserve">
+    <value>नेटवर्क से डिस्कनेक्ट करें</value>
+  </data>
+  <data name="DiscoveryMaximumInterval" xml:space="preserve">
+    <value>अधिकतम खोज अंतराल</value>
+  </data>
+  <data name="DiscoveryMinimumInterval" xml:space="preserve">
+    <value>न्यूनतम खोज अंतराल</value>
+  </data>
+  <data name="DodagDestinationAdvertisementTriggerSequenceNumber" xml:space="preserve">
+    <value>DODAG गंतव्य विज्ञापन ट्रिगर अनुक्रम संख्या</value>
+  </data>
+  <data name="DodagId" xml:space="preserve">
+    <value>DODAG ID</value>
+  </data>
+  <data name="DodagPreference" xml:space="preserve">
+    <value>DODAG प्राथमिकता</value>
+  </data>
+  <data name="DodagRank" xml:space="preserve">
+    <value>DODAG रैंक</value>
+  </data>
+  <data name="DodagVersionNumber" xml:space="preserve">
+    <value>DODAG संस्करण संख्या</value>
+  </data>
+  <data name="DomainId" xml:space="preserve">
+    <value>डोमेन ID</value>
+  </data>
+  <data name="EnableDisableJoining" xml:space="preserve">
+    <value>जुड़ना सक्षम/अक्षम करें</value>
+  </data>
+  <data name="EncryptionMode" xml:space="preserve">
+    <value>एन्क्रिप्शन मोड</value>
+  </data>
+  <data name="ExcludedChannels" xml:space="preserve">
+    <value>बहिष्कृत चैनल</value>
+  </data>
+  <data name="ExtendedPanId" xml:space="preserve">
+    <value>विस्तारित PAN ID</value>
+  </data>
+  <data name="FragmentationReassemblyParameters" xml:space="preserve">
+    <value>विखंडन/पुनर्संयोजन पैरामीटर</value>
+  </data>
+  <data name="FragmentsRxCounter" xml:space="preserve">
+    <value>प्राप्त खंड काउंटर</value>
+  </data>
+  <data name="FragmentsTxCounter" xml:space="preserve">
+    <value>प्रेषित खंड काउंटर</value>
+  </data>
+  <data name="FrequencyInvalid" xml:space="preserve">
+    <value>अमान्य आवृत्ति</value>
+  </data>
+  <data name="GenerateAttestationToken" xml:space="preserve">
+    <value>सत्यापन टोकन बनाएँ</value>
+  </data>
+  <data name="Grounded" xml:space="preserve">
+    <value>रूटिंग लक्ष्य पूरा</value>
+  </data>
+  <data name="IdentifyDevice" xml:space="preserve">
+    <value>डिवाइस की पहचान करें</value>
+  </data>
+  <data name="InFramesConfirmedCounter" xml:space="preserve">
+    <value>आवक पुष्ट फ़्रेम काउंटर</value>
+  </data>
+  <data name="InFramesUnconfirmedCounter" xml:space="preserve">
+    <value>आवक अपुष्ट फ़्रेम काउंटर</value>
+  </data>
+  <data name="InitialEncryptionKey" xml:space="preserve">
+    <value>प्रारंभिक एन्क्रिप्शन कुंजी</value>
+  </data>
+  <data name="InMacAnswerErrorCounter" xml:space="preserve">
+    <value>आवक MAC उत्तर त्रुटि काउंटर</value>
+  </data>
+  <data name="InMacCommandCounter" xml:space="preserve">
+    <value>आवक MAC कमांड काउंटर</value>
+  </data>
+  <data name="InMacIgnoredCounter" xml:space="preserve">
+    <value>उपेक्षित आवक MAC काउंटर</value>
+  </data>
+  <data name="InterfaceNumber" xml:space="preserve">
+    <value>इंटरफ़ेस संख्या</value>
+  </data>
+  <data name="InterfaceTable" xml:space="preserve">
+    <value>इंटरफ़ेस तालिका</value>
+  </data>
+  <data name="InternalErrorCode" xml:space="preserve">
+    <value>आंतरिक त्रुटि कोड</value>
+  </data>
+  <data name="IpAliveTime" xml:space="preserve">
+    <value>IP सक्रिय अवधि</value>
+  </data>
+  <data name="IpHeaderCompType" xml:space="preserve">
+    <value>IP हेडर संपीड़न प्रकार</value>
+  </data>
+  <data name="JoinState" xml:space="preserve">
+    <value>जुड़ने की स्थिति</value>
+  </data>
+  <data name="JoinStrategy" xml:space="preserve">
+    <value>जुड़ने की रणनीति</value>
+  </data>
+  <data name="JoinTimeout" xml:space="preserve">
+    <value>जुड़ने का समय समाप्ति</value>
+  </data>
+  <data name="LateAck" xml:space="preserve">
+    <value>विलंबित ACK</value>
+  </data>
+  <data name="Layer2Received" xml:space="preserve">
+    <value>परत 2 में प्राप्त</value>
+  </data>
+  <data name="Layer3Received" xml:space="preserve">
+    <value>परत 3 में प्राप्त</value>
+  </data>
+  <data name="LinkKey" xml:space="preserve">
+    <value>लिंक कुंजी</value>
+  </data>
+  <data name="LoginPassword" xml:space="preserve">
+    <value>लॉगिन पासवर्ड</value>
+  </data>
+  <data name="LostMessages" xml:space="preserve">
+    <value>खोए संदेश</value>
+  </data>
+  <data name="LpwanReference" xml:space="preserve">
+    <value>LPWAN संदर्भ</value>
+  </data>
+  <data name="MasterStationCpasAddress" xml:space="preserve">
+    <value>मुख्य स्टेशन का CPAS पता</value>
+  </data>
+  <data name="MasterStationId" xml:space="preserve">
+    <value>मुख्य स्टेशन ID</value>
+  </data>
+  <data name="MaxFrameLength" xml:space="preserve">
+    <value>अधिकतम फ़्रेम लंबाई</value>
+  </data>
+  <data name="MaximumIncomingTransferSize" xml:space="preserve">
+    <value>अधिकतम आवक स्थानांतरण आकार</value>
+  </data>
+  <data name="MaximumOutgoingTransferSize" xml:space="preserve">
+    <value>अधिकतम जावक स्थानांतरण आकार</value>
+  </data>
+  <data name="MaximumTransmitEirpSetting" xml:space="preserve">
+    <value>अधिकतम प्रेषण EIRP सेटिंग</value>
+  </data>
+  <data name="MeanRssiRx1" xml:space="preserve">
+    <value>औसत RSSI RX1</value>
+  </data>
+  <data name="MeanRssiRx2" xml:space="preserve">
+    <value>औसत RSSI RX2</value>
+  </data>
+  <data name="MeanSnrRx1" xml:space="preserve">
+    <value>औसत SNR RX1</value>
+  </data>
+  <data name="MeanSnrRx2" xml:space="preserve">
+    <value>औसत SNR RX2</value>
+  </data>
+  <data name="MessagesReceived" xml:space="preserve">
+    <value>प्राप्त संदेश</value>
+  </data>
+  <data name="MessagesValidated" xml:space="preserve">
+    <value>सत्यापित संदेश</value>
+  </data>
+  <data name="MetrologicalIdentification" xml:space="preserve">
+    <value>मापविज्ञान पहचान</value>
+  </data>
+  <data name="MissedMessages" xml:space="preserve">
+    <value>छूटे संदेश</value>
+  </data>
+  <data name="ModemVersions" xml:space="preserve">
+    <value>मॉडेम संस्करण</value>
+  </data>
+  <data name="ModeOfOperation" xml:space="preserve">
+    <value>संचालन मोड</value>
+  </data>
+  <data name="MulticastParameters" xml:space="preserve">
+    <value>मल्टीकास्ट पैरामीटर</value>
+  </data>
+  <data name="NeighbourTableInformation" xml:space="preserve">
+    <value>पड़ोसी तालिका जानकारी</value>
+  </data>
+  <data name="NetworkKey" xml:space="preserve">
+    <value>नेटवर्क कुंजी</value>
+  </data>
+  <data name="NetworkName" xml:space="preserve">
+    <value>नेटवर्क नाम</value>
+  </data>
+  <data name="NodeId" xml:space="preserve">
+    <value>नोड ID</value>
+  </data>
+  <data name="NoReceiveBuffer" xml:space="preserve">
+    <value>प्राप्ति बफ़र नहीं</value>
+  </data>
+  <data name="NumberOfSamplesAfterTrigger" xml:space="preserve">
+    <value>ट्रिगर के बाद नमूने</value>
+  </data>
+  <data name="NumberOfSamplesBeforeTrigger" xml:space="preserve">
+    <value>ट्रिगर से पहले नमूने</value>
+  </data>
+  <data name="OutFramesConfirmedCounter" xml:space="preserve">
+    <value>जावक पुष्ट फ़्रेम काउंटर</value>
+  </data>
+  <data name="OutFramesUnconfirmedCounter" xml:space="preserve">
+    <value>जावक अपुष्ट फ़्रेम काउंटर</value>
+  </data>
+  <data name="OutputType" xml:space="preserve">
+    <value>आउटपुट प्रकार</value>
+  </data>
+  <data name="PacketErrorRate" xml:space="preserve">
+    <value>पैकेट त्रुटि दर</value>
+  </data>
+  <data name="PacketsRxCounter" xml:space="preserve">
+    <value>प्राप्त पैकेट काउंटर</value>
+  </data>
+  <data name="PacketsTxCounter" xml:space="preserve">
+    <value>प्रेषित पैकेट काउंटर</value>
+  </data>
+  <data name="ParentStationId" xml:space="preserve">
+    <value>मूल स्टेशन ID</value>
+  </data>
+  <data name="PlcSignalQualityStatus" xml:space="preserve">
+    <value>PLC सिग्नल गुणवत्ता स्थिति</value>
+  </data>
+  <data name="ProactiveForwarding" xml:space="preserve">
+    <value>सक्रिय अग्रेषण</value>
+  </data>
+  <data name="ProcessedValue" xml:space="preserve">
+    <value>संसाधित मान</value>
+  </data>
+  <data name="ProcessedValueActions" xml:space="preserve">
+    <value>संसाधित मान क्रियाएँ</value>
+  </data>
+  <data name="ProcessedValueThresholds" xml:space="preserve">
+    <value>संसाधित मान सीमाएँ</value>
+  </data>
+  <data name="ProgramId" xml:space="preserve">
+    <value>प्रोग्राम ID</value>
+  </data>
+  <data name="ProtocolAddress" xml:space="preserve">
+    <value>प्रोटोकॉल पता</value>
+  </data>
+  <data name="ProtocolVersion" xml:space="preserve">
+    <value>प्रोटोकॉल संस्करण</value>
+  </data>
+  <data name="QualificationDeclaration" xml:space="preserve">
+    <value>योग्यता घोषणा</value>
+  </data>
+  <data name="RawValue" xml:space="preserve">
+    <value>कच्चा मान</value>
+  </data>
+  <data name="RawValueActions" xml:space="preserve">
+    <value>कच्चे मान की क्रियाएँ</value>
+  </data>
+  <data name="RawValueThresholds" xml:space="preserve">
+    <value>कच्चे मान की सीमाएँ</value>
+  </data>
+  <data name="ReceivedMessageStatus" xml:space="preserve">
+    <value>प्राप्त संदेश की स्थिति</value>
+  </data>
+  <data name="ReceiveTxFull" xml:space="preserve">
+    <value>प्राप्ति में लेनदेन डेटाबेस पूर्ण</value>
+  </data>
+  <data name="RegionalParameters" xml:space="preserve">
+    <value>क्षेत्रीय पैरामीटर</value>
+  </data>
+  <data name="RegisterDevice" xml:space="preserve">
+    <value>डिवाइस पंजीकृत करें</value>
+  </data>
+  <data name="RegulatoryChannelExclusions" xml:space="preserve">
+    <value>नियामक चैनल बहिष्करण</value>
+  </data>
+  <data name="RejoinInterval" xml:space="preserve">
+    <value>पुनः जुड़ने का अंतराल</value>
+  </data>
+  <data name="RejoinRetryInterval" xml:space="preserve">
+    <value>पुनः जुड़ने के प्रयास का अंतराल</value>
+  </data>
+  <data name="RemoveMirror" xml:space="preserve">
+    <value>मिरर हटाएँ</value>
+  </data>
+  <data name="RemovePan" xml:space="preserve">
+    <value>PAN हटाएँ</value>
+  </data>
+  <data name="ReplyStatusList" xml:space="preserve">
+    <value>उत्तर स्थिति सूची</value>
+  </data>
+  <data name="ResetJoinState" xml:space="preserve">
+    <value>जुड़ने की स्थिति रीसेट करें</value>
+  </data>
+  <data name="RestorePan" xml:space="preserve">
+    <value>PAN पुनर्स्थापित करें</value>
+  </data>
+  <data name="RoutingMethod" xml:space="preserve">
+    <value>रूटिंग विधि</value>
+  </data>
+  <data name="RplInstanceId" xml:space="preserve">
+    <value>RPL इंस्टेंस ID</value>
+  </data>
+  <data name="RtsCts" xml:space="preserve">
+    <value>RTS/CTS</value>
+  </data>
+  <data name="SamplingRate" xml:space="preserve">
+    <value>नमूना दर</value>
+  </data>
+  <data name="ScalerAndUnit" xml:space="preserve">
+    <value>स्केलर और इकाई</value>
+  </data>
+  <data name="ScanAttempts" xml:space="preserve">
+    <value>स्कैन प्रयास</value>
+  </data>
+  <data name="SealingMethod" xml:space="preserve">
+    <value>सील करने की विधि</value>
+  </data>
+  <data name="SecondaryGroupId" xml:space="preserve">
+    <value>द्वितीयक समूह ID</value>
+  </data>
+  <data name="SeedEntryLifetime" xml:space="preserve">
+    <value>प्रारंभिक प्रविष्टि जीवनकाल</value>
+  </data>
+  <data name="SenderAddress" xml:space="preserve">
+    <value>प्रेषक का पता</value>
+  </data>
+  <data name="ServerPort" xml:space="preserve">
+    <value>सर्वर पोर्ट</value>
+  </data>
+  <data name="StackProfile" xml:space="preserve">
+    <value>स्टैक प्रोफ़ाइल</value>
+  </data>
+  <data name="StartUpControl" xml:space="preserve">
+    <value>स्टार्टअप नियंत्रण</value>
+  </data>
+  <data name="StationId" xml:space="preserve">
+    <value>स्टेशन ID</value>
+  </data>
+  <data name="SubnetId" xml:space="preserve">
+    <value>सबनेट ID</value>
+  </data>
+  <data name="SystemDescription" xml:space="preserve">
+    <value>सिस्टम विवरण</value>
+  </data>
+  <data name="TableCellDefinition" xml:space="preserve">
+    <value>तालिका सेल परिभाषा</value>
+  </data>
+  <data name="TableCellValues" xml:space="preserve">
+    <value>तालिका सेल मान</value>
+  </data>
+  <data name="TimeBetweenScans" xml:space="preserve">
+    <value>स्कैन के बीच समय</value>
+  </data>
+  <data name="TimeUnit" xml:space="preserve">
+    <value>समय इकाई</value>
+  </data>
+  <data name="TransmissionErrors" xml:space="preserve">
+    <value>प्रेषण त्रुटियाँ</value>
+  </data>
+  <data name="TransmissionInformation" xml:space="preserve">
+    <value>प्रेषण जानकारी</value>
+  </data>
+  <data name="TransmitNoData" xml:space="preserve">
+    <value>बिना डेटा प्रेषण</value>
+  </data>
+  <data name="TransmitTxFailure" xml:space="preserve">
+    <value>प्रेषण TX विफलता</value>
+  </data>
+  <data name="TransmitTxRetries" xml:space="preserve">
+    <value>प्रेषण TX पुनः प्रयास</value>
+  </data>
+  <data name="Trigger" xml:space="preserve">
+    <value>ट्रिगर करें</value>
+  </data>
+  <data name="TriggerSource" xml:space="preserve">
+    <value>ट्रिगर स्रोत</value>
+  </data>
+  <data name="TriggerTime" xml:space="preserve">
+    <value>ट्रिगर समय</value>
+  </data>
+  <data name="TrustCenterAddress" xml:space="preserve">
+    <value>ट्रस्ट सेंटर पता</value>
+  </data>
+  <data name="UniqueNodeId" xml:space="preserve">
+    <value>अद्वितीय नोड ID</value>
+  </data>
+  <data name="UnregisterAllDevices" xml:space="preserve">
+    <value>सभी डिवाइस का पंजीकरण हटाएँ</value>
+  </data>
+  <data name="UnregisterDevice" xml:space="preserve">
+    <value>डिवाइस का पंजीकरण हटाएँ</value>
+  </data>
+  <data name="UpdateLinkKey" xml:space="preserve">
+    <value>लिंक कुंजी अपडेट करें</value>
+  </data>
+  <data name="UpdateNetworkKey" xml:space="preserve">
+    <value>नेटवर्क कुंजी अपडेट करें</value>
+  </data>
+  <data name="UseInsecureJoin" xml:space="preserve">
+    <value>असुरक्षित जुड़ने का उपयोग करें</value>
+  </data>
+  <data name="WaveformData" xml:space="preserve">
+    <value>तरंगरूप डेटा</value>
+  </data>
+  <data name="Z" xml:space="preserve">
+    <value>Z</value>
+  </data>
+  <data name="AdpClusterMinLqiRf" xml:space="preserve">
+    <value>ADP RF — क्लस्टर न्यूनतम LQI</value>
+  </data>
+  <data name="AdpClusterTrickleIRf" xml:space="preserve">
+    <value>ADP RF — क्लस्टर Trickle I</value>
+  </data>
+  <data name="AdpClusterTrickleKRf" xml:space="preserve">
+    <value>ADP RF — क्लस्टर Trickle K</value>
+  </data>
+  <data name="AdpDelayHighLqiRf" xml:space="preserve">
+    <value>ADP RF — उच्च LQI विलंब</value>
+  </data>
+  <data name="AdpDelayLowLqiRf" xml:space="preserve">
+    <value>ADP RF — निम्न LQI विलंब</value>
+  </data>
+  <data name="AdpHighLqiValueRf" xml:space="preserve">
+    <value>ADP RF — उच्च LQI मान</value>
+  </data>
+  <data name="AdpLowLqiValueRf" xml:space="preserve">
+    <value>ADP RF — निम्न LQI मान</value>
+  </data>
+  <data name="AdpRoutingConfigurationRf" xml:space="preserve">
+    <value>ADP RF — रूटिंग कॉन्फ़िगरेशन</value>
+  </data>
+  <data name="AdpRreqJitterHighLqiRf" xml:space="preserve">
+    <value>ADP RF — उच्च LQI पर RREQ जिटर</value>
+  </data>
+  <data name="AdpRreqJitterLowLqiRf" xml:space="preserve">
+    <value>ADP RF — निम्न LQI पर RREQ जिटर</value>
+  </data>
+  <data name="AdpTrickleLqiThresholdHighRf" xml:space="preserve">
+    <value>ADP RF — उच्च Trickle LQI सीमा</value>
+  </data>
+  <data name="AdpTrickleLqiThresholdLowRf" xml:space="preserve">
+    <value>ADP RF — निम्न Trickle LQI सीमा</value>
+  </data>
+  <data name="AdpWeakLqiValueRf" xml:space="preserve">
+    <value>ADP RF — कमज़ोर LQI मान</value>
+  </data>
+  <data name="MacAdaptivePowerHighBoundRf" xml:space="preserve">
+    <value>MAC RF — अनुकूली शक्ति ऊपरी सीमा</value>
+  </data>
+  <data name="MacAdaptivePowerLowBoundRf" xml:space="preserve">
+    <value>MAC RF — अनुकूली शक्ति निचली सीमा</value>
+  </data>
+  <data name="MacAdaptivePowerStepRf" xml:space="preserve">
+    <value>MAC RF — अनुकूली शक्ति चरण</value>
+  </data>
+  <data name="MacAdditionalChannelScanTimeRf" xml:space="preserve">
+    <value>MAC RF — अतिरिक्त चैनल स्कैन समय</value>
+  </data>
+  <data name="MacBeaconRandomizationWindowLengthRf" xml:space="preserve">
+    <value>MAC RF — बीकन यादृच्छिकीकरण विंडो लंबाई</value>
+  </data>
+  <data name="MacBroadcastIntervalDurationRf" xml:space="preserve">
+    <value>MAC RF — प्रसारण अंतराल अवधि</value>
+  </data>
+  <data name="MacBroadcastSlotDurationRf" xml:space="preserve">
+    <value>MAC RF — प्रसारण स्लॉट अवधि</value>
+  </data>
+  <data name="MacChannelNumberRf" xml:space="preserve">
+    <value>MAC RF — चैनल संख्या</value>
+  </data>
+  <data name="MacDisablePhyRf" xml:space="preserve">
+    <value>MAC RF — PHY अक्षम करें</value>
+  </data>
+  <data name="MacDuplicateDetectionTtlRf" xml:space="preserve">
+    <value>MAC RF — डुप्लिकेट पहचान TTL</value>
+  </data>
+  <data name="MacDuplicateFrameCountRf" xml:space="preserve">
+    <value>MAC RF — डुप्लिकेट फ़्रेम संख्या</value>
+  </data>
+  <data name="MacDutyCycleLimitRf" xml:space="preserve">
+    <value>MAC RF — कार्य चक्र सीमा</value>
+  </data>
+  <data name="MacDutyCyclePeriodRf" xml:space="preserve">
+    <value>MAC RF — कार्य चक्र अवधि</value>
+  </data>
+  <data name="MacDutyCycleThresholdRf" xml:space="preserve">
+    <value>MAC RF — कार्य चक्र दहलीज</value>
+  </data>
+  <data name="MacDutyCycleUsageRf" xml:space="preserve">
+    <value>MAC RF — कार्य चक्र उपयोग</value>
+  </data>
+  <data name="MacExtendedBitmapRf" xml:space="preserve">
+    <value>MAC RF — विस्तारित बिटमैप</value>
+  </data>
+  <data name="MacFcsErrorCountRf" xml:space="preserve">
+    <value>MAC RF — FCS त्रुटि संख्या</value>
+  </data>
+  <data name="MacFhUnicastOffsetRf" xml:space="preserve">
+    <value>MAC RF — FH यूनिकास्ट ऑफ़सेट</value>
+  </data>
+  <data name="MacFhUnicastScheduleAddressRf" xml:space="preserve">
+    <value>MAC RF — FH यूनिकास्ट अनुसूची पता</value>
+  </data>
+  <data name="MacFhUnicastSlotNumberRf" xml:space="preserve">
+    <value>MAC RF — FH यूनिकास्ट स्लॉट संख्या</value>
+  </data>
+  <data name="MacFrameCounterRf" xml:space="preserve">
+    <value>MAC RF — फ़्रेम काउंटर</value>
+  </data>
+  <data name="MacFrequencyBandRf" xml:space="preserve">
+    <value>MAC RF — आवृत्ति बैंड</value>
+  </data>
+  <data name="MacHoppingEnabledRf" xml:space="preserve">
+    <value>MAC RF — फ़्रीक्वेंसी हॉपिंग सक्षम</value>
+  </data>
+  <data name="MacInitialRetryTimeRf" xml:space="preserve">
+    <value>MAC RF — प्रारंभिक पुनः प्रयास समय</value>
+  </data>
+  <data name="MacMaxBcastResyncWaitUnitRf" xml:space="preserve">
+    <value>MAC RF — अधिकतम प्रसारण पुनः समकालिकरण प्रतीक्षा इकाई</value>
+  </data>
+  <data name="MacMaxBeRf" xml:space="preserve">
+    <value>MAC RF — अधिकतम BE</value>
+  </data>
+  <data name="MacMaxCcaAttemptsRetriesRf" xml:space="preserve">
+    <value>MAC RF — अधिकतम CCA पुनः प्रयास</value>
+  </data>
+  <data name="MacMaxClockDriftRf" xml:space="preserve">
+    <value>MAC RF — अधिकतम घड़ी विचलन</value>
+  </data>
+  <data name="MacMaxCsmaBackoffsRf" xml:space="preserve">
+    <value>MAC RF — अधिकतम CSMA बैकऑफ़</value>
+  </data>
+  <data name="MacMaxFrameRetriesRf" xml:space="preserve">
+    <value>MAC RF — अधिकतम फ़्रेम पुनः प्रयास</value>
+  </data>
+  <data name="MacMaximumRetryTimeRf" xml:space="preserve">
+    <value>MAC RF — अधिकतम पुनः प्रयास समय</value>
+  </data>
+  <data name="MacMinBeRf" xml:space="preserve">
+    <value>MAC RF — न्यूनतम BE</value>
+  </data>
+  <data name="MacMinGuardTimeRf" xml:space="preserve">
+    <value>MAC RF — न्यूनतम सुरक्षा समय</value>
+  </data>
+  <data name="MacMinInterTxIntervalRf" xml:space="preserve">
+    <value>MAC RF — प्रेषणों के बीच न्यूनतम अंतराल</value>
+  </data>
+  <data name="MacMultipleRetryCountRf" xml:space="preserve">
+    <value>MAC RF — एकाधिक पुनः प्रयास संख्या</value>
+  </data>
+  <data name="MacOperatingModeRf" xml:space="preserve">
+    <value>MAC RF — संचालन मोड</value>
+  </data>
+  <data name="MacPosRecentEntriesRf" xml:space="preserve">
+    <value>MAC RF — हालिया POS प्रविष्टियाँ</value>
+  </data>
+  <data name="MacPosTableRf" xml:space="preserve">
+    <value>MAC RF — POS तालिका</value>
+  </data>
+  <data name="MacRetryCountRf" xml:space="preserve">
+    <value>MAC RF — पुनः प्रयास संख्या</value>
+  </data>
+  <data name="MacRxSuccessCountRf" xml:space="preserve">
+    <value>MAC RF — सफल प्राप्ति संख्या</value>
+  </data>
+  <data name="MacSecurityFailureCountRf" xml:space="preserve">
+    <value>MAC RF — सुरक्षा विफलता संख्या</value>
+  </data>
+  <data name="MacTransmitAttenRf" xml:space="preserve">
+    <value>MAC RF — प्रेषण क्षीणन</value>
+  </data>
+  <data name="MacTxFailCountRf" xml:space="preserve">
+    <value>MAC RF — विफल प्रेषण संख्या</value>
+  </data>
+  <data name="MacTxSuccessCountRf" xml:space="preserve">
+    <value>MAC RF — सफल प्रेषण संख्या</value>
+  </data>
+  <data name="MacUnicastSlotDurationRf" xml:space="preserve">
+    <value>MAC RF — यूनिकास्ट स्लॉट अवधि</value>
+  </data>
+  <data name="ResetRegisterInitializesValue" xml:space="preserve">
+    <value>रीसेट करने से रजिस्टर का मान प्रारंभ हो जाएगा। क्या आप जारी रखना चाहते हैं?</value>
+  </data>
+  <data name="ResetProfileClearsBuffer" xml:space="preserve">
+    <value>रीसेट करने से प्रोफ़ाइल बफ़र खाली हो जाएगा। क्या आप जारी रखना चाहते हैं?</value>
+  </data>
 </root>

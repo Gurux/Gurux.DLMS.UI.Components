@@ -1,3 +1,4 @@
+@using Gurux.UI.Components.Table
 @*
 // --------------------------------------------------------------------------
 // Gurux Ltd
@@ -103,7 +104,12 @@ else
 <GXTabPage Text="@Properties.Resources.CommunicationWindow">
 @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
 {
-<GXAttributeField Edit="Edit" Index="4" Label="@Properties.Resources.CommunicationWindow" Enabled="CanEditAttribute(4)" Columns="@(new[] { Properties.Resources.Start, Properties.Resources.End })" CreateRow="@(() => new GXStructure { GXDLMSTranslator.HexToBytes(new GXDateTime(DateTime.Now).ToHex(false, false)), GXDLMSTranslator.HexToBytes(new GXDateTime(DateTime.Now).ToHex(false, false)) })" EditorKinds="@(new[] { "datetime", "datetime" })" />
+<GXAttributeTable TItem="KeyValuePair<GXDateTime, GXDateTime>" Edit="Edit" Index="4" Label="@Properties.Resources.CommunicationWindow" Enabled="CanEditAttribute(4)" Columns="@(new[] { Properties.Resources.Start, Properties.Resources.End })" CreateRow="@(() => new GXStructure { GXDLMSTranslator.HexToBytes(new GXDateTime(DateTime.Now).ToHex(false, false)), GXDLMSTranslator.HexToBytes(new GXDateTime(DateTime.Now).ToHex(false, false)) })" EditorKinds="@(new[] { "datetime", "datetime" })" Items="@(model => ((GXDLMSPushSetup)model).CommunicationWindow)">
+            <ItemContent Context="window">
+                <GXTd>@GXDLMSObjectEditState.Format(window.Key)</GXTd>
+                <GXTd>@GXDLMSObjectEditState.Format(window.Value)</GXTd>
+            </ItemContent>
+        </GXAttributeTable>
 }
 </GXTabPage>
 </GXTabControl>

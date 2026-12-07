@@ -1,0 +1,113 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@* <summary>Collects typed method arguments in an isolated dialog before requesting an action.</summary> *@
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS.Objects
+@using Gurux.UI.Components
+
+<GXButton type="button" Disabled="@(!Enabled || _busy)" OnClick="Open">@Title</GXButton>
+@if (_open)
+{
+    <GXDialog Id="@_id" Title="@Title" ManageFocus="true" Save="false" OkButtonTitle="" OnOk="AcceptAsync" OnCancel="Cancel" class="gx-object-editor-dialog">
+        <ChildContent>
+            @if (_error is not null) { <p role="alert">@_error</p> }
+            <GXWireValueEditor @ref="_editor" Value="_draft" ValueChanged="value => _draft = value" Labels="Labels" InputKinds="InputKinds" InputKind="@InputKind" EnumType="EnumType" PathFactories="Factories" PathLabels="PathLabels" Disabled="@(!Enabled || _busy)" />
+        </ChildContent>
+        <FooterContent><GXButton type="button" Disabled="@(!Enabled || _busy)" OnClick="AcceptAsync">@Properties.Resources.OK</GXButton></FooterContent>
+    </GXDialog>
+}
+
+@code {
+    /// <summary>Gets or sets the target used to reject stale dialog submissions.</summary>
+    [Parameter, EditorRequired] public GXDLMSObject Target { get; set; } = default!;
+    /// <summary>Gets or sets the localized method name.</summary>
+    [Parameter] public string Title { get; set; } = string.Empty;
+    /// <summary>Gets or sets whether method access and the current view allow invocation.</summary>
+    [Parameter] public bool Enabled { get; set; }
+    /// <summary>Gets or sets the factory for a fresh set of typed method parameters.</summary>
+    [Parameter, EditorRequired] public Func<object> CreateParameters { get; set; } = default!;
+    /// <summary>Gets or sets argument names in wire order.</summary>
+    [Parameter] public string[]? Labels { get; set; }
+    /// <summary>Gets or sets argument input representations in wire order.</summary>
+    [Parameter] public string[]? InputKinds { get; set; }
+    /// <summary>Gets or sets a scalar argument input representation.</summary>
+    [Parameter] public string? InputKind { get; set; }
+    /// <summary>Gets or sets a scalar argument enumeration.</summary>
+    [Parameter] public Type? EnumType { get; set; }
+    /// <summary>Gets or sets factories for nested array arguments.</summary>
+    [Parameter] public IReadOnlyDictionary<string, Func<object>>? Factories { get; set; }
+    /// <summary>Gets or sets labels for nested argument fields.</summary>
+    [Parameter] public IReadOnlyDictionary<string, string>? PathLabels { get; set; }
+    /// <summary>Gets or sets additional protocol-specific parameter validation.</summary>
+    [Parameter] public Func<object?, string?>? Validate { get; set; }
+    /// <summary>Gets or sets the callback receiving accepted typed parameters.</summary>
+    [Parameter] public EventCallback<object?> OnInvoke { get; set; }
+
+    private readonly string _id = $"gx-method-{Guid.NewGuid():N}";
+    private GXDLMSObject? _openedTarget;
+    private GXWireValueEditor? _editor;
+    private object? _draft;
+    private bool _open, _busy;
+    private string? _error;
+
+    /// <inheritdoc />
+    protected override void OnParametersSet()
+    {
+        if (_open && !ReferenceEquals(Target, _openedTarget)) Cancel();
+    }
+
+    private void Open()
+    {
+        if (!Enabled || _busy) return;
+        _draft = GXWireValue.Copy(CreateParameters());
+        _openedTarget = Target;
+        _editor = null;
+        _error = null;
+        _open = true;
+    }
+
+    private void Cancel() { _open = false; _draft = null; _editor = null; _error = null; }
+
+    private async Task AcceptAsync()
+    {
+        if (!_open || _busy || !Enabled || !ReferenceEquals(Target, _openedTarget)) return;
+        if (_editor?.IsValid == false) { _error = Properties.Resources.CorrectTheInvalidParametersBeforeInvokingTheMethod; return; }
+        _error = Validate?.Invoke(_draft);
+        if (_error is not null) return;
+        _busy = true;
+        try
+        {
+            await OnInvoke.InvokeAsync(GXWireValue.Copy(_draft));
+            Cancel();
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException) { _error = ex.Message; }
+        finally { _busy = false; }
+    }
+}

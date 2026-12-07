@@ -38,6 +38,10 @@ namespace Gurux.DLMS.UI.Components.Objects;
 /// <summary>Displays and edits a COSEM attribute or a nested value within it.</summary>
 public partial class GXAttributeField : IDisposable
 {
+    /// <summary>Optional typed table supplied by the owning object view; this avoids wire conversion for display.</summary>
+    [Parameter] public RenderFragment<GXAttributeField>? TableContent { get; set; }
+    /// <summary>Whether the current access policy permits table commands.</summary>
+    public bool CanEdit => CanEditNow;
     /// <summary>Gets or sets the shared edit state used to read and stage attribute values.</summary>
     [Parameter, EditorRequired] public GXDLMSObjectEditState Edit { get; set; } = default!;
     /// <summary>Gets or sets the one-based COSEM attribute index.</summary>
@@ -104,6 +108,8 @@ public partial class GXAttributeField : IDisposable
     {
         get; set;
     }
+    /// <summary>Optionally formats a visible column's raw value; returning null uses the default cell formatting.</summary>
+    [Parameter] public Func<int, object?, string?>? CellFormatter { get; set; }
     /// <summary>Gets or sets labels for fields in the structured value editor.</summary>
     [Parameter]
     public string[]? EditorLabels
@@ -140,6 +146,12 @@ public partial class GXAttributeField : IDisposable
     {
         get; set;
     }
+    /// <summary>Gets or sets defaults for CHOICE alternatives with a defined structure.</summary>
+    [Parameter] public IReadOnlyDictionary<Gurux.DLMS.Enums.DataType, Func<object>>? EditorTypeFactories { get; set; }
+    /// <summary>Gets or sets the permitted CHOICE data types at each editor path.</summary>
+    [Parameter] public IReadOnlyDictionary<string, Gurux.DLMS.Enums.DataType[]>? EditorTypeChoices { get; set; }
+    /// <summary>Gets or sets whether the entire attribute is a CHOICE whose root type can change.</summary>
+    [Parameter] public bool AllowTypeChange { get; set; }
     /// <summary>Gets or sets the factory used to create a collection row before editing it.</summary>
     [Parameter]
     public Func<object>? CreateRow
@@ -189,7 +201,8 @@ public partial class GXAttributeField : IDisposable
     /// <summary>Gets the dot-separated path of the selected nested value.</summary>
     private string CurrentPath => string.Join('.', Indices);
     /// <summary>Gets the selected nested value from the pending or confirmed attribute.</summary>
-    private object? CurrentValue => At(GXWireValue.Read(Edit, Index), Indices);
+    private object? ReadAttribute() => GXWireValue.Read(Edit, Index, useConfirmedWire: TableContent is null);
+    private object? CurrentValue => At(ReadAttribute(), Indices);
     /// <summary>Gets manufacturer choices for the complete attribute, excluding nested elements.</summary>
     private Gurux.DLMS.ManufacturerSettings.GXObisValueItemCollection? ValueItems =>
         Indices.Length == 0 ? Edit.Target.Attributes.Find(Index)?.Values : null;
@@ -222,6 +235,8 @@ public partial class GXAttributeField : IDisposable
     private readonly string _id = $"gx-attribute-{Guid.NewGuid():N}";
     /// <summary>References the rendered table so edits can refresh its rows.</summary>
     private GXTable<int>? _table;
+    /// <summary>Selected row for the table's built-in context menu.</summary>
+    private int _menuRow = -1;
     /// <summary>Formats the current value for display, masking passwords and applying field-specific formatting.</summary>
     private string Display
     {
@@ -299,7 +314,7 @@ public partial class GXAttributeField : IDisposable
         {
             try
             {
-                return CurrentValue is not (GXArray or GXStructure) && (Indices.Length != 0 || !Edit.IsXmlAttribute(Index));
+                return EditorTypePaths?.Contains("") != true && CurrentValue is not (GXArray or GXStructure) && (Indices.Length != 0 || !Edit.IsXmlAttribute(Index));
             }
             catch { return false; }
         }
@@ -332,7 +347,10 @@ public partial class GXAttributeField : IDisposable
         if (!ReferenceEquals(_lastEdit, Edit) || _lastIndex != Index || _lastPath != CurrentPath)
         {
             CancelEdit();
+            _menuRow = -1;
         }
+
+        if (TableContent is null && (CurrentValue is not GXArray rows || _menuRow >= rows.Count)) _menuRow = -1;
 
         _lastEdit = Edit;
         _lastIndex = Index;
@@ -420,6 +438,7 @@ public partial class GXAttributeField : IDisposable
     /// <param name="row">The zero-based index of the collection row.</param>
     public void BeginRow(int row)
     {
+        if (CurrentValue is not GXArray rows || row < 0 || row >= rows.Count) return;
         BeginEdit();
         if (!Editing)
         {
@@ -506,11 +525,11 @@ public partial class GXAttributeField : IDisposable
                     values[row] = _wireDraft!;
                 }
 
-                value = Replace(GXWireValue.Read(Edit, Index), values);
+                value = Replace(ReadAttribute(), values);
             }
-            else if (_wireDraft is GXArray or GXStructure)
+            else if (_wireDraft is GXArray or GXStructure || EditorTypePaths?.Contains("") == true)
             {
-                value = Replace(GXWireValue.Read(Edit, Index), _wireDraft);
+                value = Replace(ReadAttribute(), _wireDraft);
             }
             else if (Indices.Length > 0)
             {
@@ -542,7 +561,7 @@ public partial class GXAttributeField : IDisposable
                     partValue = GXWireValue.Parse(Draft, CurrentValue);
                 }
 
-                value = Replace(GXWireValue.Read(Edit, Index), partValue);
+                value = Replace(ReadAttribute(), partValue);
             }
             else
             {
@@ -572,13 +591,13 @@ public partial class GXAttributeField : IDisposable
                 await RefreshTable();
                 return;
             }
-            var wireText = GXDLMSObjectEditState.Format(value);
-            if (!GXWireValue.TryAttribute(Edit, Index, wireText, out var error))
+            if (!Edit.TryEditAttributeValue(Index, value, out var error,
+                allowTypeChange: !_row.HasValue && Indices.Length == 0 && AllowTypeChange,
+                useConfirmedWire: TableContent is null))
             {
                 Error = error;
                 return;
             }
-            Edit.EditAttribute(Index, wireText);
             CancelEdit();
             await RefreshTable();
         }
@@ -603,7 +622,7 @@ public partial class GXAttributeField : IDisposable
         var value = ((GXArray)CurrentValue!)[row];
         if (ColumnPaths is not null)
         {
-            return ColumnPaths.Select((path, column) => FormatCell(At(value, path.Split('.').Select(int.Parse)), EditorKinds?.ElementAtOrDefault(column) ?? InputKind, ColumnFormats?.ElementAtOrDefault(column))).ToArray();
+            return ColumnPaths.Select((path, column) => FormatCell(At(value, path.Split('.').Select(int.Parse)), EditorKinds?.ElementAtOrDefault(column) ?? InputKind, ColumnFormats?.ElementAtOrDefault(column), column)).ToArray();
         }
 
         var cells = value is GXStructure structure ? structure.ToArray() : new[] { value };
@@ -614,7 +633,7 @@ public partial class GXAttributeField : IDisposable
 
         if (Columns?.Length == 1)
         {
-            return [string.Join(" / ", cells.Select((cell, column) => FormatCell(cell, EditorKinds?.ElementAtOrDefault(column) ?? InputKind, ColumnFormats?.ElementAtOrDefault(column))))];
+            return [string.Join(" / ", cells.Select((cell, column) => FormatCell(cell, EditorKinds?.ElementAtOrDefault(column) ?? InputKind, ColumnFormats?.ElementAtOrDefault(column), column)))];
         }
 
         if (Columns is not null && cells.Length != Columns.Length)
@@ -625,15 +644,23 @@ public partial class GXAttributeField : IDisposable
                 cells = flattened;
             }
         }
-        return cells.Select((cell, column) => FormatCell(cell, EditorKinds?.ElementAtOrDefault(ColumnIndices?.ElementAtOrDefault(column) ?? column) ?? InputKind, ColumnFormats?.ElementAtOrDefault(column))).ToArray();
+        return cells.Select((cell, column) => FormatCell(cell, EditorKinds?.ElementAtOrDefault(ColumnIndices?.ElementAtOrDefault(column) ?? column) ?? InputKind, ColumnFormats?.ElementAtOrDefault(column), column)).ToArray();
     }
     /// <summary>Formats a cell using its configured input kind and display format.</summary>
     /// <param name="value">The input value to convert, format or stage.</param>
     /// <param name="kind">The configured scalar input kind for this cell.</param>
     /// <param name="format">The optional display format applied to scalar cell values.</param>
+    /// <param name="column">The zero-based visible column index.</param>
     /// <returns>The formatted text for the supplied value.</returns>
-    private static string FormatCell(object? value, string? kind, string? format)
+    private string FormatCell(object? value, string? kind, string? format, int column)
     {
+        if (CellFormatter?.Invoke(column, value) is { } textValue) return textValue;
+        if (format == "ascii-or-hex" && value is byte[] data)
+        {
+            return data.All(character => character is >= 0x20 and <= 0x7E or 0x09 or 0x0A or 0x0D)
+                ? System.Text.Encoding.ASCII.GetString(data)
+                : GXDLMSTranslator.ToHex(data);
+        }
         if (!string.IsNullOrEmpty(format) && value is IFormattable formatted)
         {
             return formatted.ToString(format, CultureInfo.InvariantCulture);

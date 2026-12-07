@@ -44,7 +44,7 @@
 <GXTabPage Text="@Properties.Resources.Objects">
 @if (((IGXDLMSBase)Target).GetAttributeCount() >= 2)
 {
-<GXAttributeField Edit="Edit" Index="2" Label="@Properties.Resources.Objects" Enabled="CanEditAttribute(2)" Columns="@(new[] { Properties.Resources.ClassIDLabel, Properties.Resources.VersionLabel, Properties.Resources.LogicalNameLabel, Properties.Resources.AttributeAccessLabel, Properties.Resources.MethodAccessLabel })" ColumnPaths="@(new[] { "0", "1", "2", "3.0", "3.1" })" EditorKinds="@(new[] { "number", "number", "logicalname", "text", "text" })" />
+<GXAttributeField Edit="Edit" Index="2" Label="@Properties.Resources.Objects" Enabled="CanEditAttribute(2)" Columns="@(new[] { Properties.Resources.ClassIDLabel, Properties.Resources.VersionLabel, Properties.Resources.LogicalNameLabel, Properties.Resources.AttributeAccessLabel, Properties.Resources.MethodAccessLabel })" ColumnPaths="@(new[] { "0", "1", "2", "3.0", "3.1" })" EditorKinds="@(new[] { "number", "number", "logicalname", "text", "text" })" CellFormatter="FormatObjectCell" />
 }
 <fieldset><legend>@Properties.Resources.AssociationObjects</legend>
 <GXValueField Label="@Properties.Resources.ClassIDLabel" Value="@ClassIdText" Enabled="@(CanInvokeMethod(3) || CanInvokeMethod(4))" OnCommit="@((string value) => { if (CanInvokeMethod(3) || CanInvokeMethod(4)) { ClassIdText = value; } })" InputKind="number" Validate="@(value => ushort.TryParse(value, out var id) && id != 0 && Enum.IsDefined((ObjectType)id) ? null : Properties.Resources.ChooseAValidCOSEMClass)" />
@@ -131,6 +131,39 @@
 </section>
 
 @code {
+    /// <summary>Displays object class and access enums without changing the table's numeric wire values.</summary>
+    private string? FormatObjectCell(int column, object? value) => column switch
+    {
+        0 => EnumText(typeof(ObjectType), value),
+        3 => FormatRights(value, Target.Version >= 3 ? typeof(AccessMode3) : typeof(AccessMode)),
+        4 => FormatRights(value, Target.Version >= 3 ? typeof(MethodAccessMode3) : typeof(MethodAccessMode)),
+        _ => null
+    };
+
+    /// <summary>Formats each access descriptor, retaining its index and optional access selectors.</summary>
+    private static string FormatRights(object? value, Type enumType)
+    {
+        if (value is not GXArray rights) return GXWireValue.Display(value);
+        return string.Join("; ", rights.Select(entry => entry is GXStructure descriptor && descriptor.Count >= 2
+            ? string.Join(" / ", descriptor.Select((part, index) => index == 1 ? EnumText(enumType, part) : GXWireValue.Display(part)))
+            : GXWireValue.Display(entry)));
+    }
+
+    /// <summary>Uses the enum name for numeric rights, including version 0 method booleans and combined version 3 flags.</summary>
+    private static string EnumText(Type enumType, object? value)
+    {
+        if (value is null) return string.Empty;
+        try
+        {
+            var number = value is GXEnum code ? code.Value : Convert.ToInt32(value, System.Globalization.CultureInfo.InvariantCulture);
+            return Enum.ToObject(enumType, number).ToString()!;
+        }
+        catch (Exception ex) when (ex is FormatException or InvalidCastException or OverflowException)
+        {
+            return GXWireValue.Display(value);
+        }
+    }
+
     /// <summary>Runs parameter validation and converts validation exceptions into input error text.</summary>
     /// <param name="validate">The validation callback whose input exceptions become error text.</param>
     /// <returns>The validation message, or null when the input is valid.</returns>

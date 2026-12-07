@@ -32,6 +32,10 @@ SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
 .gx-field-value ::deep input[readonly] { flex: 1; width: 100%; min-width: 0; background: var(--bs-secondary-bg, #f4f4f4); }
 .gx-field-value ::deep button { flex: 0 0 auto; margin: 0; white-space: nowrap; }
 .gx-attribute-table { width: 100%; min-width: 0; overflow: auto; }
+.gx-collection-field { width: 100%; grid-template-columns: minmax(0, 1fr); }
+.gx-collection-field > .gx-field-value { display: block; width: 100%; }
+.gx-collection-field ::deep .gx-attribute-table { width: 100%; min-width: 0; overflow: auto; }
+.gx-collection-field ::deep table { width: 100%; }
 .gx-inline-value { width: 100%; min-width: 0; }
 .gx-attribute-bits { grid-column: 2; min-width: 0; }
 .gx-inline-value ::deep input:not([type="checkbox"]), .gx-inline-value ::deep select { width: 100%; min-width: 0; }

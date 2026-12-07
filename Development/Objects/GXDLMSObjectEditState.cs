@@ -158,6 +158,17 @@ public sealed class GXDLMSObjectEditState
     }
     /// <summary>Gets pending attribute 2, falling back to the model, without copying.</summary>
     public object? CurrentValue => Target.GetDirty(2, out var value) ? value : OriginalValue;
+
+    /// <summary>Returns the typed model for display, applying a pending attribute to an isolated copy.</summary>
+    /// <param name="index">The attribute represented by the table.</param>
+    /// <returns>The confirmed model itself, or a clone containing the pending value.</returns>
+    public GXDLMSObject GetDisplayTarget(int index)
+    {
+        if (!Target.GetDirty(index, out var pending)) return Target;
+        var clone = GXWireValue.CloneForValidation(Target);
+        new GXDLMSClient().UpdateValue(clone, index, GXWireValue.Copy(pending));
+        return clone;
+    }
     /// <summary>Gets auxiliary editor text.</summary>
     /// <param name="key">Editor-specific key.</param>
     /// <returns>Stored text, or null if absent.</returns>
@@ -314,7 +325,7 @@ public sealed class GXDLMSObjectEditState
 
                 value = address.ToString();
             }
-            else if (Target is GXDLMSCoAPSetup or GXDLMSMBusPortSetup && index == 2)
+            else if (Target is GXDLMSCoAPSetup or GXDLMSMBusPortSetup or GXDLMSSchcLpwanSetup && index == 2)
             {
                 var parts = text.Split('.');
                 if (parts.Length != 6)
@@ -358,7 +369,7 @@ public sealed class GXDLMSObjectEditState
             var unchanged = Comparable(value) == Comparable(ToUI(original, index));
             if (!unchanged && Target is not GXDLMSData && !(Target is GXDLMSRegister && index == 2))
             {
-                var clone = Target.Clone();
+                var clone = GXWireValue.CloneForValidation(Target);
                 var args = new ValueEventArgs(clone, index, 0, null) { Value = value, User = true };
                 ((IGXDLMSBase)clone).SetValue(new GXDLMSSettings(), args);
                 if (args.Error != ErrorCode.Ok)
@@ -385,6 +396,54 @@ public sealed class GXDLMSObjectEditState
             _errors[index] = validationError;
         }
         Changed?.Invoke();
+    }
+
+    /// <summary>Validates and stages a typed dialog value without converting nested values through XML.</summary>
+    /// <param name="index">The one-based COSEM attribute index.</param>
+    /// <param name="value">The edited wire value.</param>
+    /// <param name="error">The validation error, if any.</param>
+    /// <param name="allowTypeChange">Whether the root is an explicitly configured COSEM CHOICE.</param>
+    /// <param name="useConfirmedWire">Whether retained wire values may override the current model.</param>
+    /// <returns>Whether the value was valid and staged.</returns>
+    internal bool TryEditAttributeValue(int index, object? value, out string? error, bool allowTypeChange = false, bool useConfirmedWire = true)
+    {
+        try
+        {
+            var original = GXDLMSAttributeCodec.Read(Target, index, useConfirmedWire);
+            var type = Target.GetDataType(index);
+            if (!allowTypeChange && (type is DataType.Array or DataType.CompactArray && value is not GXArray
+                || type == DataType.Structure && value is not GXStructure))
+            {
+                throw new FormatException(Properties.Resources.XMLRootDoesNotMatchTheCOSEMDataType);
+            }
+            var unchanged = GXDLMSConverter.GetDLMSDataType(value!) == GXDLMSConverter.GetDLMSDataType(original!)
+                && Comparable(value) == Comparable(original);
+            // GXDLMSObject.GetDirty treats a null value as clean. Do not silently
+            // accept a root null which the existing host write contract cannot send.
+            if (!unchanged && value is null)
+            {
+                throw new NotSupportedException(Properties.Resources.TheInstalledValueCodecCannotPreserveThisParameterDataType);
+            }
+            if (!unchanged)
+            {
+                var clone = GXWireValue.CloneForValidation(Target);
+                var args = new ValueEventArgs(clone, index, 0, null) { Value = GXWireValue.Copy(value), User = true };
+                ((IGXDLMSBase)clone).SetValue(new GXDLMSSettings(), args);
+                if (args.Error != ErrorCode.Ok) throw new FormatException(args.Error.ToString());
+            }
+            if (unchanged) Target.ClearDirty(index);
+            else Target.UpdateDirty(index, GXWireValue.Copy(value));
+            _drafts.Remove(index);
+            _errors.Remove(index);
+            error = null;
+            Changed?.Invoke();
+            return true;
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            error = ex.Message;
+            return false;
+        }
     }
 
     /// <summary>Builds the validation message for the range of an integer COSEM data type.</summary>

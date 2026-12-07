@@ -1,4 +1,4 @@
-@*
+﻿@*
 // --------------------------------------------------------------------------
 // Gurux Ltd
 //
@@ -67,7 +67,7 @@
 <GXAttributeField Edit="Edit" Index="7" Label="@Properties.Resources.ImagesLabel" Enabled="CanEditAttribute(7)" Columns="@(new[] { Properties.Resources.Size, Properties.Resources.Identification, Properties.Resources.Signature })" EditorKinds="@(new[] { "number", "hex", "hex" })" />
 }
 <fieldset><legend>@Properties.Resources.ImageTransfer</legend>
-<GXValueField Label="@Properties.Resources.ImageFileLabel" Value="@ImageFileName" Enabled="false" />
+<p>@Properties.Resources.ImageFileLabel @ImageFileName</p>
 <GXButton type="button" Disabled="@(!CanInvokeMethod(1) && !CanInvokeMethod(2))" OnClick="BeginImageFile">@Properties.Resources.Browse</GXButton>
 @if (EditingImageFile)
 {
@@ -83,13 +83,8 @@
     </GXDialog>
 }
 
-<GXValueField Label="@Properties.Resources.IdentifierHexLabel" Value="@IdentifierText" Enabled="@(CanInvokeMethod(1))" OnCommit="@((string value) => { if (CanInvokeMethod(1)) { IdentifierText = value; } })" InputKind="hex" Validate="@(value => CheckParameter(() => RequireParameter(Hex(value).Length > 0, Properties.Resources.AnImageIdentifierIsRequired)))" />
-<GXValueField Label="@Properties.Resources.IdentifierSignatureHexOptionalLabel" Value="@SignatureText" Enabled="@(CanInvokeMethod(1))" OnCommit="@((string value) => { if (CanInvokeMethod(1)) { SignatureText = value; } })" InputKind="hex" Validate="@(value => CheckParameter(() => Hex(value)))" />
-<GXValueField Label="@Properties.Resources.ImageHexLabel" Value="@ImageText" Enabled="@(CanInvokeMethod(1) || CanInvokeMethod(2))" OnCommit="@((string value) => { if (CanInvokeMethod(1) || CanInvokeMethod(2)) { ImageText = value; } })" InputKind="hex" Validate="@(value => CheckParameter(() => RequireParameter(Hex(value).Length > 0, Properties.Resources.SelectANonemptyImage)))" />
-<GXValueField Label="@Properties.Resources.ResumeBlockIndexLabel" Value="@ResumeIndexText" Enabled="@(CanInvokeMethod(2))" OnCommit="@((string value) => { if (CanInvokeMethod(2)) { ResumeIndexText = value; } })" InputKind="number" Validate="@(value => int.TryParse(value, out var index) && index >= 0 ? null : Properties.Resources.EnterANonnegativeBlockIndex)" />
-<GXValueField Label="@Properties.Resources.ReceivedBlocksBitStringOptionalLabel" Value="@BlocksStatusText" Enabled="@(CanInvokeMethod(2))" OnCommit="@((string value) => { if (CanInvokeMethod(2)) { BlocksStatusText = value; } })" Validate="@(ValidateBlocksStatus)" />
-<GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="InitiateAsync">@Properties.Resources.UpdateImage</GXButton>
-<GXButton type="button" Disabled="@(!CanInvokeMethod(2))" OnClick="TransferAsync">@Properties.Resources.TransferImageBlocks</GXButton>
+<GXButton type="button" Disabled="@(!CanInvokeMethod(1))" data-image-action="1" OnClick="() => BeginMethod(1)">@Properties.Resources.UpdateImage</GXButton>
+<GXButton type="button" Disabled="@(!CanInvokeMethod(2))" data-image-action="2" OnClick="() => BeginMethod(2)">@Properties.Resources.TransferImageBlocks</GXButton>
 <GXButton type="button" Disabled="@(!CanInvokeMethod(3))" OnClick="VerifyAsync">@Properties.Resources.VerifyImage</GXButton>
 <GXButton type="button" Disabled="@(!CanInvokeMethod(4))" OnClick="ActivateAsync">@Properties.Resources.ActivateImage</GXButton>
 <p>@Properties.Resources.ReadStatusAfterTransferVerificationAndActivationResumeUsesTheMeterSBlockStatusOrFirstMissingBlockIndex</p>
@@ -100,7 +95,177 @@
 </GXTable>
 </section>
 
+@if (_method != 0)
+{
+    <GXDialog @key="(_methodTarget, _method)" Id="@_methodDialogId" Title="@MethodTitle" Save="false" ManageFocus="true"
+        OkButtonTitle=""
+        OnOk="AcceptMethodAsync" OnCancel="CancelMethod" class="gx-object-editor-dialog">
+        <ChildContent>
+            @if (_methodError is not null) { <p role="alert">@_methodError</p> }
+            @if (ActionError is not null) { <p role="alert">@ActionError</p> }
+            @foreach (var field in MethodFields)
+            {
+                <GXValueField @key="field.Name" @ref="_methodFields[field.Name]" Label="@field.Label" Value="@_methodDraft[field.Name]"
+                    Enabled="CanAcceptMethod" InputKind="@field.Kind" OnCommit="value => StageParameter(field.Name, value)"
+                    Validate="value => ValidateImageParameter(field.Name, value)" />
+            }
+        </ChildContent>
+        <FooterContent>
+            <GXButton type="button" data-image-action="accept" Disabled="@(!CanAcceptMethod)" OnClick="AcceptMethodAsync">@Properties.Resources.OK</GXButton>
+        </FooterContent>
+    </GXDialog>
+}
+
 @code {
+    private int _method;
+    private bool _methodSubmitting;
+    private string? _methodError;
+    private GXDLMSImageTransfer? _methodTarget;
+    private readonly string _methodDialogId = $"gx-image-method-{Guid.NewGuid():N}";
+    private Dictionary<string, string> _methodDraft = new();
+    private readonly Dictionary<string, GXValueField> _methodFields = new();
+
+    private bool CanAcceptMethod => !_methodSubmitting && _method != 0
+        && ReferenceEquals(Target, _methodTarget) && CanInvokeMethod(_method);
+    private string MethodTitle => _method == 1 ? Properties.Resources.UpdateImage : Properties.Resources.TransferImageBlocks;
+    private IEnumerable<(string Name, string Label, string Kind)> MethodFields => new[]
+    {
+        (nameof(IdentifierText), Properties.Resources.IdentifierHexLabel, "hex"),
+        (nameof(SignatureText), Properties.Resources.IdentifierSignatureHexOptionalLabel, "hex"),
+        (nameof(ImageText), Properties.Resources.ImageHexLabel, "hex"),
+        (nameof(ResumeIndexText), Properties.Resources.ResumeBlockIndexLabel, "number"),
+        (nameof(BlocksStatusText), Properties.Resources.ReceivedBlocksBitStringOptionalLabel, "text")
+    }.Where(parameter => parameter.Item1 == nameof(ImageText) || (_method == 1
+        ? parameter.Item1 is nameof(IdentifierText) or nameof(SignatureText)
+        : parameter.Item1 is nameof(ResumeIndexText) or nameof(BlocksStatusText)));
+
+    private Dictionary<string, string> CaptureParameters() => new()
+    {
+        [nameof(IdentifierText)] = IdentifierText, [nameof(SignatureText)] = SignatureText,
+        [nameof(ImageText)] = ImageText, [nameof(ResumeIndexText)] = ResumeIndexText, [nameof(BlocksStatusText)] = BlocksStatusText
+    };
+
+    private void BeginMethod(int method)
+    {
+        if (_methodSubmitting || !CanInvokeMethod(method)) return;
+        CancelImageFile();
+        _method = method;
+        _methodTarget = Target;
+        _methodDraft = CaptureParameters();
+        _methodFields.Clear();
+        _methodError = ActionError = null;
+    }
+
+    private void StageParameter(string name, string value)
+    {
+        if (!CanAcceptMethod) return;
+        _methodDraft[name] = value;
+        _methodError = null;
+    }
+
+    private void CancelMethod()
+    {
+        if (!_methodSubmitting) CloseMethodDialog();
+    }
+
+    private void CloseMethodDialog()
+    {
+        _method = 0;
+        _methodTarget = null;
+        _methodError = null;
+        _methodFields.Clear();
+    }
+
+    private async Task AcceptMethodAsync()
+    {
+        if (!CanAcceptMethod) return;
+        _methodError = _methodFields.Values.Select(field => field.Error).FirstOrDefault(error => error is not null);
+        if (_methodError is not null) return;
+        foreach (var field in MethodFields)
+        {
+            _methodError = ValidateImageParameter(field.Name, _methodDraft[field.Name]);
+            if (_methodError is not null) return;
+        }
+
+        var target = Target;
+        var method = _method;
+        var draft = _methodDraft;
+        try
+        {
+            // Validate the complete draft before requesting any protocol messages.
+            ValidateImageDraft(target, method, draft);
+            _methodSubmitting = true;
+            await RunImageMethodAsync(method, client => CreateImageMessages(target, client, method, draft));
+            if (!IsDisposed && ReferenceEquals(Target, target) && _method == method && ActionError is null)
+            {
+                IdentifierText = draft[nameof(IdentifierText)];
+                SignatureText = draft[nameof(SignatureText)];
+                ImageText = draft[nameof(ImageText)];
+                ResumeIndexText = draft[nameof(ResumeIndexText)];
+                BlocksStatusText = draft[nameof(BlocksStatusText)];
+                CloseMethodDialog();
+            }
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            if (!IsDisposed && ReferenceEquals(Target, target) && _method == method) _methodError = ex.Message;
+        }
+        finally { _methodSubmitting = false; }
+    }
+
+
+
+    private string? ValidateImageParameter(string name, string text) => CheckParameter(() =>
+    {
+        switch (name)
+        {
+            case nameof(IdentifierText): RequireParameter(Hex(text).Length > 0, Properties.Resources.AnImageIdentifierIsRequired); break;
+            case nameof(SignatureText): _ = Hex(text); break;
+            case nameof(ImageText): RequireParameter(Hex(text).Length > 0, Properties.Resources.SelectANonemptyImage); break;
+            case nameof(ResumeIndexText): RequireParameter(int.TryParse(text, out var index) && index >= 0, Properties.Resources.EnterANonnegativeBlockIndex); break;
+            case nameof(BlocksStatusText):
+                if (!string.IsNullOrWhiteSpace(text))
+                {
+                    RequireParameter(Target.ImageBlockSize > 0, Properties.Resources.ReadANonzeroImageBlockSizeBeforeEnteringBlockStatus);
+                    var count = (Hex(_methodDraft[nameof(ImageText)]).LongLength + Target.ImageBlockSize - 1) / Target.ImageBlockSize;
+                    RequireParameter(text.Length == count && text.All(c => c is '0' or '1'), Properties.Resources.BlockStatusMustContainOneZeroOrOnePerImageBlock);
+                }
+                break;
+        }
+    });
+
+    private static void ValidateImageDraft(GXDLMSImageTransfer target, int method, IReadOnlyDictionary<string, string> draft)
+    {
+        var image = Hex(draft[nameof(ImageText)]);
+        RequireParameter(image.Length > 0, Properties.Resources.SelectANonemptyImage);
+        if (method == 1)
+        {
+            RequireParameter(Hex(draft[nameof(IdentifierText)]).Length > 0, Properties.Resources.AnImageIdentifierIsRequired);
+            _ = Hex(draft[nameof(SignatureText)]);
+            return;
+        }
+        RequireParameter(target.ImageBlockSize > 0, Properties.Resources.ReadANonzeroImageBlockSizeBeforeTransfer);
+        var count = (image.LongLength + target.ImageBlockSize - 1) / target.ImageBlockSize;
+        var status = draft[nameof(BlocksStatusText)];
+        if (!string.IsNullOrWhiteSpace(status))
+            RequireParameter(status.Length == count && status.All(c => c is '0' or '1'), Properties.Resources.BlockStatusMustContainOneZeroOrOnePerImageBlock);
+        else
+        {
+            var index = int.Parse(draft[nameof(ResumeIndexText)], System.Globalization.CultureInfo.InvariantCulture);
+            RequireParameter(index >= 0 && index < count, Properties.Resources.ResumeIndexMustIdentifyAnImageBlock);
+        }
+    }
+
+    private static byte[][] CreateImageMessages(GXDLMSImageTransfer target, GXDLMSClient client, int method, IReadOnlyDictionary<string, string> draft)
+    {
+        ValidateImageDraft(target, method, draft);
+        var image = Hex(draft[nameof(ImageText)]);
+        if (method == 1) return target.ImageTransferInitiate(client, Hex(draft[nameof(IdentifierText)]).Concat(Hex(draft[nameof(SignatureText)])).ToArray(), image.LongLength);
+        var status = draft[nameof(BlocksStatusText)];
+        return !string.IsNullOrWhiteSpace(status) ? target.ImageBlockTransfer(client, image, status, out _)
+            : target.ImageBlockTransfer(client, image, int.Parse(draft[nameof(ResumeIndexText)], System.Globalization.CultureInfo.InvariantCulture), out _);
+    }
+
     /// <summary>Runs parameter validation and converts validation exceptions into input error text.</summary>
     /// <param name="validate">The validation callback whose input exceptions become error text.</param>
     /// <returns>The validation message, or null when the input is valid.</returns>
@@ -174,6 +339,7 @@
         if (!ReferenceEquals(_lastTarget, Target))
         {
             CancelImageFile();
+            CloseMethodDialog();
             _imageLog.Clear();
             _lastTarget = Target;
         }
@@ -183,7 +349,7 @@
     /// </summary>
     public void BeginImageFile()
     {
-        if (!CanInvokeMethod(1) && !CanInvokeMethod(2))
+        if (_method != 0 || !CanInvokeMethod(1) && !CanInvokeMethod(2))
         {
             return;
         }

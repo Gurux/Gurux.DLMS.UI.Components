@@ -1,0 +1,104 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@* <summary>Displays and edits LoRaWanSetup attributes using COSEM wire types and dialog-based array editors.</summary> *@
+
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS
+@using Gurux.DLMS.Objects
+@using Gurux.DLMS.Enums
+@using Gurux.DLMS.Objects.Enums
+@inherits GXDLMSObjectViewBase<GXDLMSLoRaWanSetup>
+
+<section class="gx-network-view" @key="Target">
+    <GXObjectViewHeader Target="Target" Edit="Edit" Error="@ActionError" />
+    <fieldset class="gx-object-fields">
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 2)
+        {
+            <GXAttributeField Edit="Edit" Index="2" Label='@GXObjectEditorLabels.Text("Class")' Enabled="CanEditAttribute(2)" EnumType="typeof(LoRaWanClass)" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 3)
+        {
+            <GXAttributeField Edit="Edit" Index="3" Label='@GXObjectEditorLabels.Text("State")' Enabled="CanEditAttribute(3)" EnumType="typeof(LoRaWanState)" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
+        {
+            <GXAttributeField Edit="Edit" Index="4" Label='@GXObjectEditorLabels.Text("MaximumTransmitEirpSetting")' Enabled="CanEditAttribute(4)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 5)
+        {
+            <GXAttributeField Edit="Edit" Index="5" Label='@GXObjectEditorLabels.Text("AdaptiveDataRateMode")' Enabled="CanEditAttribute(5)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 6)
+        {
+            <GXAttributeField Edit="Edit" Index="6" Label='@GXObjectEditorLabels.Text("RegionalParameters")' Enabled="CanEditAttribute(6)" EnumType="typeof(LoRaWanRegion)" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 7)
+        {
+            <GXAttributeField Edit="Edit" Index="7" Label='@GXObjectEditorLabels.Text("DeviceOperation")' Enabled="CanEditAttribute(7)" EditorLabels='@(GXObjectEditorLabels.Columns("TotalJoinRequestCounter", "TimeSinceLastJoinRequest", "TimeSinceLastJoinAccept"))' />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 8)
+        {
+            <GXAttributeField Edit="Edit" Index="8" Label='@GXObjectEditorLabels.Text("ModemVersions")' Enabled="CanEditAttribute(8)" EditorLabels='@(GXObjectEditorLabels.Columns("HardwareVersion", "SoftwareVersion", "RegionalParametersVersion", "ProtocolVersion"))' EditorTypePaths='@(new[] { "0", "1", "2", "3" })' EditorTypeChoices="VersionChoices" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 9)
+        {
+            <GXAttributeField Edit="Edit" Index="9" Label='@GXObjectEditorLabels.Text("DeviceAddress")' Enabled="CanEditAttribute(9)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 10)
+        {
+            <GXAttributeField Edit="Edit" Index="10" Label='@GXObjectEditorLabels.Text("JoinStrategy")' Enabled="CanEditAttribute(10)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 11)
+        {
+            <GXAttributeField Edit="Edit" Index="11" Label='@GXObjectEditorLabels.Text("MulticastParameters")' Enabled="CanEditAttribute(11)" Columns='@(GXObjectEditorLabels.Columns("Address", "Key", "MinimumFrameCounter", "MaximumFrameCounter", "StartTime", "Duration", "Class", "DownlinkDataRate", "DownlinkFrequency"))' CreateRow='@(() => new GXStructure { (uint)0, new byte[16], (uint)0, (uint)0, new GXDateTime(new DateTime(2000, 1, 1)), (ushort)0, new GXEnum(0), (byte)0, (uint)0 })' EditorKinds='@(new[] { "number", "hex", "number", "number", "datetime", "number", "number", "number", "number" })' />
+        }
+    </fieldset>
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="DisconnectFromNetworkAsync">@GXObjectEditorLabels.Text("DisconnectFromNetwork")</GXButton>
+    <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("ChangeClass")' Enabled="CanInvokeMethod(2)" CreateParameters='@(() => new GXEnum((byte)Target.Class))' OnInvoke="ChangeClassAsync" EnumType="typeof(LoRaWanClass)" />
+    <GXObjectMethodDialog Target="Target" Title='@GXObjectEditorLabels.Text("ChangeRegion")' Enabled="CanInvokeMethod(3)" CreateParameters='@(() => new GXEnum((byte)Target.RegionalParameters))' OnInvoke="ChangeRegionAsync" EnumType="typeof(LoRaWanRegion)" />
+</section>
+
+@code {
+    /// <summary>Limits modem version representations to visible strings and octet strings.</summary>
+    private static readonly IReadOnlyDictionary<string, DataType[]> VersionChoices = new Dictionary<string, DataType[]>
+    {
+        ["0"] = new[] { DataType.OctetString, DataType.String },
+        ["1"] = new[] { DataType.OctetString, DataType.String },
+        ["2"] = new[] { DataType.OctetString, DataType.String },
+        ["3"] = new[] { DataType.OctetString, DataType.String }
+    };
+
+    /// <summary>Requests the DisconnectFromNetwork operation through the host action handler.</summary>
+    private Task DisconnectFromNetworkAsync() => InvokeMethodAsync(1, client => Target.DisconnectFromNetwork(client));
+    /// <summary>Requests a LoRaWAN device-class change.</summary>
+    private Task ChangeClassAsync(object? value) => InvokeMethodAsync(2, client => Target.ChangeClass(client, (LoRaWanClass)Convert.ToByte(value)));
+    /// <summary>Requests a LoRaWAN regulatory-region change.</summary>
+    private Task ChangeRegionAsync(object? value) => InvokeMethodAsync(3, client => Target.ChangeRegion(client, (LoRaWanRegion)Convert.ToByte(value)));
+}

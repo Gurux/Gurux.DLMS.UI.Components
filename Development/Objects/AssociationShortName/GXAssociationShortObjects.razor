@@ -34,20 +34,22 @@
 @using Gurux.DLMS.Objects
 @using Gurux.UI.Components
 @using Gurux.UI.Components.Table
+@using Gurux.UI.Components.ContextMenu
 @using Microsoft.AspNetCore.Components.Web.Virtualization
 @implements IDisposable
 
 <div class="gx-short-objects">
-<GXTable @key="Edit" @ref="_table" TItem="ObjectRow" ItemsProvider="Rows" Filter="false" Menu="false" Total="false" ShowAllData="true" Save="false" OnRowChanged="BeginEdit" AllowColumnCustomization="false">
+<GXTable @key="Edit" @ref="_table" TItem="ObjectRow" ItemsProvider="Rows" @bind-Active="_active" ItemKey="@(row => row.Position)" Filter="false" Menu="@CanEdit(2)" Total="false" ShowAllData="true" Save="false" AllowColumnCustomization="false">
     <HeaderContent>
         @foreach (var label in ObjectColumns) { <GXTh TItem="ObjectRow" Name="@label">@label</GXTh> }
-        <GXTh TItem="ObjectRow" Name="Actions">@Properties.Resources.Actions</GXTh>
     </HeaderContent>
     <ItemContent Context="row">
         @foreach (var cell in row.Cells) { <GXTd>@cell</GXTd> }
-        <GXTd><GXButton type="button" Disabled="@(!CanEdit(2))" OnClick="() => BeginEdit(row)">@Properties.Resources.Edit</GXButton>
-        <GXButton type="button" Disabled="@(!CanRemove)" OnClick="() => BeginRemove(row)">@Properties.Resources.Remove</GXButton></GXTd>
     </ItemContent>
+    <MenuContent>
+        @if (CanEdit(2)) { <GXContextMenuItem Text="@Properties.Resources.Edit" OnClick="EditSelected" /> }
+        @if (CanRemove) { <GXContextMenuItem Text="@Properties.Resources.Remove" OnClick="RemoveSelected" /> }
+    </MenuContent>
 </GXTable>
 <GXButton type="button" Disabled="@(!CanEdit(2))" OnClick="BeginAdd">@Properties.Resources.Add</GXButton>
 </div>
@@ -119,6 +121,12 @@
     private GXArray Rights => HasRights ? (GXArray)GXWireValue.Read(Edit, 3)! : new GXArray();
     /// <summary>References the rendered table so edits can refresh its rows.</summary>
     private GXTable<ObjectRow>? _table;
+    /// <summary>Tracks the selected row for the native table menu.</summary>
+    private ObjectRow? _active;
+    /// <summary>Tracks the configuration represented by the current selection.</summary>
+    private GXDLMSObjectEditState? _selectionEdit;
+    private GXDLMSObject? _selectionTarget;
+    private string? _selectionObjects, _selectionRights;
     /// <summary>References the object descriptor editor in the association dialog. References the access-rights editor in the association dialog.</summary>
     private GXWireValueEditor? _objectEditor, _rightsEditor;
     /// <summary>Retains the edit state for which the current dialog was opened.</summary>
@@ -150,6 +158,7 @@
     /// <returns>The current table rows together with their total count.</returns>
     private ValueTask<ItemsProviderResult<ObjectRow>> Rows(GXItemsProviderRequest request)
     {
+        ResetStaleSelection();
         var rights = Rights;
         var rows = Objects.Cast<GXStructure>().Select((descriptor, index) =>
         {
@@ -165,9 +174,43 @@
     /// <inheritdoc />
     protected override void OnParametersSet()
     {
+        ResetStaleSelection();
         if (_openedEdit is not null && !ReferenceEquals(Edit, _openedEdit))
         {
             CancelEdit();
+        }
+    }
+    /// <summary>Clears selection when the target or association list changes.</summary>
+    private void ResetStaleSelection()
+    {
+        var objects = GXDLMSObjectEditState.Format(Objects);
+        var rights = GXDLMSObjectEditState.Format(Rights);
+        if (!ReferenceEquals(Edit, _selectionEdit) || !ReferenceEquals(Edit.Target, _selectionTarget)
+            || objects != _selectionObjects || rights != _selectionRights)
+        {
+            _active = null;
+        }
+        _selectionEdit = Edit;
+        _selectionTarget = Edit.Target;
+        _selectionObjects = objects;
+        _selectionRights = rights;
+    }
+    /// <summary>Opens the selected association entry from the table menu.</summary>
+    private void EditSelected()
+    {
+        ResetStaleSelection();
+        if (_active is not null)
+        {
+            BeginEdit(_active);
+        }
+    }
+    /// <summary>Confirms removal of the selected association entry from the table menu.</summary>
+    private void RemoveSelected()
+    {
+        ResetStaleSelection();
+        if (_active is not null)
+        {
+            BeginRemove(_active);
         }
     }
     /// <summary>Copies the selected association entry into the dialog draft.</summary>
@@ -310,6 +353,7 @@
                 Edit.EditAttribute(3, rightsText);
             }
             CancelEdit();
+            ResetStaleSelection();
             if (_table is not null)
             {
                 await _table.RefreshDataAsync(false);

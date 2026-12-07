@@ -133,11 +133,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ack Rx Counter.
+        /// </summary>
+        internal static string AckRxCounter {
+            get {
+                return ResourceManager.GetString("AckRxCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ACK timeout (ms):.
         /// </summary>
         internal static string ACKTimeoutMsLabel {
             get {
                 return ResourceManager.GetString("ACKTimeoutMsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ack Tx Counter.
+        /// </summary>
+        internal static string AckTxCounter {
+            get {
+                return ResourceManager.GetString("AckTxCounter", resourceCulture);
             }
         }
         
@@ -268,6 +286,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ActiveDevices.
+        /// </summary>
+        internal static string ActiveDevices {
+            get {
+                return ResourceManager.GetString("ActiveDevices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Active key Index:.
         /// </summary>
         internal static string ActiveKeyIndexLabel {
@@ -300,6 +327,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Actor0255 {
             get {
                 return ResourceManager.GetString("Actor0255", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adaptive Data Rate Mode.
+        /// </summary>
+        internal static string AdaptiveDataRateMode {
+            get {
+                return ResourceManager.GetString("AdaptiveDataRateMode", resourceCulture);
             }
         }
         
@@ -538,6 +574,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to AdjustmentMethod.
+        /// </summary>
+        internal static string AdjustmentMethod {
+            get {
+                return ResourceManager.GetString("AdjustmentMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Adjustments.
         /// </summary>
         internal static string Adjustments {
@@ -552,6 +597,168 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string AdjustTo {
             get {
                 return ResourceManager.GetString("AdjustTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Blacklist Table.
+        /// </summary>
+        internal static string AdpBlacklistTable {
+            get {
+                return ResourceManager.GetString("AdpBlacklistTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Cluster Min Lqi Rf.
+        /// </summary>
+        internal static string AdpClusterMinLqiRf {
+            get {
+                return ResourceManager.GetString("AdpClusterMinLqiRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Cluster Trickle IRf.
+        /// </summary>
+        internal static string AdpClusterTrickleIRf {
+            get {
+                return ResourceManager.GetString("AdpClusterTrickleIRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Cluster Trickle KRf.
+        /// </summary>
+        internal static string AdpClusterTrickleKRf {
+            get {
+                return ResourceManager.GetString("AdpClusterTrickleKRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Delay High Lqi Rf.
+        /// </summary>
+        internal static string AdpDelayHighLqiRf {
+            get {
+                return ResourceManager.GetString("AdpDelayHighLqiRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Delay Low Lqi Rf.
+        /// </summary>
+        internal static string AdpDelayLowLqiRf {
+            get {
+                return ResourceManager.GetString("AdpDelayLowLqiRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp High Lqi Value Rf.
+        /// </summary>
+        internal static string AdpHighLqiValueRf {
+            get {
+                return ResourceManager.GetString("AdpHighLqiValueRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Last Gasp.
+        /// </summary>
+        internal static string AdpLastGasp {
+            get {
+                return ResourceManager.GetString("AdpLastGasp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Low Lqi Value Rf.
+        /// </summary>
+        internal static string AdpLowLqiValueRf {
+            get {
+                return ResourceManager.GetString("AdpLowLqiValueRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Probing Interval.
+        /// </summary>
+        internal static string AdpProbingInterval {
+            get {
+                return ResourceManager.GetString("AdpProbingInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Routing Configuration Rf.
+        /// </summary>
+        internal static string AdpRoutingConfigurationRf {
+            get {
+                return ResourceManager.GetString("AdpRoutingConfigurationRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Routing Table.
+        /// </summary>
+        internal static string AdpRoutingTable {
+            get {
+                return ResourceManager.GetString("AdpRoutingTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Rreq Jitter High Lqi Rf.
+        /// </summary>
+        internal static string AdpRreqJitterHighLqiRf {
+            get {
+                return ResourceManager.GetString("AdpRreqJitterHighLqiRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Rreq Jitter Low Lqi Rf.
+        /// </summary>
+        internal static string AdpRreqJitterLowLqiRf {
+            get {
+                return ResourceManager.GetString("AdpRreqJitterLowLqiRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Trickle Lqi Threshold High Rf.
+        /// </summary>
+        internal static string AdpTrickleLqiThresholdHighRf {
+            get {
+                return ResourceManager.GetString("AdpTrickleLqiThresholdHighRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Trickle Lqi Threshold Low Rf.
+        /// </summary>
+        internal static string AdpTrickleLqiThresholdLowRf {
+            get {
+                return ResourceManager.GetString("AdpTrickleLqiThresholdLowRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Use Backup Media.
+        /// </summary>
+        internal static string AdpUseBackupMedia {
+            get {
+                return ResourceManager.GetString("AdpUseBackupMedia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adp Weak Lqi Value Rf.
+        /// </summary>
+        internal static string AdpWeakLqiValueRf {
+            get {
+                return ResourceManager.GetString("AdpWeakLqiValueRf", resourceCulture);
             }
         }
         
@@ -727,11 +934,38 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Application version.
+        /// </summary>
+        internal static string ApplicationVersion {
+            get {
+                return ResourceManager.GetString("ApplicationVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Apply enable / disable.
         /// </summary>
         internal static string ApplyEnableDisable {
             get {
                 return ResourceManager.GetString("ApplyEnableDisable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ApsInterframeDelay.
+        /// </summary>
+        internal static string ApsInterframeDelay {
+            get {
+                return ResourceManager.GetString("ApsInterframeDelay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ApsMaxWindowSize.
+        /// </summary>
+        internal static string ApsMaxWindowSize {
+            get {
+                return ResourceManager.GetString("ApsMaxWindowSize", resourceCulture);
             }
         }
         
@@ -849,6 +1083,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string AssociationStatusLabel {
             get {
                 return ResourceManager.GetString("AssociationStatusLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AttestationToken.
+        /// </summary>
+        internal static string AttestationToken {
+            get {
+                return ResourceManager.GetString("AttestationToken", resourceCulture);
             }
         }
         
@@ -1105,6 +1348,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Average LQI.
+        /// </summary>
+        internal static string AverageLqi {
+            get {
+                return ResourceManager.GetString("AverageLqi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Average RSSI.
+        /// </summary>
+        internal static string AverageRssi {
+            get {
+                return ResourceManager.GetString("AverageRssi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Backlog Overflows.
+        /// </summary>
+        internal static string BacklogOverflows {
+            get {
+                return ResourceManager.GetString("BacklogOverflows", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to BackupPan.
+        /// </summary>
+        internal static string BackupPan {
+            get {
+                return ResourceManager.GetString("BackupPan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Bad CRCs:.
         /// </summary>
         internal static string BadCRCsLabel {
@@ -1245,6 +1524,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Blacklist {
             get {
                 return ResourceManager.GetString("Blacklist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Blacklisted neighbour address.
+        /// </summary>
+        internal static string BlacklistedNeighbourAddress {
+            get {
+                return ResourceManager.GetString("BlacklistedNeighbourAddress", resourceCulture);
             }
         }
         
@@ -1519,6 +1807,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cause.
+        /// </summary>
+        internal static string Cause {
+            get {
+                return ResourceManager.GetString("Cause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cell ID:.
         /// </summary>
         internal static string CellIDLabel {
@@ -1542,6 +1839,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string CenelecLegacyLabel {
             get {
                 return ResourceManager.GetString("CenelecLegacyLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Certificate entity.
+        /// </summary>
+        internal static string CertificateEntity {
+            get {
+                return ResourceManager.GetString("CertificateEntity", resourceCulture);
             }
         }
         
@@ -1591,6 +1897,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Change Class.
+        /// </summary>
+        internal static string ChangeClass {
+            get {
+                return ResourceManager.GetString("ChangeClass", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Changed Parameter.
         /// </summary>
         internal static string ChangedParameter {
@@ -1600,11 +1915,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Change Region.
+        /// </summary>
+        internal static string ChangeRegion {
+            get {
+                return ResourceManager.GetString("ChangeRegion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Changing the base name also requires permission to update access rights..
         /// </summary>
         internal static string ChangingTheBaseNameAlsoRequiresPermissionToUpdateAccessRights {
             get {
                 return ResourceManager.GetString("ChangingTheBaseNameAlsoRequiresPermissionToUpdateAccessRights", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Channel Function.
+        /// </summary>
+        internal static string ChannelFunction {
+            get {
+                return ResourceManager.GetString("ChannelFunction", resourceCulture);
             }
         }
         
@@ -1623,6 +1956,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string ChannelLabel {
             get {
                 return ResourceManager.GetString("ChannelLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ChannelMask.
+        /// </summary>
+        internal static string ChannelMask {
+            get {
+                return ResourceManager.GetString("ChannelMask", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Channel Plan.
+        /// </summary>
+        internal static string ChannelPlan {
+            get {
+                return ResourceManager.GetString("ChannelPlan", resourceCulture);
             }
         }
         
@@ -1762,6 +2113,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Class.
+        /// </summary>
+        internal static string Class {
+            get {
+                return ResourceManager.GetString("Class", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Class ID.
         /// </summary>
         internal static string ClassID {
@@ -1843,6 +2203,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Clock drift.
+        /// </summary>
+        internal static string ClockDrift {
+            get {
+                return ResourceManager.GetString("ClockDrift", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Clock Object.
         /// </summary>
         internal static string ClockObject {
@@ -1857,6 +2226,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Close {
             get {
                 return ResourceManager.GetString("Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CloseTunnelTimeout.
+        /// </summary>
+        internal static string CloseTunnelTimeout {
+            get {
+                return ResourceManager.GetString("CloseTunnelTimeout", resourceCulture);
             }
         }
         
@@ -1924,6 +2302,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Commodity.
+        /// </summary>
+        internal static string Commodity {
+            get {
+                return ResourceManager.GetString("Commodity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Commodity Reference Type.
         /// </summary>
         internal static string CommodityReferenceType {
@@ -1938,6 +2325,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string CommodityScale {
             get {
                 return ResourceManager.GetString("CommodityScale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Com Module State.
+        /// </summary>
+        internal static string ComModuleState {
+            get {
+                return ResourceManager.GetString("ComModuleState", resourceCulture);
             }
         }
         
@@ -1983,6 +2379,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Compression {
             get {
                 return ResourceManager.GetString("Compression", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compression/decompression action.
+        /// </summary>
+        internal static string CompressionDecompressionAction {
+            get {
+                return ResourceManager.GetString("CompressionDecompressionAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compression Decompression Rules.
+        /// </summary>
+        internal static string CompressionDecompressionRules {
+            get {
+                return ResourceManager.GetString("CompressionDecompressionRules", resourceCulture);
             }
         }
         
@@ -2073,6 +2487,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string ContextLength {
             get {
                 return ResourceManager.GetString("ContextLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Control Message K.
+        /// </summary>
+        internal static string ControlMessageK {
+            get {
+                return ResourceManager.GetString("ControlMessageK", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Control Message Maximum Interval.
+        /// </summary>
+        internal static string ControlMessageMaximumInterval {
+            get {
+                return ResourceManager.GetString("ControlMessageMaximumInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Control Message Minimum Interval.
+        /// </summary>
+        internal static string ControlMessageMinimumInterval {
+            get {
+                return ResourceManager.GetString("ControlMessageMinimumInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Control Message Timer Expirations.
+        /// </summary>
+        internal static string ControlMessageTimerExpirations {
+            get {
+                return ResourceManager.GetString("ControlMessageTimerExpirations", resourceCulture);
             }
         }
         
@@ -2203,6 +2653,33 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Coverage enhancement.
+        /// </summary>
+        internal static string CoverageEnhancement {
+            get {
+                return ResourceManager.GetString("CoverageEnhancement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cpas Address.
+        /// </summary>
+        internal static string CpasAddress {
+            get {
+                return ResourceManager.GetString("CpasAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cpas Ether Type.
+        /// </summary>
+        internal static string CpasEtherType {
+            get {
+                return ResourceManager.GetString("CpasEtherType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to CRC Failed Count:.
         /// </summary>
         internal static string CRCFailedCountLabel {
@@ -2235,6 +2712,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string CRCOKFramesCounterLabel {
             get {
                 return ResourceManager.GetString("CRCOKFramesCounterLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CreatePan.
+        /// </summary>
+        internal static string CreatePan {
+            get {
+                return ResourceManager.GetString("CreatePan", resourceCulture);
             }
         }
         
@@ -2482,6 +2968,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Datagram tag length.
+        /// </summary>
+        internal static string DatagramTagLength {
+            get {
+                return ResourceManager.GetString("DatagramTagLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Data header type:.
         /// </summary>
         internal static string DataHeaderTypeLabel {
@@ -2541,6 +3036,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string DataLinkLayerLabel {
             get {
                 return ResourceManager.GetString("DataLinkLayerLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data Message K.
+        /// </summary>
+        internal static string DataMessageK {
+            get {
+                return ResourceManager.GetString("DataMessageK", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data Message Maximum Interval.
+        /// </summary>
+        internal static string DataMessageMaximumInterval {
+            get {
+                return ResourceManager.GetString("DataMessageMaximumInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data Message Minimum Interval.
+        /// </summary>
+        internal static string DataMessageMinimumInterval {
+            get {
+                return ResourceManager.GetString("DataMessageMinimumInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data Message Timer Expirations.
+        /// </summary>
+        internal static string DataMessageTimerExpirations {
+            get {
+                return ResourceManager.GetString("DataMessageTimerExpirations", resourceCulture);
             }
         }
         
@@ -2689,6 +3220,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Decoder reference number.
+        /// </summary>
+        internal static string DecoderReferenceNumber {
+            get {
+                return ResourceManager.GetString("DecoderReferenceNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Dedicated key:.
         /// </summary>
         internal static string DedicatedKeyLabel {
@@ -2712,6 +3252,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string DefaultCoordRouteEnabled {
             get {
                 return ResourceManager.GetString("DefaultCoordRouteEnabled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default Dio Interval Doublings.
+        /// </summary>
+        internal static string DefaultDioIntervalDoublings {
+            get {
+                return ResourceManager.GetString("DefaultDioIntervalDoublings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default Dio Interval Minimum.
+        /// </summary>
+        internal static string DefaultDioIntervalMinimum {
+            get {
+                return ResourceManager.GetString("DefaultDioIntervalMinimum", resourceCulture);
             }
         }
         
@@ -2757,6 +3315,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Delay {
             get {
                 return ResourceManager.GetString("Delay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delay after transmission.
+        /// </summary>
+        internal static string DelayAfterTransmission {
+            get {
+                return ResourceManager.GetString("DelayAfterTransmission", resourceCulture);
             }
         }
         
@@ -2959,6 +3526,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Device Operation.
+        /// </summary>
+        internal static string DeviceOperation {
+            get {
+                return ResourceManager.GetString("DeviceOperation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Device rank.
+        /// </summary>
+        internal static string DeviceRank {
+            get {
+                return ResourceManager.GetString("DeviceRank", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Devices.
         /// </summary>
         internal static string Devices {
@@ -2991,6 +3576,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string DID {
             get {
                 return ResourceManager.GetString("DID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Direction indicator.
+        /// </summary>
+        internal static string DirectionIndicator {
+            get {
+                return ResourceManager.GetString("DirectionIndicator", resourceCulture);
             }
         }
         
@@ -3031,6 +3625,33 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Disconnect From Network.
+        /// </summary>
+        internal static string DisconnectFromNetwork {
+            get {
+                return ResourceManager.GetString("DisconnectFromNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discovery Maximum Interval.
+        /// </summary>
+        internal static string DiscoveryMaximumInterval {
+            get {
+                return ResourceManager.GetString("DiscoveryMaximumInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discovery Minimum Interval.
+        /// </summary>
+        internal static string DiscoveryMinimumInterval {
+            get {
+                return ResourceManager.GetString("DiscoveryMinimumInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to DLMS UA:.
         /// </summary>
         internal static string DLMSUALabel {
@@ -3045,6 +3666,78 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string DLMSVersionNumberLabel {
             get {
                 return ResourceManager.GetString("DLMSVersionNumberLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodag Destination Advertisement Trigger Sequence Number.
+        /// </summary>
+        internal static string DodagDestinationAdvertisementTriggerSequenceNumber {
+            get {
+                return ResourceManager.GetString("DodagDestinationAdvertisementTriggerSequenceNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodag Id.
+        /// </summary>
+        internal static string DodagId {
+            get {
+                return ResourceManager.GetString("DodagId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodag Preference.
+        /// </summary>
+        internal static string DodagPreference {
+            get {
+                return ResourceManager.GetString("DodagPreference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodag Rank.
+        /// </summary>
+        internal static string DodagRank {
+            get {
+                return ResourceManager.GetString("DodagRank", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodag Version Number.
+        /// </summary>
+        internal static string DodagVersionNumber {
+            get {
+                return ResourceManager.GetString("DodagVersionNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Domain Id.
+        /// </summary>
+        internal static string DomainId {
+            get {
+                return ResourceManager.GetString("DomainId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downlink data rate.
+        /// </summary>
+        internal static string DownlinkDataRate {
+            get {
+                return ResourceManager.GetString("DownlinkDataRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downlink frequency.
+        /// </summary>
+        internal static string DownlinkFrequency {
+            get {
+                return ResourceManager.GetString("DownlinkFrequency", resourceCulture);
             }
         }
         
@@ -3121,6 +3814,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Duty cycle.
+        /// </summary>
+        internal static string DutyCycle {
+            get {
+                return ResourceManager.GetString("DutyCycle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Each access-right index may appear only once..
         /// </summary>
         internal static string EachAccessRightIndexMayAppearOnlyOnce {
@@ -3166,6 +3868,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit value type.
+        /// </summary>
+        internal static string EditValueType {
+            get {
+                return ResourceManager.GetString("EditValueType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Elements.
         /// </summary>
         internal static string Elements {
@@ -3202,11 +3913,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to EnableDisableJoining.
+        /// </summary>
+        internal static string EnableDisableJoining {
+            get {
+                return ResourceManager.GetString("EnableDisableJoining", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enabled:.
         /// </summary>
         internal static string EnabledLabel {
             get {
                 return ResourceManager.GetString("EnabledLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Encryption algorithm.
+        /// </summary>
+        internal static string EncryptionAlgorithm {
+            get {
+                return ResourceManager.GetString("EncryptionAlgorithm", resourceCulture);
             }
         }
         
@@ -3238,11 +3967,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Encryption Mode.
+        /// </summary>
+        internal static string EncryptionMode {
+            get {
+                return ResourceManager.GetString("EncryptionMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to End.
         /// </summary>
         internal static string End {
             get {
                 return ResourceManager.GetString("End", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End channel number.
+        /// </summary>
+        internal static string EndChannelNumber {
+            get {
+                return ResourceManager.GetString("EndChannelNumber", resourceCulture);
             }
         }
         
@@ -3643,11 +4390,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ETX to parent.
+        /// </summary>
+        internal static string EtxToParent {
+            get {
+                return ResourceManager.GetString("EtxToParent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to EUI.
         /// </summary>
         internal static string EUI {
             get {
                 return ResourceManager.GetString("EUI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Excluded Channels.
+        /// </summary>
+        internal static string ExcludedChannels {
+            get {
+                return ResourceManager.GetString("ExcludedChannels", resourceCulture);
             }
         }
         
@@ -3724,6 +4489,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ExtendedPanId.
+        /// </summary>
+        internal static string ExtendedPanId {
+            get {
+                return ResourceManager.GetString("ExtendedPanId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Extended Register Object.
         /// </summary>
         internal static string ExtendedRegisterObject {
@@ -3769,6 +4543,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Field descriptors.
+        /// </summary>
+        internal static string FieldDescriptors {
+            get {
+                return ResourceManager.GetString("FieldDescriptors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Field ID.
+        /// </summary>
+        internal static string FieldId {
+            get {
+                return ResourceManager.GetString("FieldId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Field length.
+        /// </summary>
+        internal static string FieldLength {
+            get {
+                return ResourceManager.GetString("FieldLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Field position.
+        /// </summary>
+        internal static string FieldPosition {
+            get {
+                return ResourceManager.GetString("FieldPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Firmware Version:.
         /// </summary>
         internal static string FirmwareVersionLabel {
@@ -3796,11 +4606,74 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Forward LQI.
+        /// </summary>
+        internal static string ForwardLqi {
+            get {
+                return ResourceManager.GetString("ForwardLqi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forward TX power offset.
+        /// </summary>
+        internal static string ForwardTxPowerOffset {
+            get {
+                return ResourceManager.GetString("ForwardTxPowerOffset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fragmentation Reassembly Parameters.
+        /// </summary>
+        internal static string FragmentationReassemblyParameters {
+            get {
+                return ResourceManager.GetString("FragmentationReassemblyParameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compressed fragment number length.
+        /// </summary>
+        internal static string FragmentCompressedNumberLength {
+            get {
+                return ResourceManager.GetString("FragmentCompressedNumberLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fragments Rx Counter.
+        /// </summary>
+        internal static string FragmentsRxCounter {
+            get {
+                return ResourceManager.GetString("FragmentsRxCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fragments Tx Counter.
+        /// </summary>
+        internal static string FragmentsTxCounter {
+            get {
+                return ResourceManager.GetString("FragmentsTxCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Frame Counter:.
         /// </summary>
         internal static string FrameCounterLabel {
             get {
                 return ResourceManager.GetString("FrameCounterLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Frequency Invalid.
+        /// </summary>
+        internal static string FrequencyInvalid {
+            get {
+                return ResourceManager.GetString("FrequencyInvalid", resourceCulture);
             }
         }
         
@@ -3931,6 +4804,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to GenerateAttestationToken.
+        /// </summary>
+        internal static string GenerateAttestationToken {
+            get {
+                return ResourceManager.GetString("GenerateAttestationToken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Get multicast address count.
         /// </summary>
         internal static string GetMulticastAddressCount {
@@ -3985,6 +4867,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Grounded.
+        /// </summary>
+        internal static string Grounded {
+            get {
+                return ResourceManager.GetString("Grounded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Group.
         /// </summary>
         internal static string Group {
@@ -3999,6 +4890,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string GroupAddress {
             get {
                 return ResourceManager.GetString("GroupAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group E values.
+        /// </summary>
+        internal static string GroupEValues {
+            get {
+                return ResourceManager.GetString("GroupEValues", resourceCulture);
             }
         }
         
@@ -4026,6 +4926,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string GSMDiagnosticObject {
             get {
                 return ResourceManager.GetString("GSMDiagnosticObject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hardware version.
+        /// </summary>
+        internal static string HardwareVersion {
+            get {
+                return ResourceManager.GetString("HardwareVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hashed trust center link key.
+        /// </summary>
+        internal static string HashedTrustCenterLinkKey {
+            get {
+                return ResourceManager.GetString("HashedTrustCenterLinkKey", resourceCulture);
             }
         }
         
@@ -4179,6 +5097,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string IdentifyBySerialNumberAndIssuerLabel {
             get {
                 return ResourceManager.GetString("IdentifyBySerialNumberAndIssuerLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IdentifyDevice.
+        /// </summary>
+        internal static string IdentifyDevice {
+            get {
+                return ResourceManager.GetString("IdentifyDevice", resourceCulture);
             }
         }
         
@@ -4345,6 +5272,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Inactivity timer.
+        /// </summary>
+        internal static string InactivityTimer {
+            get {
+                return ResourceManager.GetString("InactivityTimer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Index.
         /// </summary>
         internal static string Index {
@@ -4359,6 +5295,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Indexes {
             get {
                 return ResourceManager.GetString("Indexes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incoming errors.
+        /// </summary>
+        internal static string InErrors {
+            get {
+                return ResourceManager.GetString("InErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In Frames Confirmed Counter.
+        /// </summary>
+        internal static string InFramesConfirmedCounter {
+            get {
+                return ResourceManager.GetString("InFramesConfirmedCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In Frames Unconfirmed Counter.
+        /// </summary>
+        internal static string InFramesUnconfirmedCounter {
+            get {
+                return ResourceManager.GetString("InFramesUnconfirmedCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Initial Encryption Key.
+        /// </summary>
+        internal static string InitialEncryptionKey {
+            get {
+                return ResourceManager.GetString("InitialEncryptionKey", resourceCulture);
             }
         }
         
@@ -4399,6 +5371,51 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to In Mac Answer Error Counter.
+        /// </summary>
+        internal static string InMacAnswerErrorCounter {
+            get {
+                return ResourceManager.GetString("InMacAnswerErrorCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In Mac Command Counter.
+        /// </summary>
+        internal static string InMacCommandCounter {
+            get {
+                return ResourceManager.GetString("InMacCommandCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In Mac Ignored Counter.
+        /// </summary>
+        internal static string InMacIgnoredCounter {
+            get {
+                return ResourceManager.GetString("InMacIgnoredCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incoming non-unicast packets.
+        /// </summary>
+        internal static string InNonUnicastPackets {
+            get {
+                return ResourceManager.GetString("InNonUnicastPackets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incoming octets.
+        /// </summary>
+        internal static string InOctets {
+            get {
+                return ResourceManager.GetString("InOctets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Insert day.
         /// </summary>
         internal static string InsertDay {
@@ -4435,6 +5452,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Interface Number.
+        /// </summary>
+        internal static string InterfaceNumber {
+            get {
+                return ResourceManager.GetString("InterfaceNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Interface Table.
+        /// </summary>
+        internal static string InterfaceTable {
+            get {
+                return ResourceManager.GetString("InterfaceTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Interleaved packet transmission.
+        /// </summary>
+        internal static string InterleavedPacketTransmission {
+            get {
+                return ResourceManager.GetString("InterleavedPacketTransmission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Internal Error Code.
+        /// </summary>
+        internal static string InternalErrorCode {
+            get {
+                return ResourceManager.GetString("InternalErrorCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Internal Timeout.
         /// </summary>
         internal static string InternalTimeout {
@@ -4467,6 +5520,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string IntervalTariff {
             get {
                 return ResourceManager.GetString("IntervalTariff", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incoming unicast packets.
+        /// </summary>
+        internal static string InUnicastPackets {
+            get {
+                return ResourceManager.GetString("InUnicastPackets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Incoming unknown protocols.
+        /// </summary>
+        internal static string InUnknownProtocols {
+            get {
+                return ResourceManager.GetString("InUnknownProtocols", resourceCulture);
             }
         }
         
@@ -4534,11 +5605,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ip Alive Time.
+        /// </summary>
+        internal static string IpAliveTime {
+            get {
+                return ResourceManager.GetString("IpAliveTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to IPCP Options:.
         /// </summary>
         internal static string IPCPOptionsLabel {
             get {
                 return ResourceManager.GetString("IPCPOptionsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ip Header Comp Type.
+        /// </summary>
+        internal static string IpHeaderCompType {
+            get {
+                return ResourceManager.GetString("IpHeaderCompType", resourceCulture);
             }
         }
         
@@ -4570,6 +5659,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Is router.
+        /// </summary>
+        internal static string IsRouter {
+            get {
+                return ResourceManager.GetString("IsRouter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Issuer.
         /// </summary>
         internal static string Issuer {
@@ -4584,6 +5682,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string IssuerDERHexLabel {
             get {
                 return ResourceManager.GetString("IssuerDERHexLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Issuer ID.
+        /// </summary>
+        internal static string IssuerId {
+            get {
+                return ResourceManager.GetString("IssuerId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Join State.
+        /// </summary>
+        internal static string JoinState {
+            get {
+                return ResourceManager.GetString("JoinState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Join Strategy.
+        /// </summary>
+        internal static string JoinStrategy {
+            get {
+                return ResourceManager.GetString("JoinStrategy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JoinTimeout.
+        /// </summary>
+        internal static string JoinTimeout {
+            get {
+                return ResourceManager.GetString("JoinTimeout", resourceCulture);
             }
         }
         
@@ -4606,6 +5740,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Supported key change tokens.
+        /// </summary>
+        internal static string KctSupported {
+            get {
+                return ResourceManager.GetString("KctSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kdc.
+        /// </summary>
+        internal static string Kdc {
+            get {
+                return ResourceManager.GetString("Kdc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to KEK (hex):.
         /// </summary>
         internal static string KEKHexLabel {
@@ -4620,6 +5772,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string KeyAgreementRequiresSecuritySuiteOneOrTwo {
             get {
                 return ResourceManager.GetString("KeyAgreementRequiresSecuritySuiteOneOrTwo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Key expiry number.
+        /// </summary>
+        internal static string KeyExpiryNumber {
+            get {
+                return ResourceManager.GetString("KeyExpiryNumber", resourceCulture);
             }
         }
         
@@ -4660,6 +5821,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Key revision number.
+        /// </summary>
+        internal static string KeyRevisionNumber {
+            get {
+                return ResourceManager.GetString("KeyRevisionNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Keys:.
         /// </summary>
         internal static string KeysLabel {
@@ -4683,6 +5853,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string KeyTransferAndAgreement {
             get {
                 return ResourceManager.GetString("KeyTransferAndAgreement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Key type.
+        /// </summary>
+        internal static string KeyType {
+            get {
+                return ResourceManager.GetString("KeyType", resourceCulture);
             }
         }
         
@@ -4768,6 +5947,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Last communication.
+        /// </summary>
+        internal static string LastCommunication {
+            get {
+                return ResourceManager.GetString("LastCommunication", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Last confirmation:.
         /// </summary>
         internal static string LastConfirmationLabel {
@@ -4786,6 +5974,33 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Late Ack.
+        /// </summary>
+        internal static string LateAck {
+            get {
+                return ResourceManager.GetString("LateAck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layer2Received.
+        /// </summary>
+        internal static string Layer2Received {
+            get {
+                return ResourceManager.GetString("Layer2Received", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layer3Received.
+        /// </summary>
+        internal static string Layer3Received {
+            get {
+                return ResourceManager.GetString("Layer3Received", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to LCP Options:.
         /// </summary>
         internal static string LCPOptionsLabel {
@@ -4800,6 +6015,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Length {
             get {
                 return ResourceManager.GetString("Length", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Length of waiting L-SDU.
+        /// </summary>
+        internal static string LengthOfWaitingLSdu {
+            get {
+                return ResourceManager.GetString("LengthOfWaitingLSdu", resourceCulture);
             }
         }
         
@@ -4827,6 +6051,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string LimiterObject {
             get {
                 return ResourceManager.GetString("LimiterObject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LinkKey.
+        /// </summary>
+        internal static string LinkKey {
+            get {
+                return ResourceManager.GetString("LinkKey", resourceCulture);
             }
         }
         
@@ -4984,6 +6217,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to LoginPassword.
+        /// </summary>
+        internal static string LoginPassword {
+            get {
+                return ResourceManager.GetString("LoginPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lost Messages.
+        /// </summary>
+        internal static string LostMessages {
+            get {
+                return ResourceManager.GetString("LostMessages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Low Credit Threshold:.
         /// </summary>
         internal static string LowCreditThresholdLabel {
@@ -5002,11 +6253,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Lpwan Reference.
+        /// </summary>
+        internal static string LpwanReference {
+            get {
+                return ResourceManager.GetString("LpwanReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to LQI.
         /// </summary>
         internal static string LQI {
             get {
                 return ResourceManager.GetString("LQI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to L-SAP selector.
+        /// </summary>
+        internal static string LSapSelector {
+            get {
+                return ResourceManager.GetString("LSapSelector", resourceCulture);
             }
         }
         
@@ -5034,6 +6303,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string LSIDLabel {
             get {
                 return ResourceManager.GetString("LSIDLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Adaptive Power High Bound Rf.
+        /// </summary>
+        internal static string MacAdaptivePowerHighBoundRf {
+            get {
+                return ResourceManager.GetString("MacAdaptivePowerHighBoundRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Adaptive Power Low Bound Rf.
+        /// </summary>
+        internal static string MacAdaptivePowerLowBoundRf {
+            get {
+                return ResourceManager.GetString("MacAdaptivePowerLowBoundRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Adaptive Power Step Rf.
+        /// </summary>
+        internal static string MacAdaptivePowerStepRf {
+            get {
+                return ResourceManager.GetString("MacAdaptivePowerStepRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Additional Channel Scan Time Rf.
+        /// </summary>
+        internal static string MacAdditionalChannelScanTimeRf {
+            get {
+                return ResourceManager.GetString("MacAdditionalChannelScanTimeRf", resourceCulture);
             }
         }
         
@@ -5074,6 +6379,168 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mac Beacon Randomization Window Length Rf.
+        /// </summary>
+        internal static string MacBeaconRandomizationWindowLengthRf {
+            get {
+                return ResourceManager.GetString("MacBeaconRandomizationWindowLengthRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Broadcast Interval Duration Rf.
+        /// </summary>
+        internal static string MacBroadcastIntervalDurationRf {
+            get {
+                return ResourceManager.GetString("MacBroadcastIntervalDurationRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Broadcast Slot Duration Rf.
+        /// </summary>
+        internal static string MacBroadcastSlotDurationRf {
+            get {
+                return ResourceManager.GetString("MacBroadcastSlotDurationRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Channel Number Rf.
+        /// </summary>
+        internal static string MacChannelNumberRf {
+            get {
+                return ResourceManager.GetString("MacChannelNumberRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Disable Phy Rf.
+        /// </summary>
+        internal static string MacDisablePhyRf {
+            get {
+                return ResourceManager.GetString("MacDisablePhyRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Duplicate Detection Ttl Rf.
+        /// </summary>
+        internal static string MacDuplicateDetectionTtlRf {
+            get {
+                return ResourceManager.GetString("MacDuplicateDetectionTtlRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Duplicate Frame Count Rf.
+        /// </summary>
+        internal static string MacDuplicateFrameCountRf {
+            get {
+                return ResourceManager.GetString("MacDuplicateFrameCountRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Duty Cycle Limit Rf.
+        /// </summary>
+        internal static string MacDutyCycleLimitRf {
+            get {
+                return ResourceManager.GetString("MacDutyCycleLimitRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Duty Cycle Period Rf.
+        /// </summary>
+        internal static string MacDutyCyclePeriodRf {
+            get {
+                return ResourceManager.GetString("MacDutyCyclePeriodRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Duty Cycle Threshold Rf.
+        /// </summary>
+        internal static string MacDutyCycleThresholdRf {
+            get {
+                return ResourceManager.GetString("MacDutyCycleThresholdRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Duty Cycle Usage Rf.
+        /// </summary>
+        internal static string MacDutyCycleUsageRf {
+            get {
+                return ResourceManager.GetString("MacDutyCycleUsageRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Extended Bitmap Rf.
+        /// </summary>
+        internal static string MacExtendedBitmapRf {
+            get {
+                return ResourceManager.GetString("MacExtendedBitmapRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Fcs Error Count Rf.
+        /// </summary>
+        internal static string MacFcsErrorCountRf {
+            get {
+                return ResourceManager.GetString("MacFcsErrorCountRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Fh Unicast Offset Rf.
+        /// </summary>
+        internal static string MacFhUnicastOffsetRf {
+            get {
+                return ResourceManager.GetString("MacFhUnicastOffsetRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Fh Unicast Schedule Address Rf.
+        /// </summary>
+        internal static string MacFhUnicastScheduleAddressRf {
+            get {
+                return ResourceManager.GetString("MacFhUnicastScheduleAddressRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Fh Unicast Slot Number Rf.
+        /// </summary>
+        internal static string MacFhUnicastSlotNumberRf {
+            get {
+                return ResourceManager.GetString("MacFhUnicastSlotNumberRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Frame Counter Rf.
+        /// </summary>
+        internal static string MacFrameCounterRf {
+            get {
+                return ResourceManager.GetString("MacFrameCounterRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Frequency Band Rf.
+        /// </summary>
+        internal static string MacFrequencyBandRf {
+            get {
+                return ResourceManager.GetString("MacFrequencyBandRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to MAC Group Address.
         /// </summary>
         internal static string MACGroupAddress {
@@ -5092,11 +6559,227 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mac Hopping Enabled Rf.
+        /// </summary>
+        internal static string MacHoppingEnabledRf {
+            get {
+                return ResourceManager.GetString("MacHoppingEnabledRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Initial Retry Time Rf.
+        /// </summary>
+        internal static string MacInitialRetryTimeRf {
+            get {
+                return ResourceManager.GetString("MacInitialRetryTimeRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Max Bcast Resync Wait Unit Rf.
+        /// </summary>
+        internal static string MacMaxBcastResyncWaitUnitRf {
+            get {
+                return ResourceManager.GetString("MacMaxBcastResyncWaitUnitRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Max Be Rf.
+        /// </summary>
+        internal static string MacMaxBeRf {
+            get {
+                return ResourceManager.GetString("MacMaxBeRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Max Cca Attempts Retries Rf.
+        /// </summary>
+        internal static string MacMaxCcaAttemptsRetriesRf {
+            get {
+                return ResourceManager.GetString("MacMaxCcaAttemptsRetriesRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Max Clock Drift Rf.
+        /// </summary>
+        internal static string MacMaxClockDriftRf {
+            get {
+                return ResourceManager.GetString("MacMaxClockDriftRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Max Csma Backoffs Rf.
+        /// </summary>
+        internal static string MacMaxCsmaBackoffsRf {
+            get {
+                return ResourceManager.GetString("MacMaxCsmaBackoffsRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Max Frame Retries Rf.
+        /// </summary>
+        internal static string MacMaxFrameRetriesRf {
+            get {
+                return ResourceManager.GetString("MacMaxFrameRetriesRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Maximum Retry Time Rf.
+        /// </summary>
+        internal static string MacMaximumRetryTimeRf {
+            get {
+                return ResourceManager.GetString("MacMaximumRetryTimeRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Min Be Rf.
+        /// </summary>
+        internal static string MacMinBeRf {
+            get {
+                return ResourceManager.GetString("MacMinBeRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Min Guard Time Rf.
+        /// </summary>
+        internal static string MacMinGuardTimeRf {
+            get {
+                return ResourceManager.GetString("MacMinGuardTimeRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Min Inter Tx Interval Rf.
+        /// </summary>
+        internal static string MacMinInterTxIntervalRf {
+            get {
+                return ResourceManager.GetString("MacMinInterTxIntervalRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Multiple Retry Count Rf.
+        /// </summary>
+        internal static string MacMultipleRetryCountRf {
+            get {
+                return ResourceManager.GetString("MacMultipleRetryCountRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Operating Mode Rf.
+        /// </summary>
+        internal static string MacOperatingModeRf {
+            get {
+                return ResourceManager.GetString("MacOperatingModeRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Pos Recent Entries Rf.
+        /// </summary>
+        internal static string MacPosRecentEntriesRf {
+            get {
+                return ResourceManager.GetString("MacPosRecentEntriesRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Pos Table Rf.
+        /// </summary>
+        internal static string MacPosTableRf {
+            get {
+                return ResourceManager.GetString("MacPosTableRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Retry Count Rf.
+        /// </summary>
+        internal static string MacRetryCountRf {
+            get {
+                return ResourceManager.GetString("MacRetryCountRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Rx Success Count Rf.
+        /// </summary>
+        internal static string MacRxSuccessCountRf {
+            get {
+                return ResourceManager.GetString("MacRxSuccessCountRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Security Failure Count Rf.
+        /// </summary>
+        internal static string MacSecurityFailureCountRf {
+            get {
+                return ResourceManager.GetString("MacSecurityFailureCountRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Transmit Atten Rf.
+        /// </summary>
+        internal static string MacTransmitAttenRf {
+            get {
+                return ResourceManager.GetString("MacTransmitAttenRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Tx Fail Count Rf.
+        /// </summary>
+        internal static string MacTxFailCountRf {
+            get {
+                return ResourceManager.GetString("MacTxFailCountRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Tx Success Count Rf.
+        /// </summary>
+        internal static string MacTxSuccessCountRf {
+            get {
+                return ResourceManager.GetString("MacTxSuccessCountRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mac Unicast Slot Duration Rf.
+        /// </summary>
+        internal static string MacUnicastSlotDurationRf {
+            get {
+                return ResourceManager.GetString("MacUnicastSlotDurationRf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Manufacturer ID:.
         /// </summary>
         internal static string ManufacturerIDLabel {
             get {
                 return ResourceManager.GetString("ManufacturerIDLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mapping table.
+        /// </summary>
+        internal static string MappingTable {
+            get {
+                return ResourceManager.GetString("MappingTable", resourceCulture);
             }
         }
         
@@ -5146,6 +6829,33 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Master Station Cpas Address.
+        /// </summary>
+        internal static string MasterStationCpasAddress {
+            get {
+                return ResourceManager.GetString("MasterStationCpasAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Master Station Id.
+        /// </summary>
+        internal static string MasterStationId {
+            get {
+                return ResourceManager.GetString("MasterStationId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Matching operator.
+        /// </summary>
+        internal static string MatchingOperator {
+            get {
+                return ResourceManager.GetString("MatchingOperator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Max  backoff:.
         /// </summary>
         internal static string MaxBackoffLabel {
@@ -5182,6 +6892,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Max Frame Length.
+        /// </summary>
+        internal static string MaxFrameLength {
+            get {
+                return ResourceManager.GetString("MaxFrameLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Max Frame Retries:.
         /// </summary>
         internal static string MaxFrameRetriesLabel {
@@ -5200,6 +6919,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Maximum ACK requests.
+        /// </summary>
+        internal static string MaximumAckRequests {
+            get {
+                return ResourceManager.GetString("MaximumAckRequests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Maximum Baudrate:.
         /// </summary>
         internal static string MaximumBaudrateLabel {
@@ -5209,11 +6937,47 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Maximum frame counter.
+        /// </summary>
+        internal static string MaximumFrameCounter {
+            get {
+                return ResourceManager.GetString("MaximumFrameCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MaximumIncomingTransferSize.
+        /// </summary>
+        internal static string MaximumIncomingTransferSize {
+            get {
+                return ResourceManager.GetString("MaximumIncomingTransferSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Maximum Length:.
         /// </summary>
         internal static string MaximumLengthLabel {
             get {
                 return ResourceManager.GetString("MaximumLengthLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MaximumOutgoingTransferSize.
+        /// </summary>
+        internal static string MaximumOutgoingTransferSize {
+            get {
+                return ResourceManager.GetString("MaximumOutgoingTransferSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum packet size.
+        /// </summary>
+        internal static string MaximumPacketSize {
+            get {
+                return ResourceManager.GetString("MaximumPacketSize", resourceCulture);
             }
         }
         
@@ -5245,6 +7009,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Maximum Transmit Eirp Setting.
+        /// </summary>
+        internal static string MaximumTransmitEirpSetting {
+            get {
+                return ResourceManager.GetString("MaximumTransmitEirpSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Max Join WaitT:.
         /// </summary>
         internal static string MaxJoinWaitTLabel {
@@ -5268,6 +7041,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string MaxLockoutTimeLabel {
             get {
                 return ResourceManager.GetString("MaxLockoutTimeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum LQI.
+        /// </summary>
+        internal static string MaxLqi {
+            get {
+                return ResourceManager.GetString("MaxLqi", resourceCulture);
             }
         }
         
@@ -5313,6 +7095,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string MaxReceivingGainLabel {
             get {
                 return ResourceManager.GetString("MaxReceivingGainLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum RSSI.
+        /// </summary>
+        internal static string MaxRssi {
+            get {
+                return ResourceManager.GetString("MaxRssi", resourceCulture);
             }
         }
         
@@ -5416,6 +7207,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mean Rssi Rx1.
+        /// </summary>
+        internal static string MeanRssiRx1 {
+            get {
+                return ResourceManager.GetString("MeanRssiRx1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mean Rssi Rx2.
+        /// </summary>
+        internal static string MeanRssiRx2 {
+            get {
+                return ResourceManager.GetString("MeanRssiRx2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mean Snr Rx1.
+        /// </summary>
+        internal static string MeanSnrRx1 {
+            get {
+                return ResourceManager.GetString("MeanSnrRx1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mean Snr Rx2.
+        /// </summary>
+        internal static string MeanSnrRx2 {
+            get {
+                return ResourceManager.GetString("MeanSnrRx2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mean Throughput:.
         /// </summary>
         internal static string MeanThroughputLabel {
@@ -5443,6 +7270,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Media type.
+        /// </summary>
+        internal static string MediaType {
+            get {
+                return ResourceManager.GetString("MediaType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Members.
         /// </summary>
         internal static string Members {
@@ -5466,6 +7302,33 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string MessagesCounter {
             get {
                 return ResourceManager.GetString("MessagesCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Messages Received.
+        /// </summary>
+        internal static string MessagesReceived {
+            get {
+                return ResourceManager.GetString("MessagesReceived", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Messages Validated.
+        /// </summary>
+        internal static string MessagesValidated {
+            get {
+                return ResourceManager.GetString("MessagesValidated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Meter primary account number.
+        /// </summary>
+        internal static string MeterPan {
+            get {
+                return ResourceManager.GetString("MeterPan", resourceCulture);
             }
         }
         
@@ -5587,6 +7450,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MetrologicalIdentification.
+        /// </summary>
+        internal static string MetrologicalIdentification {
+            get {
+                return ResourceManager.GetString("MetrologicalIdentification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Min  backoff:.
         /// </summary>
         internal static string MinBackoffLabel {
@@ -5632,11 +7504,38 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Minimum frame counter.
+        /// </summary>
+        internal static string MinimumFrameCounter {
+            get {
+                return ResourceManager.GetString("MinimumFrameCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Min:.
         /// </summary>
         internal static string MinLabel {
             get {
                 return ResourceManager.GetString("MinLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum LQI.
+        /// </summary>
+        internal static string MinLqi {
+            get {
+                return ResourceManager.GetString("MinLqi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum RSSI.
+        /// </summary>
+        internal static string MinRssi {
+            get {
+                return ResourceManager.GetString("MinRssi", resourceCulture);
             }
         }
         
@@ -5655,6 +7554,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Minute {
             get {
                 return ResourceManager.GetString("Minute", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mirror control.
+        /// </summary>
+        internal static string MirrorControl {
+            get {
+                return ResourceManager.GetString("MirrorControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missed Messages.
+        /// </summary>
+        internal static string MissedMessages {
+            get {
+                return ResourceManager.GetString("MissedMessages", resourceCulture);
             }
         }
         
@@ -5700,6 +7617,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string ModemProfileLabel {
             get {
                 return ResourceManager.GetString("ModemProfileLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Modem Versions.
+        /// </summary>
+        internal static string ModemVersions {
+            get {
+                return ResourceManager.GetString("ModemVersions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mode Of Operation.
+        /// </summary>
+        internal static string ModeOfOperation {
+            get {
+                return ResourceManager.GetString("ModeOfOperation", resourceCulture);
             }
         }
         
@@ -5803,6 +7738,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Multicast Parameters.
+        /// </summary>
+        internal static string MulticastParameters {
+            get {
+                return ResourceManager.GetString("MulticastParameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
         internal static string Name {
@@ -5839,6 +7783,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Neighbour ID.
+        /// </summary>
+        internal static string NeighbourId {
+            get {
+                return ResourceManager.GetString("NeighbourId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Neighbour table.
         /// </summary>
         internal static string NeighbourTable {
@@ -5848,11 +7801,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Neighbour Table Information.
+        /// </summary>
+        internal static string NeighbourTableInformation {
+            get {
+                return ResourceManager.GetString("NeighbourTableInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Neighbour table TTL:.
         /// </summary>
         internal static string NeighbourTableTTLLabel {
             get {
                 return ResourceManager.GetString("NeighbourTableTTLLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neighbour type.
+        /// </summary>
+        internal static string NeighbourType {
+            get {
+                return ResourceManager.GetString("NeighbourType", resourceCulture);
             }
         }
         
@@ -5875,6 +7846,33 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to NetworkKey.
+        /// </summary>
+        internal static string NetworkKey {
+            get {
+                return ResourceManager.GetString("NetworkKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Network Name.
+        /// </summary>
+        internal static string NetworkName {
+            get {
+                return ResourceManager.GetString("NetworkName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Network parameters.
+        /// </summary>
+        internal static string NetworkParameters {
+            get {
+                return ResourceManager.GetString("NetworkParameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to New high authentication secret (hex):.
         /// </summary>
         internal static string NewHighAuthenticationSecretHexLabel {
@@ -5889,6 +7887,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string NextCreditAvailableThresholdLabel {
             get {
                 return ResourceManager.GetString("NextCreditAvailableThresholdLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next hop address.
+        /// </summary>
+        internal static string NextHopAddress {
+            get {
+                return ResourceManager.GetString("NextHopAddress", resourceCulture);
             }
         }
         
@@ -5920,6 +7927,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Node Id.
+        /// </summary>
+        internal static string NodeId {
+            get {
+                return ResourceManager.GetString("NodeId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No devices loaded..
         /// </summary>
         internal static string NoDevicesLoaded {
@@ -5943,6 +7959,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string NoObjectsLoaded {
             get {
                 return ResourceManager.GetString("NoObjectsLoaded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Receive Buffer.
+        /// </summary>
+        internal static string NoReceiveBuffer {
+            get {
+                return ResourceManager.GetString("NoReceiveBuffer", resourceCulture);
             }
         }
         
@@ -5974,11 +7999,38 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Number of channels.
+        /// </summary>
+        internal static string NumberOfChannels {
+            get {
+                return ResourceManager.GetString("NumberOfChannels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Number of entries.
         /// </summary>
         internal static string NumberOfEntries {
             get {
                 return ResourceManager.GetString("NumberOfEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of failed transmissions.
+        /// </summary>
+        internal static string NumberOfFailedTransmissions {
+            get {
+                return ResourceManager.GetString("NumberOfFailedTransmissions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of hops.
+        /// </summary>
+        internal static string NumberOfHops {
+            get {
+                return ResourceManager.GetString("NumberOfHops", resourceCulture);
             }
         }
         
@@ -5992,11 +8044,56 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Number of ranges.
+        /// </summary>
+        internal static string NumberOfRanges {
+            get {
+                return ResourceManager.GetString("NumberOfRanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of receptions.
+        /// </summary>
+        internal static string NumberOfReceptions {
+            get {
+                return ResourceManager.GetString("NumberOfReceptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Number of retries:.
         /// </summary>
         internal static string NumberOfRetriesLabel {
             get {
                 return ResourceManager.GetString("NumberOfRetriesLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Samples after trigger.
+        /// </summary>
+        internal static string NumberOfSamplesAfterTrigger {
+            get {
+                return ResourceManager.GetString("NumberOfSamplesAfterTrigger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Samples before trigger.
+        /// </summary>
+        internal static string NumberOfSamplesBeforeTrigger {
+            get {
+                return ResourceManager.GetString("NumberOfSamplesBeforeTrigger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Number of successful transmissions.
+        /// </summary>
+        internal static string NumberOfSuccessfulTransmissions {
+            get {
+                return ResourceManager.GetString("NumberOfSuccessfulTransmissions", resourceCulture);
             }
         }
         
@@ -6082,11 +8179,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Offset.
+        /// </summary>
+        internal static string Offset {
+            get {
+                return ResourceManager.GetString("Offset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to OK.
         /// </summary>
         internal static string OK {
             get {
                 return ResourceManager.GetString("OK", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Operating class designator.
+        /// </summary>
+        internal static string OperatingClassDesignator {
+            get {
+                return ResourceManager.GetString("OperatingClassDesignator", resourceCulture);
             }
         }
         
@@ -6109,6 +8224,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Origin.
+        /// </summary>
+        internal static string Origin {
+            get {
+                return ResourceManager.GetString("Origin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Originator System Title.
         /// </summary>
         internal static string OriginatorSystemTitle {
@@ -6127,11 +8251,137 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Outgoing errors.
+        /// </summary>
+        internal static string OutErrors {
+            get {
+                return ResourceManager.GetString("OutErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Out Frames Confirmed Counter.
+        /// </summary>
+        internal static string OutFramesConfirmedCounter {
+            get {
+                return ResourceManager.GetString("OutFramesConfirmedCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Out Frames Unconfirmed Counter.
+        /// </summary>
+        internal static string OutFramesUnconfirmedCounter {
+            get {
+                return ResourceManager.GetString("OutFramesUnconfirmedCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outgoing non-unicast packets.
+        /// </summary>
+        internal static string OutNonUnicastPackets {
+            get {
+                return ResourceManager.GetString("OutNonUnicastPackets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outgoing octets.
+        /// </summary>
+        internal static string OutOctets {
+            get {
+                return ResourceManager.GetString("OutOctets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Output State:.
         /// </summary>
         internal static string OutputStateLabel {
             get {
                 return ResourceManager.GetString("OutputStateLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OutputType.
+        /// </summary>
+        internal static string OutputType {
+            get {
+                return ResourceManager.GetString("OutputType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outgoing queue length.
+        /// </summary>
+        internal static string OutQueueLength {
+            get {
+                return ResourceManager.GetString("OutQueueLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Outgoing unicast packets.
+        /// </summary>
+        internal static string OutUnicastPackets {
+            get {
+                return ResourceManager.GetString("OutUnicastPackets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packet Error Rate.
+        /// </summary>
+        internal static string PacketErrorRate {
+            get {
+                return ResourceManager.GetString("PacketErrorRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packets Rx Counter.
+        /// </summary>
+        internal static string PacketsRxCounter {
+            get {
+                return ResourceManager.GetString("PacketsRxCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Packets Tx Counter.
+        /// </summary>
+        internal static string PacketsTxCounter {
+            get {
+                return ResourceManager.GetString("PacketsTxCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Padding bits value.
+        /// </summary>
+        internal static string PaddingBitsValue {
+            get {
+                return ResourceManager.GetString("PaddingBitsValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layer 2 padding word size.
+        /// </summary>
+        internal static string PaddingLayer2WordSize {
+            get {
+                return ResourceManager.GetString("PaddingLayer2WordSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PAN check digit.
+        /// </summary>
+        internal static string PanCheckDigit {
+            get {
+                return ResourceManager.GetString("PanCheckDigit", resourceCulture);
             }
         }
         
@@ -6159,6 +8409,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Parameters {
             get {
                 return ResourceManager.GetString("Parameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parent Station Id.
+        /// </summary>
+        internal static string ParentStationId {
+            get {
+                return ResourceManager.GetString("ParentStationId", resourceCulture);
             }
         }
         
@@ -6271,6 +8530,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Physical address.
+        /// </summary>
+        internal static string PhysicalAddress {
+            get {
+                return ResourceManager.GetString("PhysicalAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Physical layer desynchronization:.
         /// </summary>
         internal static string PhysicalLayerDesynchronizationLabel {
@@ -6285,6 +8553,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string PINCodeLabel {
             get {
                 return ResourceManager.GetString("PINCodeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plc Signal Quality Status.
+        /// </summary>
+        internal static string PlcSignalQualityStatus {
+            get {
+                return ResourceManager.GetString("PlcSignalQualityStatus", resourceCulture);
             }
         }
         
@@ -6339,6 +8616,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string POSTable {
             get {
                 return ResourceManager.GetString("POSTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to POS validity time.
+        /// </summary>
+        internal static string PosValidTime {
+            get {
+                return ResourceManager.GetString("PosValidTime", resourceCulture);
             }
         }
         
@@ -6532,11 +8818,47 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Proactive Forwarding.
+        /// </summary>
+        internal static string ProactiveForwarding {
+            get {
+                return ResourceManager.GetString("ProactiveForwarding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Probing rate:.
         /// </summary>
         internal static string ProbingRateLabel {
             get {
                 return ResourceManager.GetString("ProbingRateLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ProcessedValue.
+        /// </summary>
+        internal static string ProcessedValue {
+            get {
+                return ResourceManager.GetString("ProcessedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ProcessedValueActions.
+        /// </summary>
+        internal static string ProcessedValueActions {
+            get {
+                return ResourceManager.GetString("ProcessedValueActions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ProcessedValueThresholds.
+        /// </summary>
+        internal static string ProcessedValueThresholds {
+            get {
+                return ResourceManager.GetString("ProcessedValueThresholds", resourceCulture);
             }
         }
         
@@ -6564,6 +8886,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string ProfileSelectionLabel {
             get {
                 return ResourceManager.GetString("ProfileSelectionLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Program Id.
+        /// </summary>
+        internal static string ProgramId {
+            get {
+                return ResourceManager.GetString("ProgramId", resourceCulture);
             }
         }
         
@@ -6599,8 +8930,7 @@ namespace Gurux.DLMS.UI.Components.Properties {
         /// </summary>
         internal static string ProtectedGetSetAndMethodMessagesAreUnavailableInGuruxDLMS9026092201TheObjectAPIDoesNotImplementTheseOperations {
             get {
-                return ResourceManager.GetString("ProtectedGetSetAndMethodMessagesAreUnavailableInGuruxDLMS9026092201TheObjectAPIDo" +
-                        "esNotImplementTheseOperations", resourceCulture);
+                return ResourceManager.GetString("ProtectedGetSetAndMethodMessagesAreUnavailableInGuruxDLMS9026092201TheObjectAPIDoesNotImplementTheseOperations", resourceCulture);
             }
         }
         
@@ -6650,6 +8980,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ProtocolAddress.
+        /// </summary>
+        internal static string ProtocolAddress {
+            get {
+                return ResourceManager.GetString("ProtocolAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ProtocolVersion.
+        /// </summary>
+        internal static string ProtocolVersion {
+            get {
+                return ResourceManager.GetString("ProtocolVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to PS Status:.
         /// </summary>
         internal static string PSStatusLabel {
@@ -6695,6 +9043,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to QRxlevMin.
+        /// </summary>
+        internal static string QRxlevMin {
+            get {
+                return ResourceManager.GetString("QRxlevMin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to QRxlevMinCE.
+        /// </summary>
+        internal static string QRxlevMinCE {
+            get {
+                return ResourceManager.GetString("QRxlevMinCE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to QRxLevMinCE1.
+        /// </summary>
+        internal static string QRxLevMinCE1 {
+            get {
+                return ResourceManager.GetString("QRxLevMinCE1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to QualificationDeclaration.
+        /// </summary>
+        internal static string QualificationDeclaration {
+            get {
+                return ResourceManager.GetString("QualificationDeclaration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Quality of service:.
         /// </summary>
         internal static string QualityOfServiceLabel {
@@ -6722,11 +9106,56 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ranges.
+        /// </summary>
+        internal static string Ranges {
+            get {
+                return ResourceManager.GetString("Ranges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to RA send period.
         /// </summary>
         internal static string RASendPeriod {
             get {
                 return ResourceManager.GetString("RASendPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RawValue.
+        /// </summary>
+        internal static string RawValue {
+            get {
+                return ResourceManager.GetString("RawValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RawValueActions.
+        /// </summary>
+        internal static string RawValueActions {
+            get {
+                return ResourceManager.GetString("RawValueActions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RawValueThresholds.
+        /// </summary>
+        internal static string RawValueThresholds {
+            get {
+                return ResourceManager.GetString("RawValueThresholds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RCS algorithm.
+        /// </summary>
+        internal static string RcsAlgorithm {
+            get {
+                return ResourceManager.GetString("RcsAlgorithm", resourceCulture);
             }
         }
         
@@ -6843,8 +9272,7 @@ namespace Gurux.DLMS.UI.Components.Properties {
         /// </summary>
         internal static string ReadStatusAfterTransferVerificationAndActivationResumeUsesTheMeterSBlockStatusOrFirstMissingBlockIndex {
             get {
-                return ResourceManager.GetString("ReadStatusAfterTransferVerificationAndActivationResumeUsesTheMeterSBlockStatusOrF" +
-                        "irstMissingBlockIndex", resourceCulture);
+                return ResourceManager.GetString("ReadStatusAfterTransferVerificationAndActivationResumeUsesTheMeterSBlockStatusOrFirstMissingBlockIndex", resourceCulture);
             }
         }
         
@@ -6881,6 +9309,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string ReceivedMessagesLabel {
             get {
                 return ResourceManager.GetString("ReceivedMessagesLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Received Message Status.
+        /// </summary>
+        internal static string ReceivedMessageStatus {
+            get {
+                return ResourceManager.GetString("ReceivedMessageStatus", resourceCulture);
             }
         }
         
@@ -6939,6 +9376,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Receive Tx Full.
+        /// </summary>
+        internal static string ReceiveTxFull {
+            get {
+                return ResourceManager.GetString("ReceiveTxFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Recipient System Title.
         /// </summary>
         internal static string RecipientSystemTitle {
@@ -6957,11 +9403,47 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reference table ID.
+        /// </summary>
+        internal static string ReferenceTableId {
+            get {
+                return ResourceManager.GetString("ReferenceTableId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reference table mapping.
+        /// </summary>
+        internal static string ReferenceTableMapping {
+            get {
+                return ResourceManager.GetString("ReferenceTableMapping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Refresh values.
         /// </summary>
         internal static string RefreshValues {
             get {
                 return ResourceManager.GetString("RefreshValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regional Parameters.
+        /// </summary>
+        internal static string RegionalParameters {
+            get {
+                return ResourceManager.GetString("RegionalParameters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regional parameters version.
+        /// </summary>
+        internal static string RegionalParametersVersion {
+            get {
+                return ResourceManager.GetString("RegionalParametersVersion", resourceCulture);
             }
         }
         
@@ -6980,6 +9462,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string RegisterAssignment {
             get {
                 return ResourceManager.GetString("RegisterAssignment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RegisterDevice.
+        /// </summary>
+        internal static string RegisterDevice {
+            get {
+                return ResourceManager.GetString("RegisterDevice", resourceCulture);
             }
         }
         
@@ -7011,11 +9502,56 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Regulatory Channel Exclusions.
+        /// </summary>
+        internal static string RegulatoryChannelExclusions {
+            get {
+                return ResourceManager.GetString("RegulatoryChannelExclusions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Regulatory domain identifier.
+        /// </summary>
+        internal static string RegulatoryDomainIdentifier {
+            get {
+                return ResourceManager.GetString("RegulatoryDomainIdentifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RejoinInterval.
+        /// </summary>
+        internal static string RejoinInterval {
+            get {
+                return ResourceManager.GetString("RejoinInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RejoinRetryInterval.
+        /// </summary>
+        internal static string RejoinRetryInterval {
+            get {
+                return ResourceManager.GetString("RejoinRetryInterval", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reliability:.
         /// </summary>
         internal static string ReliabilityLabel {
             get {
                 return ResourceManager.GetString("ReliabilityLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reliability mode.
+        /// </summary>
+        internal static string ReliabilityMode {
+            get {
+                return ResourceManager.GetString("ReliabilityMode", resourceCulture);
             }
         }
         
@@ -7070,6 +9606,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string RemoveMask {
             get {
                 return ResourceManager.GetString("RemoveMask", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RemoveMirror.
+        /// </summary>
+        internal static string RemoveMirror {
+            get {
+                return ResourceManager.GetString("RemoveMirror", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RemovePan.
+        /// </summary>
+        internal static string RemovePan {
+            get {
+                return ResourceManager.GetString("RemovePan", resourceCulture);
             }
         }
         
@@ -7151,6 +9705,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string RepetitionsLabel {
             get {
                 return ResourceManager.GetString("RepetitionsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reply Status List.
+        /// </summary>
+        internal static string ReplyStatusList {
+            get {
+                return ResourceManager.GetString("ReplyStatusList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reporting system list.
+        /// </summary>
+        internal static string ReportingSystemList {
+            get {
+                return ResourceManager.GetString("ReportingSystemList", resourceCulture);
             }
         }
         
@@ -7249,8 +9821,16 @@ namespace Gurux.DLMS.UI.Components.Properties {
         /// </summary>
         internal static string ResetIsUnavailableThisGuruxVersionExposesTheMethodNameButProvidesNoSupportedCommandAPI {
             get {
-                return ResourceManager.GetString("ResetIsUnavailableThisGuruxVersionExposesTheMethodNameButProvidesNoSupportedComma" +
-                        "ndAPI", resourceCulture);
+                return ResourceManager.GetString("ResetIsUnavailableThisGuruxVersionExposesTheMethodNameButProvidesNoSupportedCommandAPI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset Join State.
+        /// </summary>
+        internal static string ResetJoinState {
+            get {
+                return ResourceManager.GetString("ResetJoinState", resourceCulture);
             }
         }
         
@@ -7264,11 +9844,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reset will clear the profile buffer. Do you want to continue?.
+        /// </summary>
+        internal static string ResetProfileClearsBuffer {
+            get {
+                return ResourceManager.GetString("ResetProfileClearsBuffer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reset protection.
         /// </summary>
         internal static string ResetProtection {
             get {
                 return ResourceManager.GetString("ResetProtection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset will initialize the register value. Do you want to continue?.
+        /// </summary>
+        internal static string ResetRegisterInitializesValue {
+            get {
+                return ResourceManager.GetString("ResetRegisterInitializesValue", resourceCulture);
             }
         }
         
@@ -7296,6 +9894,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string ResponseTimeLabel {
             get {
                 return ResourceManager.GetString("ResponseTimeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RestorePan.
+        /// </summary>
+        internal static string RestorePan {
+            get {
+                return ResourceManager.GetString("RestorePan", resourceCulture);
             }
         }
         
@@ -7345,6 +9952,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Retransmission timer.
+        /// </summary>
+        internal static string RetransmissionTimer {
+            get {
+                return ResourceManager.GetString("RetransmissionTimer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Retransmitted messages:.
         /// </summary>
         internal static string RetransmittedMessagesLabel {
@@ -7359,6 +9975,33 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string RetrieveEntries {
             get {
                 return ResourceManager.GetString("RetrieveEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reverse LQI.
+        /// </summary>
+        internal static string ReverseLqi {
+            get {
+                return ResourceManager.GetString("ReverseLqi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reverse LQI validity time.
+        /// </summary>
+        internal static string ReverseLqiValidTime {
+            get {
+                return ResourceManager.GetString("ReverseLqiValidTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reverse TX power offset.
+        /// </summary>
+        internal static string ReverseTxPowerOffset {
+            get {
+                return ResourceManager.GetString("ReverseTxPowerOffset", resourceCulture);
             }
         }
         
@@ -7408,6 +10051,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Route cost.
+        /// </summary>
+        internal static string RouteCost {
+            get {
+                return ResourceManager.GetString("RouteCost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Route cost to coord:.
         /// </summary>
         internal static string RouteCostToCoordLabel {
@@ -7444,6 +10096,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Routing Method.
+        /// </summary>
+        internal static string RoutingMethod {
+            get {
+                return ResourceManager.GetString("RoutingMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rpl Instance Id.
+        /// </summary>
+        internal static string RplInstanceId {
+            get {
+                return ResourceManager.GetString("RplInstanceId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Rreq Rerr Wait.
         /// </summary>
         internal static string RreqRerrWait {
@@ -7476,6 +10146,60 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string RSRetryWaitTime {
             get {
                 return ResourceManager.GetString("RSRetryWaitTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RSSI.
+        /// </summary>
+        internal static string Rssi {
+            get {
+                return ResourceManager.GetString("Rssi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rts Cts.
+        /// </summary>
+        internal static string RtsCts {
+            get {
+                return ResourceManager.GetString("RtsCts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rule ID.
+        /// </summary>
+        internal static string RuleId {
+            get {
+                return ResourceManager.GetString("RuleId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rule ID length.
+        /// </summary>
+        internal static string RuleIdLength {
+            get {
+                return ResourceManager.GetString("RuleIdLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rule ID scheme.
+        /// </summary>
+        internal static string RuleIdScheme {
+            get {
+                return ResourceManager.GetString("RuleIdScheme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rule parameters.
+        /// </summary>
+        internal static string RuleParameters {
+            get {
+                return ResourceManager.GetString("RuleParameters", resourceCulture);
             }
         }
         
@@ -7579,6 +10303,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sampling rate.
+        /// </summary>
+        internal static string SamplingRate {
+            get {
+                return ResourceManager.GetString("SamplingRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SAP address.
         /// </summary>
         internal static string SAPAddress {
@@ -7669,6 +10402,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Scaler and unit.
+        /// </summary>
+        internal static string ScalerAndUnit {
+            get {
+                return ResourceManager.GetString("ScalerAndUnit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Scaler:.
         /// </summary>
         internal static string ScalerLabel {
@@ -7692,6 +10434,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string ScalerMustBeAPositivePowerOfTenForExample0011Or100 {
             get {
                 return ResourceManager.GetString("ScalerMustBeAPositivePowerOfTenForExample0011Or100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ScanAttempts.
+        /// </summary>
+        internal static string ScanAttempts {
+            get {
+                return ResourceManager.GetString("ScanAttempts", resourceCulture);
             }
         }
         
@@ -7813,6 +10564,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SealingMethod.
+        /// </summary>
+        internal static string SealingMethod {
+            get {
+                return ResourceManager.GetString("SealingMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search initiator threshold:.
         /// </summary>
         internal static string SearchInitiatorThresholdLabel {
@@ -7845,6 +10605,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string SecondaryDNSAddressLabel {
             get {
                 return ResourceManager.GetString("SecondaryDNSAddressLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Secondary Group Id.
+        /// </summary>
+        internal static string SecondaryGroupId {
+            get {
+                return ResourceManager.GetString("SecondaryGroupId", resourceCulture);
             }
         }
         
@@ -7917,6 +10686,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string SecuritySetupObject {
             get {
                 return ResourceManager.GetString("SecuritySetupObject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Seed Entry Lifetime.
+        /// </summary>
+        internal static string SeedEntryLifetime {
+            get {
+                return ResourceManager.GetString("SeedEntryLifetime", resourceCulture);
             }
         }
         
@@ -8056,6 +10834,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SenderAddress.
+        /// </summary>
+        internal static string SenderAddress {
+            get {
+                return ResourceManager.GetString("SenderAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sequence Number.
         /// </summary>
         internal static string SequenceNumber {
@@ -8088,6 +10875,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string ServerAddressLabel {
             get {
                 return ResourceManager.GetString("ServerAddressLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ServerPort.
+        /// </summary>
+        internal static string ServerPort {
+            get {
+                return ResourceManager.GetString("ServerPort", resourceCulture);
             }
         }
         
@@ -8272,11 +11068,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Signal level.
+        /// </summary>
+        internal static string SignalLevel {
+            get {
+                return ResourceManager.GetString("SignalLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Signal Quality:.
         /// </summary>
         internal static string SignalQualityLabel {
             get {
                 return ResourceManager.GetString("SignalQualityLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Signal-to-noise ratio.
+        /// </summary>
+        internal static string SignalToNoiseRatio {
+            get {
+                return ResourceManager.GetString("SignalToNoiseRatio", resourceCulture);
             }
         }
         
@@ -8317,6 +11131,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Slot number.
+        /// </summary>
+        internal static string SlotNumber {
+            get {
+                return ResourceManager.GetString("SlotNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SNA.
         /// </summary>
         internal static string SNA {
@@ -8340,6 +11163,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string SNR {
             get {
                 return ResourceManager.GetString("SNR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Software version.
+        /// </summary>
+        internal static string SoftwareVersion {
+            get {
+                return ResourceManager.GetString("SoftwareVersion", resourceCulture);
             }
         }
         
@@ -8443,11 +11275,38 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to StackProfile.
+        /// </summary>
+        internal static string StackProfile {
+            get {
+                return ResourceManager.GetString("StackProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stack version.
+        /// </summary>
+        internal static string StackVersion {
+            get {
+                return ResourceManager.GetString("StackVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start.
         /// </summary>
         internal static string Start {
             get {
                 return ResourceManager.GetString("Start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start channel number.
+        /// </summary>
+        internal static string StartChannelNumber {
+            get {
+                return ResourceManager.GetString("StartChannelNumber", resourceCulture);
             }
         }
         
@@ -8497,6 +11356,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to StartUpControl.
+        /// </summary>
+        internal static string StartUpControl {
+            get {
+                return ResourceManager.GetString("StartUpControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to State:.
         /// </summary>
         internal static string StateLabel {
@@ -8511,6 +11379,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Static {
             get {
                 return ResourceManager.GetString("Static", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Station Id.
+        /// </summary>
+        internal static string StationId {
+            get {
+                return ResourceManager.GetString("StationId", resourceCulture);
             }
         }
         
@@ -8542,11 +11419,29 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Status word.
+        /// </summary>
+        internal static string StatusWord {
+            get {
+                return ResourceManager.GetString("StatusWord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Steepness Factor:.
         /// </summary>
         internal static string SteepnessFactorLabel {
             get {
                 return ResourceManager.GetString("SteepnessFactorLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to STS certificate.
+        /// </summary>
+        internal static string StsCertificate {
+            get {
+                return ResourceManager.GetString("StsCertificate", resourceCulture);
             }
         }
         
@@ -8565,6 +11460,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string SubjectAltName {
             get {
                 return ResourceManager.GetString("SubjectAltName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Subnet Id.
+        /// </summary>
+        internal static string SubnetId {
+            get {
+                return ResourceManager.GetString("SubnetId", resourceCulture);
             }
         }
         
@@ -8610,6 +11514,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Sunday {
             get {
                 return ResourceManager.GetString("Sunday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Supply group code.
+        /// </summary>
+        internal static string SupplyGroupCode {
+            get {
+                return ResourceManager.GetString("SupplyGroupCode", resourceCulture);
             }
         }
         
@@ -8686,6 +11599,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to System Description.
+        /// </summary>
+        internal static string SystemDescription {
+            get {
+                return ResourceManager.GetString("SystemDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to System title (8 bytes, hex):.
         /// </summary>
         internal static string SystemTitle8BytesHexLabel {
@@ -8722,11 +11644,65 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to T3324.
+        /// </summary>
+        internal static string T3324 {
+            get {
+                return ResourceManager.GetString("T3324", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to T3402.
+        /// </summary>
+        internal static string T3402 {
+            get {
+                return ResourceManager.GetString("T3402", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to T3412.
+        /// </summary>
+        internal static string T3412 {
+            get {
+                return ResourceManager.GetString("T3412", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to T3412ext2.
+        /// </summary>
+        internal static string T3412ext2 {
+            get {
+                return ResourceManager.GetString("T3412ext2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to TAB(i).
         /// </summary>
         internal static string TABI {
             get {
                 return ResourceManager.GetString("TABI", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table cell definition.
+        /// </summary>
+        internal static string TableCellDefinition {
+            get {
+                return ResourceManager.GetString("TableCellDefinition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table cell values.
+        /// </summary>
+        internal static string TableCellValues {
+            get {
+                return ResourceManager.GetString("TableCellValues", resourceCulture);
             }
         }
         
@@ -8745,6 +11721,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Target {
             get {
                 return ResourceManager.GetString("Target", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Target value.
+        /// </summary>
+        internal static string TargetValue {
+            get {
+                return ResourceManager.GetString("TargetValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tariff index.
+        /// </summary>
+        internal static string TariffIndex {
+            get {
+                return ResourceManager.GetString("TariffIndex", resourceCulture);
             }
         }
         
@@ -8772,6 +11766,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string TCPUDPSetupObject {
             get {
                 return ResourceManager.GetString("TCPUDPSetupObject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TeDRX.
+        /// </summary>
+        internal static string TeDRX {
+            get {
+                return ResourceManager.GetString("TeDRX", resourceCulture);
             }
         }
         
@@ -8951,8 +11954,7 @@ namespace Gurux.DLMS.UI.Components.Properties {
         /// </summary>
         internal static string ThisMethodRequiresHighAuthenticationUseAttributeWriteOrSecuritySetupForOtherMechanisms {
             get {
-                return ResourceManager.GetString("ThisMethodRequiresHighAuthenticationUseAttributeWriteOrSecuritySetupForOtherMecha" +
-                        "nisms", resourceCulture);
+                return ResourceManager.GetString("ThisMethodRequiresHighAuthenticationUseAttributeWriteOrSecuritySetupForOtherMechanisms", resourceCulture);
             }
         }
         
@@ -9029,6 +12031,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to TimeBetweenScans.
+        /// </summary>
+        internal static string TimeBetweenScans {
+            get {
+                return ResourceManager.GetString("TimeBetweenScans", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Time:.
         /// </summary>
         internal static string TimeLabel {
@@ -9065,11 +12076,38 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Time since last join accept.
+        /// </summary>
+        internal static string TimeSinceLastJoinAccept {
+            get {
+                return ResourceManager.GetString("TimeSinceLastJoinAccept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time since last join request.
+        /// </summary>
+        internal static string TimeSinceLastJoinRequest {
+            get {
+                return ResourceManager.GetString("TimeSinceLastJoinRequest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Time Stamp.
         /// </summary>
         internal static string TimeStamp {
             get {
                 return ResourceManager.GetString("TimeStamp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time Unit.
+        /// </summary>
+        internal static string TimeUnit {
+            get {
+                return ResourceManager.GetString("TimeUnit", resourceCulture);
             }
         }
         
@@ -9097,6 +12135,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string TimeZoneLabel2 {
             get {
                 return ResourceManager.GetString("TimeZoneLabel2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timing accuracy.
+        /// </summary>
+        internal static string TimingAccuracy {
+            get {
+                return ResourceManager.GetString("TimingAccuracy", resourceCulture);
             }
         }
         
@@ -9133,6 +12180,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Token {
             get {
                 return ResourceManager.GetString("Token", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Token carrier type.
+        /// </summary>
+        internal static string TokenCarrierType {
+            get {
+                return ResourceManager.GetString("TokenCarrierType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Token carrier types.
+        /// </summary>
+        internal static string TokenCarrierTypes {
+            get {
+                return ResourceManager.GetString("TokenCarrierTypes", resourceCulture);
             }
         }
         
@@ -9227,6 +12292,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Total join request counter.
+        /// </summary>
+        internal static string TotalJoinRequestCounter {
+            get {
+                return ResourceManager.GetString("TotalJoinRequestCounter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TPTW.
+        /// </summary>
+        internal static string TPTW {
+            get {
+                return ResourceManager.GetString("TPTW", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Traffic class:.
         /// </summary>
         internal static string TrafficClassLabel {
@@ -9308,6 +12391,33 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transmission Errors.
+        /// </summary>
+        internal static string TransmissionErrors {
+            get {
+                return ResourceManager.GetString("TransmissionErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transmission failures.
+        /// </summary>
+        internal static string TransmissionFailures {
+            get {
+                return ResourceManager.GetString("TransmissionFailures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transmission Information.
+        /// </summary>
+        internal static string TransmissionInformation {
+            get {
+                return ResourceManager.GetString("TransmissionInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transmissions Counter:.
         /// </summary>
         internal static string TransmissionsCounterLabel {
@@ -9335,6 +12445,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transmission successes.
+        /// </summary>
+        internal static string TransmissionSuccesses {
+            get {
+                return ResourceManager.GetString("TransmissionSuccesses", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transmit.
         /// </summary>
         internal static string Transmit {
@@ -9349,6 +12468,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string TransmitAttenLabel {
             get {
                 return ResourceManager.GetString("TransmitAttenLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transmit No Data.
+        /// </summary>
+        internal static string TransmitNoData {
+            get {
+                return ResourceManager.GetString("TransmitNoData", resourceCulture);
             }
         }
         
@@ -9416,6 +12544,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transmit Tx Failure.
+        /// </summary>
+        internal static string TransmitTxFailure {
+            get {
+                return ResourceManager.GetString("TransmitTxFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transmit Tx Retries.
+        /// </summary>
+        internal static string TransmitTxRetries {
+            get {
+                return ResourceManager.GetString("TransmitTxRetries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Transport.
         /// </summary>
         internal static string Transport {
@@ -9430,6 +12576,42 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string TransportModeLabel {
             get {
                 return ResourceManager.GetString("TransportModeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger.
+        /// </summary>
+        internal static string Trigger {
+            get {
+                return ResourceManager.GetString("Trigger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger source.
+        /// </summary>
+        internal static string TriggerSource {
+            get {
+                return ResourceManager.GetString("TriggerSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger time.
+        /// </summary>
+        internal static string TriggerTime {
+            get {
+                return ResourceManager.GetString("TriggerTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to TrustCenterAddress.
+        /// </summary>
+        internal static string TrustCenterAddress {
+            get {
+                return ResourceManager.GetString("TrustCenterAddress", resourceCulture);
             }
         }
         
@@ -9650,6 +12832,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unique Node Id.
+        /// </summary>
+        internal static string UniqueNodeId {
+            get {
+                return ResourceManager.GetString("UniqueNodeId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Unit.
         /// </summary>
         internal static string Unit {
@@ -9691,6 +12882,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string UnitLabel {
             get {
                 return ResourceManager.GetString("UnitLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UnregisterAllDevices.
+        /// </summary>
+        internal static string UnregisterAllDevices {
+            get {
+                return ResourceManager.GetString("UnregisterAllDevices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UnregisterDevice.
+        /// </summary>
+        internal static string UnregisterDevice {
+            get {
+                return ResourceManager.GetString("UnregisterDevice", resourceCulture);
             }
         }
         
@@ -9749,6 +12958,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to UpdateLinkKey.
+        /// </summary>
+        internal static string UpdateLinkKey {
+            get {
+                return ResourceManager.GetString("UpdateLinkKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UpdateNetworkKey.
+        /// </summary>
+        internal static string UpdateNetworkKey {
+            get {
+                return ResourceManager.GetString("UpdateNetworkKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Update Total....
         /// </summary>
         internal static string UpdateTotal {
@@ -9781,6 +13008,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string UseDHCPLabel {
             get {
                 return ResourceManager.GetString("UseDHCPLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UseInsecureJoin.
+        /// </summary>
+        internal static string UseInsecureJoin {
+            get {
+                return ResourceManager.GetString("UseInsecureJoin", resourceCulture);
             }
         }
         
@@ -10010,6 +13246,24 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Waveform data.
+        /// </summary>
+        internal static string WaveformData {
+            get {
+                return ResourceManager.GetString("WaveformData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weak link count.
+        /// </summary>
+        internal static string WeakLinkCount {
+            get {
+                return ResourceManager.GetString("WeakLinkCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Weak Link:.
         /// </summary>
         internal static string WeakLinkLabel {
@@ -10096,6 +13350,15 @@ namespace Gurux.DLMS.UI.Components.Properties {
         internal static string Weightings {
             get {
                 return ResourceManager.GetString("Weightings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Window length.
+        /// </summary>
+        internal static string WindowLength {
+            get {
+                return ResourceManager.GetString("WindowLength", resourceCulture);
             }
         }
         
@@ -10226,27 +13489,20 @@ namespace Gurux.DLMS.UI.Components.Properties {
         }
         
         /// <summary>
-        ///   Looks up the profile reset buffer-clearing confirmation.
-        /// </summary>
-        internal static string ResetProfileClearsBuffer {
-            get {
-                return ResourceManager.GetString("ResetProfileClearsBuffer", resourceCulture);
-            }
-        }
-
-        /// <summary>Looks up the register reset value-initialization confirmation.</summary>
-        internal static string ResetRegisterInitializesValue {
-            get {
-                return ResourceManager.GetString("ResetRegisterInitializesValue", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to XML root does not match the COSEM data type..
         /// </summary>
         internal static string XMLRootDoesNotMatchTheCOSEMDataType {
             get {
                 return ResourceManager.GetString("XMLRootDoesNotMatchTheCOSEMDataType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Z.
+        /// </summary>
+        internal static string Z {
+            get {
+                return ResourceManager.GetString("Z", resourceCulture);
             }
         }
     }

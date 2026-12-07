@@ -1,0 +1,87 @@
+@*
+// --------------------------------------------------------------------------
+// Gurux Ltd
+//
+// Copyright (c) Gurux Ltd.
+//
+// This file is part of Gurux Device Framework.
+//
+// Commit: $Format:%H$
+// Date:   $Format:%cI$
+//
+// This software is available under either of the following licenses:
+//
+// 1. GNU General Public License, version 2 only (GPL-2.0-only).
+//    See the LICENSE file included with this distribution.
+//
+// 2. A commercial license granted by Gurux Ltd under a separate written
+//    agreement. Use under this option requires a valid commercial license
+//    and is governed by the terms of that agreement.
+//
+// If you have not obtained a commercial license from Gurux Ltd,
+// use of this software is governed by GPL-2.0-only.
+//
+// Commercial licensing: https://www.gurux.fi/
+//
+// SPDX-License-Identifier: GPL-2.0-only OR LicenseRef-Gurux-Commercial
+// --------------------------------------------------------------------------
+*@
+
+@* <summary>Displays and edits ZigBeeSasStartup attributes using COSEM wire types and dialog-based array editors.</summary> *@
+
+@namespace Gurux.DLMS.UI.Components.Objects
+@using Gurux.DLMS
+@using Gurux.DLMS.Objects
+@using Gurux.DLMS.Enums
+@using Gurux.DLMS.Objects.Enums
+@inherits GXDLMSObjectViewBase<GXDLMSZigBeeSasStartup>
+
+<section class="gx-network-view" @key="Target">
+    <GXObjectViewHeader Target="Target" Edit="Edit" Error="@ActionError" />
+    <fieldset class="gx-object-fields">
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 2)
+        {
+            <GXAttributeField Edit="Edit" Index="2" Label='@GXObjectEditorLabels.Text("ShortAddress")' Enabled="CanEditAttribute(2)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 3)
+        {
+            <GXAttributeField Edit="Edit" Index="3" Label='@GXObjectEditorLabels.Text("ExtendedPanId")' Enabled="CanEditAttribute(3)" InputKind="hex" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
+        {
+            <GXAttributeField Edit="Edit" Index="4" Label='@GXObjectEditorLabels.Text("PanId")' Enabled="CanEditAttribute(4)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 5)
+        {
+            <GXAttributeField Edit="Edit" Index="5" Label='@GXObjectEditorLabels.Text("ChannelMask")' Enabled="CanEditAttribute(5)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 6)
+        {
+            <GXAttributeField Edit="Edit" Index="6" Label='@GXObjectEditorLabels.Text("ProtocolVersion")' Enabled="CanEditAttribute(6)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 7)
+        {
+            <GXAttributeField Edit="Edit" Index="7" Label='@GXObjectEditorLabels.Text("StackProfile")' Enabled="CanEditAttribute(7)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 8)
+        {
+            <GXAttributeField Edit="Edit" Index="8" Label='@GXObjectEditorLabels.Text("StartUpControl")' Enabled="CanEditAttribute(8)"  />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 9)
+        {
+            <GXAttributeField Edit="Edit" Index="9" Label='@GXObjectEditorLabels.Text("TrustCenterAddress")' Enabled="CanEditAttribute(9)" InputKind="hex" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 10)
+        {
+            <GXAttributeField Edit="Edit" Index="10" Label='@GXObjectEditorLabels.Text("LinkKey")' Enabled="CanEditAttribute(10)" InputKind="hex" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 11)
+        {
+            <GXAttributeField Edit="Edit" Index="11" Label='@GXObjectEditorLabels.Text("NetworkKey")' Enabled="CanEditAttribute(11)" InputKind="hex" />
+        }
+        @if (((IGXDLMSBase)Target).GetAttributeCount() >= 12)
+        {
+            <GXAttributeField Edit="Edit" Index="12" Label='@GXObjectEditorLabels.Text("UseInsecureJoin")' Enabled="CanEditAttribute(12)"  />
+        }
+    </fieldset>
+</section>

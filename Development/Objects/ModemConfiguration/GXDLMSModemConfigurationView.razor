@@ -51,7 +51,7 @@
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 4)
     {
-        <GXAttributeField Edit="Edit" Index="4" Label="@Properties.Resources.ModemProfileLabel" Enabled="CanEditAttribute(4)" Columns='@(new[] { Properties.Resources.ModemProfileLabel })' CreateRow='@(() => Array.Empty<byte>())' />
+        <GXAttributeField Edit="Edit" Index="4" Label="@Properties.Resources.ModemProfileLabel" Enabled="CanEditAttribute(4)" Columns='@(new[] { Properties.Resources.ModemProfileLabel })' ColumnFormats='@(new[] { "ascii-or-hex" })' CreateRow='@(() => Array.Empty<byte>())' />
     }
 </div>
 </section>
