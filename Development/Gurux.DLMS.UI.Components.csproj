@@ -1,5 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Razor">
-
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
     <PropertyGroup>
         <Company>Gurux Ltd</Company>
         <Authors>Gurux Ltd</Authors>
@@ -29,17 +28,16 @@
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Gurux.DLMS" Version="9.0.2612.701" />
-        <PackageReference Include="Gurux.UI.Components" Version="4.0.2612.701" />
+        <PackageReference Include="Gurux.UI.Components" Version="4.0.2612.901" />
     </ItemGroup>
     <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-        <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.15" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.15" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.15" IsImplicitlyDefined="true" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.15" IsImplicitlyDefined="true" />
     </ItemGroup>
     <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
-        <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="11.0.0" IsImplicitlyDefined="true" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" IsImplicitlyDefined="true" />
     </ItemGroup>
-
     <ItemGroup>
         <Compile Update="Properties\Resources.Designer.cs">
             <DesignTime>True</DesignTime>
