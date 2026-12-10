@@ -410,7 +410,8 @@ public sealed class GXDLMSObjectEditState
         try
         {
             var original = GXDLMSAttributeCodec.Read(Target, index, useConfirmedWire);
-            var type = Target.GetDataType(index);
+            // Auto Answer declares an array, but encodes its two ring counts as a structure.
+            var type = Target is GXDLMSAutoAnswer && index == 6 ? DataType.Structure : Target.GetDataType(index);
             if (!allowTypeChange && (type is DataType.Array or DataType.CompactArray && value is not GXArray
                 || type == DataType.Structure && value is not GXStructure))
             {

@@ -388,6 +388,9 @@
   <data name="Sunday" xml:space="preserve">
     <value>Sunnuntai</value>
   </data>
+  <data name="EnterAHexadecimalProfileName" xml:space="preserve">
+    <value>Anna profiilin nimi heksamuodossa kokonaisina tavupareina. Nimi ei saa olla tyhjä.</value>
+  </data>
   <data name="EnterAnASCIIProfileName" xml:space="preserve">
     <value>Anna ASCII-profiilinimi.</value>
   </data>
@@ -4485,5 +4488,11 @@
   </data>
   <data name="MacUnicastSlotDurationRf" xml:space="preserve">
     <value>MAC RF — Unicast-aikavälin kesto</value>
+  </data>
+  <data name="NoLimit" xml:space="preserve">
+    <value>Ei rajoitusta.</value>
+  </data>
+  <data name="NoConnect" xml:space="preserve">
+    <value>Ei yhteyttä.</value>
   </data>
 </root>

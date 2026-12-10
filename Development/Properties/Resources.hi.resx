@@ -388,6 +388,9 @@
   <data name="Sunday" xml:space="preserve">
     <value>रविवार</value>
   </data>
+  <data name="EnterAHexadecimalProfileName" xml:space="preserve">
+    <value>पूर्ण बाइट जोड़ों में एक गैर-रिक्त हेक्साडेसिमल प्रोफ़ाइल नाम दर्ज करें.</value>
+  </data>
   <data name="EnterAnASCIIProfileName" xml:space="preserve">
     <value>ASCII प्रोफ़ाइल नाम दर्ज करें.</value>
   </data>
@@ -4485,5 +4488,11 @@
   </data>
   <data name="ResetProfileClearsBuffer" xml:space="preserve">
     <value>रीसेट करने से प्रोफ़ाइल बफ़र खाली हो जाएगा। क्या आप जारी रखना चाहते हैं?</value>
+  </data>
+  <data name="NoLimit" xml:space="preserve">
+    <value>कोई सीमा नहीं.</value>
+  </data>
+  <data name="NoConnect" xml:space="preserve">
+    <value>कोई कनेक्शन नहीं.</value>
   </data>
 </root>

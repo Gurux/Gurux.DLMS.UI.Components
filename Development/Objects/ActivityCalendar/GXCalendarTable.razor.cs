@@ -26,7 +26,6 @@
 // --------------------------------------------------------------------------
 
 using System.Globalization;
-using System.Text;
 using Gurux.DLMS.Objects;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web.Virtualization;
@@ -83,11 +82,11 @@ public partial class GXCalendarTable
     private int _selectedRow = -1;
     /// <summary>Gets the zero-based selected day action index, or -1 when no action is selected.</summary>
     public int SelectedAction { get; private set; } = -1;
-    /// <summary>Gets or sets the ASCII season or week profile name being edited.</summary>
+    /// <summary>Gets or sets the hexadecimal season or week profile name being edited.</summary>
     public string Name { get; set; } = string.Empty;
     /// <summary>Gets or sets the season start date and time in meter format.</summary>
     public string Start { get; set; } = string.Empty;
-    /// <summary>Gets or sets the week profile name referenced by the season being edited.</summary>
+    /// <summary>Gets or sets the hexadecimal week profile name referenced by the season being edited.</summary>
     public string WeekName { get; set; } = string.Empty;
     /// <summary>Gets or sets the seven day profile identifiers for Monday through Sunday.</summary>
     public string[] DayIds { get; set; } = Enumerable.Repeat(string.Empty, 7).ToArray();
@@ -198,12 +197,12 @@ public partial class GXCalendarTable
         if (Kind == 0)
         {
             var s = Seasons(c)[row];
-            return [Encoding.ASCII.GetString(s.Name ?? []), s.Start?.ToFormatMeterString(CultureInfo.InvariantCulture) ?? "", Encoding.ASCII.GetString(s.WeekName ?? [])];
+            return [GXDLMSTranslator.ToHex(s.Name ?? []), s.Start?.ToFormatMeterString(CultureInfo.InvariantCulture) ?? "", GXDLMSTranslator.ToHex(s.WeekName ?? [])];
         }
         if (Kind == 1)
         {
             var w = Weeks(c)[row];
-            return new[] { Encoding.ASCII.GetString(w.Name ?? []) }.Concat(WeekDays(w).Select(v => v.ToString(CultureInfo.InvariantCulture)));
+            return new[] { GXDLMSTranslator.ToHex(w.Name ?? []) }.Concat(WeekDays(w).Select(v => v.ToString(CultureInfo.InvariantCulture)));
         }
         var d = Days(c)[row];
         return [d.DayId.ToString(CultureInfo.InvariantCulture)];
@@ -275,10 +274,25 @@ public partial class GXCalendarTable
             }
         }
     }
-    /// <summary>Validates and encodes an ASCII calendar profile name.</summary>
+    /// <summary>Validates and decodes a hexadecimal calendar profile name.</summary>
     /// <param name="value">The input value to convert, format or stage.</param>
-    /// <returns>Validates and encodes an ASCII calendar profile name.</returns>
-    private static byte[] NameBytes(string value) => !string.IsNullOrEmpty(value) && value.All(c => c <= 127) ? Encoding.ASCII.GetBytes(value) : throw new FormatException(Properties.Resources.EnterAnASCIIProfileName);
+    /// <returns>The profile name bytes.</returns>
+    private static byte[] NameBytes(string value)
+    {
+        var hex = string.Concat(value.Where(c => !char.IsWhiteSpace(c)));
+        if (hex.Length == 0)
+        {
+            throw new FormatException(Properties.Resources.EnterAHexadecimalProfileName);
+        }
+        try
+        {
+            return Convert.FromHexString(hex);
+        }
+        catch (FormatException)
+        {
+            throw new FormatException(Properties.Resources.EnterAHexadecimalProfileName);
+        }
+    }
     /// <summary>Loads a profile into the edit dialog.</summary>
     /// <param name="row">The zero-based profile index.</param>
     public void LoadRow(int row)
@@ -295,14 +309,14 @@ public partial class GXCalendarTable
         if (Kind == 0)
         {
             var s = Seasons(c)[row];
-            Name = Encoding.ASCII.GetString(s.Name ?? []);
+            Name = GXDLMSTranslator.ToHex(s.Name ?? []);
             Start = s.Start?.ToFormatMeterString(CultureInfo.InvariantCulture) ?? string.Empty;
-            WeekName = Encoding.ASCII.GetString(s.WeekName ?? []);
+            WeekName = GXDLMSTranslator.ToHex(s.WeekName ?? []);
         }
         else if (Kind == 1)
         {
             var w = Weeks(c)[row];
-            Name = Encoding.ASCII.GetString(w.Name ?? []);
+            Name = GXDLMSTranslator.ToHex(w.Name ?? []);
             DayIds = WeekDays(w).Select(v => v.ToString(CultureInfo.InvariantCulture)).ToArray();
         }
         else

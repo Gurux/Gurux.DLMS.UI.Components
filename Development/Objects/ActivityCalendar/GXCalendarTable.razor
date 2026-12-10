@@ -81,13 +81,13 @@
             }
             else if (Kind == 0)
             {
-                <label class="calendar-dialog-field"><span>@Properties.Resources.Name</span><GXInputText @bind-Value="Name" disabled="@(!Enabled)" /></label>
+                <label class="calendar-dialog-field"><span>@Properties.Resources.Name (@Properties.Resources.Hexadecimal)</span><GXInputText @bind-Value="Name" disabled="@(!Enabled)" /></label>
                 <label class="calendar-dialog-field"><span>@Properties.Resources.Start</span><GXInputText @bind-Value="Start" disabled="@(!Enabled)" /></label>
-                <label class="calendar-dialog-field"><span>@Properties.Resources.WeekName</span><GXInputText @bind-Value="WeekName" disabled="@(!Enabled)" /></label>
+                <label class="calendar-dialog-field"><span>@Properties.Resources.WeekName (@Properties.Resources.Hexadecimal)</span><GXInputText @bind-Value="WeekName" disabled="@(!Enabled)" /></label>
             }
             else if (Kind == 1)
             {
-                <label class="calendar-dialog-field"><span>@Properties.Resources.Name</span><GXInputText @bind-Value="Name" disabled="@(!Enabled)" /></label>
+                <label class="calendar-dialog-field"><span>@Properties.Resources.Name (@Properties.Resources.Hexadecimal)</span><GXInputText @bind-Value="Name" disabled="@(!Enabled)" /></label>
                 @for (var d = 0; d < 7; ++d) { var day = d; <label class="calendar-dialog-field"><span>@DayNames[day]</span><GXInputText Value="@DayIds[day]" ValueChanged="value => DayIds[day] = value ?? string.Empty" inputmode="numeric" disabled="@(!Enabled)" /></label> }
             }
             else { <label class="calendar-dialog-field"><span>@Properties.Resources.DayID</span><GXInputText @bind-Value="DayId" inputmode="numeric" disabled="@(!Enabled)" /></label> }
@@ -95,5 +95,4 @@
         <FooterContent><GXButton type="button" Disabled="@(!Enabled)" OnClick="AcceptDialog">@Properties.Resources.OK</GXButton></FooterContent>
     </GXDialog>
 }
-<details><summary>@Properties.Resources.AdvancedCOSEMXML</summary><GXAttributeField Edit="Edit" Index="Index" Label="@Label" Enabled="Enabled" Rows="6" /></details>
 </fieldset>

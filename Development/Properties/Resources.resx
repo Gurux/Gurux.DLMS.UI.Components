@@ -396,6 +396,9 @@
   <data name="Sunday" xml:space="preserve">
     <value>Sunday</value>
   </data>
+  <data name="EnterAHexadecimalProfileName" xml:space="preserve">
+    <value>Enter a non-empty hexadecimal profile name using complete byte pairs.</value>
+  </data>
   <data name="EnterAnASCIIProfileName" xml:space="preserve">
     <value>Enter an ASCII profile name.</value>
   </data>
@@ -4493,5 +4496,11 @@
   </data>
   <data name="MacUnicastSlotDurationRf" xml:space="preserve">
     <value>Mac Unicast Slot Duration Rf</value>
+  </data>
+  <data name="NoLimit" xml:space="preserve">
+    <value>No limit.</value>
+  </data>
+  <data name="NoConnect" xml:space="preserve">
+    <value>No connect.</value>
   </data>
 </root>

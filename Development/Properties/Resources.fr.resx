@@ -388,6 +388,9 @@
   <data name="Sunday" xml:space="preserve">
     <value>Dimanche</value>
   </data>
+  <data name="EnterAHexadecimalProfileName" xml:space="preserve">
+    <value>Saisissez un nom de profil hexadécimal non vide avec des paires d’octets complètes.</value>
+  </data>
   <data name="EnterAnASCIIProfileName" xml:space="preserve">
     <value>Saisissez un nom de profil ASCII.</value>
   </data>
@@ -4485,5 +4488,11 @@
   </data>
   <data name="ResetProfileClearsBuffer" xml:space="preserve">
     <value>La réinitialisation videra le tampon du profil. Voulez-vous continuer ?</value>
+  </data>
+  <data name="NoLimit" xml:space="preserve">
+    <value>Aucune limite.</value>
+  </data>
+  <data name="NoConnect" xml:space="preserve">
+    <value>Aucune connexion.</value>
   </data>
 </root>

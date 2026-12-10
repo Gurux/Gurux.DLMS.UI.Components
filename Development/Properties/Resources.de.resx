@@ -388,6 +388,9 @@
   <data name="Sunday" xml:space="preserve">
     <value>Sonntag</value>
   </data>
+  <data name="EnterAHexadecimalProfileName" xml:space="preserve">
+    <value>Geben Sie einen nicht leeren hexadezimalen Profilnamen in vollständigen Bytepaaren ein.</value>
+  </data>
   <data name="EnterAnASCIIProfileName" xml:space="preserve">
     <value>Geben Sie einen ASCII-Profilnamen ein.</value>
   </data>
@@ -4485,5 +4488,11 @@
   </data>
   <data name="ResetProfileClearsBuffer" xml:space="preserve">
     <value>Durch das Zurücksetzen wird der Profilpuffer geleert. Möchten Sie fortfahren?</value>
+  </data>
+  <data name="NoLimit" xml:space="preserve">
+    <value>Keine Begrenzung.</value>
+  </data>
+  <data name="NoConnect" xml:space="preserve">
+    <value>Keine Verbindung.</value>
   </data>
 </root>

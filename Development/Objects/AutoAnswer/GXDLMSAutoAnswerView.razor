@@ -61,15 +61,15 @@
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 5)
     {
-        <GXAttributeField Edit="Edit" Index="5" Label="@Properties.Resources.NumberOfCallsLabel" Enabled="CanEditAttribute(5)"  />
+        <GXAttributeField Edit="Edit" Index="5" Label="@Properties.Resources.NumberOfCallsLabel" Enabled="CanEditAttribute(5)" Format="@($"0;0;'{Properties.Resources.NoLimit}'")" />
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 6)
     {
-        <GXAttributeField Edit="Edit" Index="6" Label="@Properties.Resources.RingCountInWindowLabel" Enabled="CanEditAttribute(6)" Part="0" />
+        <GXAttributeField Edit="Edit" Index="6" Label="@Properties.Resources.RingCountInWindowLabel" Enabled="CanEditAttribute(6)" Part="0" Format="@($"0;0;'{Properties.Resources.NoConnect}'")" />
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 6)
     {
-        <GXAttributeField Edit="Edit" Index="6" Label="@Properties.Resources.RingCountOutOfWindowLabel" Enabled="CanEditAttribute(6)" Part="1" />
+        <GXAttributeField Edit="Edit" Index="6" Label="@Properties.Resources.RingCountOutOfWindowLabel" Enabled="CanEditAttribute(6)" Part="1" Format="@($"0;0;'{Properties.Resources.NoConnect}'")" />
     }
     @if (((IGXDLMSBase)Target).GetAttributeCount() >= 7)
     {

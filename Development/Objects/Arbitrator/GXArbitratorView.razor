@@ -27,7 +27,7 @@
 // --------------------------------------------------------------------------
 *@
 
-@* <summary>Displays and edits DLMS arbitrator values and supported actions.</summary> *@
+@* <summary>Displays DLMS arbitrator values and supports request action and reset.</summary> *@
 
 @using Gurux.UI.Components
 @using Gurux.UI.Components.Table
@@ -42,22 +42,17 @@
 
 <section @key="Target" class="gx-object-view">
     <GXObjectViewHeader Title="@Properties.Resources.ArbitratorObject" Target="Target" Edit="Edit" Error="@ActionError" />
+    <GXAttributeField Edit="Edit" Index="6" Label="@Properties.Resources.LastOutcome" Enabled="false" />
+    <GXObjectMethodDialog Target="Target" Title="@Properties.Resources.RequestAction" Enabled="CanInvokeMethod(1)"
+        CreateParameters='@(() => new GXStructure { (byte)0, new GXBitString("0") })'
+        Labels="@(new[] { Properties.Resources.Actor0255, Properties.Resources.ActionsBinaryBitString })"
+        InputKinds='@(new[] { "number", "text" })' Validate="ValidateRequest" OnInvoke="RequestWithParametersAsync" />
+    <GXButton type="button" Disabled="@(!CanInvokeMethod(2))" OnClick="ResetAsync">@Properties.Resources.Reset</GXButton>
     <fieldset><legend>@Properties.Resources.Actions</legend>
-    <GXTable @key="ArbitratorKey" TItem="int" ItemsProvider="GetActionRows" Save="false" ShowAllData="true" Total="false" Filter="false" Menu="false" CanEdit="false">
+    <GXTable @key="ArbitratorKey" TItem="int" ItemsProvider="GetActionRows" Save="false" ShowAllData="true" Total="false" Filter="false" Menu="false" CanEdit="false" AllowColumnCustomization="false">
         <HeaderContent><GXTh TItem="int" Name="Script">@Properties.Resources.Script</GXTh><GXTh TItem="int" Name="Selector">@Properties.Resources.Selector</GXTh><GXTh TItem="int" Name="Allowed">@Properties.Resources.Allowed</GXTh><GXTh TItem="int" Name="Weightings">@Properties.Resources.Weightings</GXTh><GXTh TItem="int" Name="Recent">@Properties.Resources.MostRecent</GXTh></HeaderContent>
         <ItemContent Context="row">@foreach (var cell in ActionCells(row)) { <GXTd>@cell</GXTd> }</ItemContent>
     </GXTable>
-    <GXAttributeField Edit="Edit" Index="2" Label="@Properties.Resources.Scripts" Enabled="CanEditAttribute(2)" Columns="@(new[] { Properties.Resources.Script, Properties.Resources.Selector })" CreateRow="@(() => new GXStructure { new byte[6], (ushort)0 })" />
-    <GXAttributeField Edit="Edit" Index="3" Label="@Properties.Resources.Allowed" Enabled="CanEditAttribute(3)" Columns="@(new[] { Properties.Resources.Allowed })" CreateRow="@(() => new GXBitString("0"))" />
-    <GXAttributeField Edit="Edit" Index="4" Label="@Properties.Resources.Weightings" Enabled="CanEditAttribute(4)" Columns="@(new[] { Properties.Resources.Weightings })" CreateRow="@(() => new GXArray { (ushort)0 })" />
-    <GXAttributeField Edit="Edit" Index="5" Label="@Properties.Resources.MostRecent" Enabled="CanEditAttribute(5)" Columns="@(new[] { Properties.Resources.MostRecent })" CreateRow="@(() => new GXBitString("0"))" />
-    </fieldset>
-    <GXAttributeField Edit="Edit" Index="6" Label="@Properties.Resources.LastOutcome" Enabled="CanEditAttribute(6)" />
-    <fieldset><legend>@Properties.Resources.Methods</legend>
-    <GXValueField Label="@Properties.Resources.Actor0255" Value="@Actor" Enabled="@(CanInvokeMethod(1))" InputKind="number" OnCommit="value => Actor = value" Validate="text => ValidateParameter(nameof(Actor), text)" />
-    <GXValueField Label="@Properties.Resources.ActionsBinaryBitString" Value="@RequestedActions" Enabled="@(CanInvokeMethod(1))" InputKind="text" OnCommit="value => RequestedActions = value" Validate="text => ValidateParameter(nameof(RequestedActions), text)" />
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(1))" OnClick="RequestAsync">@Properties.Resources.RequestAction</GXButton>
-    <GXButton type="button" Disabled="@(!CanInvokeMethod(2))" OnClick="ResetAsync">@Properties.Resources.Reset</GXButton>
     </fieldset>
 </section>
 
@@ -88,41 +83,23 @@
     /// <returns>A task representing completion of the operation.</returns>
     public Task ResetAsync() => InvokeMethodAsync(2, client => Target.Reset(client));
 
-    /// <summary>Checks a method input and returns a validation message instead of throwing.</summary>
-    /// <param name="field">The input identifier selecting the parameter validation rules.</param>
-    /// <param name="text">The user input in the editor&apos;s invariant text representation.</param>
-    /// <returns>The validation message, or null when the input is valid.</returns>
-    private static string? ValidateParameter(string field, string text)
+    /// <summary>Requests arbitration using the typed dialog parameters.</summary>
+    /// <param name="value">The actor identifier and requested action bit string.</param>
+    /// <returns>A task representing completion of the operation.</returns>
+    private Task RequestWithParametersAsync(object? value)
     {
-        try
-        {
-            switch (field)
-            {
-                case nameof(Actor):
-                    {
-                        byte.Parse(text, CultureInfo.InvariantCulture);
-                        break;
-                    }
-                case nameof(RequestedActions):
-                    {
-                        CheckBits(text);
-                        break;
-                    }
-            }
-            return null;
-        }
-        catch (Exception ex) when (ex is not OutOfMemoryException) { return ex.Message; }
+        var parameters = (GXStructure)value!;
+        Actor = ((byte)parameters[0]).ToString(CultureInfo.InvariantCulture);
+        RequestedActions = ((GXBitString)parameters[1]).ToString();
+        return RequestAsync();
     }
 
-    /// <summary>Rejects input containing characters other than binary zero and one.</summary>
-    /// <param name="text">The user input in the editor&apos;s invariant text representation.</param>
-    private static void CheckBits(string text)
-    {
-        if (string.IsNullOrEmpty(text) || text.Any(c => c != '0' && c != '1'))
-        {
-            throw new FormatException(Properties.Resources.EnterABinaryBitString);
-        }
-    }
+    /// <summary>Rejects an empty requested action bit string.</summary>
+    /// <param name="value">The typed dialog parameters.</param>
+    /// <returns>A validation message, or null for a nonempty bit string.</returns>
+    private static string? ValidateRequest(object? value) => value is GXStructure { Count: 2 } parameters
+        && parameters[0] is byte && parameters[1] is GXBitString bits && bits.ToString().Length > 0
+        ? null : Properties.Resources.EnterTheRequestedActionsAsABinaryBitString;
     /// <summary>Gets a render key covering the arbitrator&apos;s pending action attributes.</summary>
     private string ArbitratorKey => string.Join("|", Enumerable.Range(2, 4).Select(Edit.AttributeText));
     /// <summary>Gets the maximum row count across the related arbitrator action tables.</summary>
@@ -136,7 +113,7 @@
     /// <returns>The formatted text for the supplied value.</returns>
     private IEnumerable<string> ActionCells(int row)
     {
-        var action = Edit.AttributeRows(2).ElementAtOrDefault(row);
-        return [action?.ElementAtOrDefault(0) ?? "", action?.ElementAtOrDefault(1) ?? "", string.Join(", ", Edit.AttributeRows(3).ElementAtOrDefault(row) ?? []), string.Join(", ", Edit.AttributeRows(4).ElementAtOrDefault(row) ?? []), string.Join(", ", Edit.AttributeRows(5).ElementAtOrDefault(row) ?? [])];
+        var action = ((GXDLMSArbitrator)Edit.GetDisplayTarget(2)).Actions?.ElementAtOrDefault(row);
+        return [action?.LogicalName ?? "", action?.ScriptSelector.ToString(CultureInfo.InvariantCulture) ?? "", string.Join(", ", Edit.AttributeRows(3).ElementAtOrDefault(row) ?? []), string.Join(", ", Edit.AttributeRows(4).ElementAtOrDefault(row) ?? []), string.Join(", ", Edit.AttributeRows(5).ElementAtOrDefault(row) ?? [])];
     }
 }
