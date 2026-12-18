@@ -27,12 +27,12 @@
         <SupportedPlatform Include="browser" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Gurux.DLMS" Version="9.0.2612.701" />
-        <PackageReference Include="Gurux.UI.Components" Version="4.0.2612.902" />
+        <PackageReference Include="Gurux.DLMS" Version="9.0.2612.1702" />
+        <PackageReference Include="Gurux.UI.Components" Version="4.0.2612.1101" />
     </ItemGroup>
     <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-        <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.15" IsImplicitlyDefined="true" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.15" IsImplicitlyDefined="true" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.16" IsImplicitlyDefined="true" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" IsImplicitlyDefined="true" />
     </ItemGroup>
     <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
         <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="11.0.0" IsImplicitlyDefined="true" />
