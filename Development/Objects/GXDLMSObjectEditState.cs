@@ -481,26 +481,33 @@ public sealed class GXDLMSObjectEditState
         _unit = unit;
         UpdateScalerUnit();
     }
+    /// <summary>Accepts a decimal point or comma without digit grouping and returns the DLMS exponent.</summary>
+    internal static sbyte ParseScalerExponent(string text, out double scaler)
+    {
+        scaler = double.Parse(text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture);
+        var exponent = Math.Log10(scaler);
+        if (!double.IsFinite(exponent) || Math.Abs(exponent - Math.Round(exponent)) > 1e-9 ||
+            exponent < sbyte.MinValue || exponent > sbyte.MaxValue)
+        {
+            throw new FormatException(Properties.Resources.ScalerMustBeAPositivePowerOfTen);
+        }
+        return (sbyte)Math.Round(exponent);
+    }
+
     /// <summary>Validates the scaler draft and stages the scaler and unit as one structure.</summary>
     private void UpdateScalerUnit()
     {
         try
         {
             var register = (GXDLMSRegister)Target;
-            var scaler = double.Parse(ScalerText, CultureInfo.InvariantCulture);
-            var exponent = Math.Log10(scaler);
-            if (!double.IsFinite(exponent) || Math.Abs(exponent - Math.Round(exponent)) > 1e-9 || exponent < sbyte.MinValue || exponent > sbyte.MaxValue)
-            {
-                throw new FormatException();
-            }
-
+            var exponent = ParseScalerExponent(ScalerText, out var scaler);
             if (scaler == register.Scaler && Unit == register.Unit)
             {
                 Target.ClearDirty(3);
             }
             else
             {
-                Target.UpdateDirty(3, new GXStructure { (sbyte)Math.Round(exponent), new GXEnum((byte)Unit) });
+                Target.UpdateDirty(3, new GXStructure { exponent, new GXEnum((byte)Unit) });
             }
 
             _errors.Remove(3);

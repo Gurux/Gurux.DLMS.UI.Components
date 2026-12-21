@@ -536,13 +536,7 @@ public partial class GXAttributeField : IDisposable
                 object partValue;
                 if (InputKind == "scaler")
                 {
-                    var exponent = Math.Log10(double.Parse(Draft, CultureInfo.InvariantCulture));
-                    if (!double.IsFinite(exponent) || Math.Abs(exponent - Math.Round(exponent)) > 1e-9 || exponent < sbyte.MinValue || exponent > sbyte.MaxValue)
-                    {
-                        throw new FormatException(Properties.Resources.ScalerMustBeAPositivePowerOfTen);
-                    }
-
-                    partValue = (sbyte)Math.Round(exponent);
+                    partValue = GXDLMSObjectEditState.ParseScalerExponent(Draft, out _);
                 }
                 else if (CurrentValue is byte[] && InputKind is "text" or "ascii" or "password")
                 {
